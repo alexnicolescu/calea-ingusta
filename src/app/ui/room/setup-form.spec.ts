@@ -4,10 +4,10 @@ import { GameSetup } from '../../domain/model/game-state';
 import { SetupForm } from './setup-form';
 
 describe('SetupForm', () => {
-  function create(readOnly = false) {
+  function create({ readOnly = false, playerCount = 4 } = {}) {
     const fixture = TestBed.createComponent(SetupForm);
     fixture.componentRef.setInput('setup', DEFAULT_SETUP);
-    fixture.componentRef.setInput('playerCount', 4);
+    fixture.componentRef.setInput('playerCount', playerCount);
     fixture.componentRef.setInput('readOnly', readOnly);
     const changes: GameSetup[] = [];
     fixture.componentInstance.changed.subscribe((setup) => changes.push(setup));
@@ -30,8 +30,14 @@ describe('SetupForm', () => {
   });
 
   it('cannot be changed by the other players', () => {
-    const { button, changes } = create(true);
+    const { button, changes } = create({ readOnly: true });
     button('Greu').click();
     expect(changes).toEqual([]);
+  });
+
+  it('shows the first one in the room the times for two players', () => {
+    const alone = create({ playerCount: 1 }).button('Medie').textContent;
+    expect(alone).toContain('15–25 min');
+    expect(alone).toBe(create({ playerCount: 2 }).button('Medie').textContent);
   });
 });

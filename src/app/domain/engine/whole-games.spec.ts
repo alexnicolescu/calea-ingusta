@@ -1,5 +1,6 @@
 import { loadQuestions } from '../content/questions/load-questions';
 import { MAX_PLAYERS } from '../content/game-lengths';
+import { QUIET_ROUND } from '../content/round-events';
 import { Command } from '../model/command';
 import { GameState } from '../model/game-state';
 import { Answer, Question, QuestionView } from '../model/question';
@@ -101,6 +102,7 @@ describe('whole games with the real questions', () => {
         expect(++commands).toBeLessThan(20_000);
         seen.add(state.step.kind);
         const { id } = pick(random, state.players);
+        const { round, roundEventId } = state;
         state =
           random.next() < 0.02
             ? engine.timeOut(state)
@@ -110,6 +112,9 @@ describe('whole games with the real questions', () => {
                 command: randomCommand(state, id, random),
               });
         expectValid(state);
+        if (state.round > round && roundEventId !== QUIET_ROUND) {
+          expect(state.roundEventId).not.toBe(roundEventId);
+        }
       }
       expect(state.round).toBe(state.totalRounds);
       expect(publicViewOf(state).outcomes).toHaveLength(state.players.length);

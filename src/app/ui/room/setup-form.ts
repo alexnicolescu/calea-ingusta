@@ -1,6 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { DIFFICULTIES } from '../../domain/content/difficulties';
-import { LENGTH_NAMES, roundRange, SECONDS_PER_MOVE } from '../../domain/content/game-lengths';
+import {
+  LENGTH_NAMES,
+  MIN_PLAYERS,
+  roundRange,
+  SECONDS_PER_MOVE,
+} from '../../domain/content/game-lengths';
 import { BOARD_SIZES, suggestedBoardSize } from '../../domain/content/squares';
 import { Difficulty, GameLength, GameSetup } from '../../domain/model/game-state';
 import { DEFAULT_VALUES } from '../../domain/model/game-values';
@@ -115,19 +120,21 @@ export class SetupForm {
   }));
   protected readonly sizes = BOARD_SIZES;
   protected readonly suggested = computed(() => suggestedBoardSize(this.playerCount()));
-  protected readonly lengths = computed(() =>
-    LENGTHS.map((length) => {
-      const [min, max] = roundRange(length, this.playerCount());
-      const minutes = (rounds: number) =>
-        Math.round((rounds * this.playerCount() * SECONDS_PER_MOVE) / 300) * 5;
+  protected readonly lengths = computed(() => {
+    // Nobody plays alone, so the first one in the room already sees the times for two.
+    const playerCount = Math.max(this.playerCount(), MIN_PLAYERS);
+    const minutes = (rounds: number) =>
+      Math.round((rounds * playerCount * SECONDS_PER_MOVE) / 300) * 5;
+    return LENGTHS.map((length) => {
+      const [min, max] = roundRange(length, playerCount);
       return {
         length,
         name: LENGTH_NAMES[length],
         rounds: `${min}–${max} ture`,
         duration: `${minutes(min)}–${minutes(max)} min`,
       };
-    }),
-  );
+    });
+  });
 
   protected change(part: Partial<GameSetup>): void {
     this.changed.emit({ ...this.setup(), ...part });

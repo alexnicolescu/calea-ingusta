@@ -1,7 +1,7 @@
 import { GenderedText, textFor } from '../model/pawn';
 import { DIFFICULTIES } from './difficulties';
 import { LIFE_EVENTS } from './life-events';
-import { ROUND_EVENTS } from './round-events';
+import { QUIET_ROUND, ROUND_EVENTS } from './round-events';
 import { BOARD_MIX, BOARD_SIZES } from './squares';
 import { TRIAL_SITUATIONS } from './trial-situations';
 
@@ -16,6 +16,12 @@ describe('the content of the game', () => {
   ])('has %s with their own id and a chance to come', (_, events) => {
     expect(new Set(events.map(({ id }) => id)).size).toBe(events.length);
     expect(events.every(({ weight }) => weight > 0)).toBe(true);
+  });
+
+  it('keeps about every second round quiet', () => {
+    const total = ROUND_EVENTS.reduce((sum, { weight }) => sum + weight, 0);
+    const quiet = ROUND_EVENTS.find(({ id }) => id === QUIET_ROUND)!;
+    expect(quiet.weight / total).toBeCloseTo(0.5, 1);
   });
 
   it('has life events that do something or offer a choice', () => {

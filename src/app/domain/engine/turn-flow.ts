@@ -1,4 +1,4 @@
-import { ROUND_EVENTS } from '../content/round-events';
+import { QUIET_ROUND, ROUND_EVENTS, RoundEvent } from '../content/round-events';
 import { applyEffects } from './effects';
 import { GameContext } from './game-context';
 import { ageStatuses, hasStatus } from './player-rules';
@@ -8,13 +8,18 @@ export function startRound(game: GameContext): void {
   const { state } = game;
   state.round++;
   state.activeIndex = 0;
-  const event = pickWeighted(game.random, ROUND_EVENTS);
+  const event = pickWeighted(game.random, possibleEvents(state.roundEventId));
   state.roundEventId = event.id;
   for (const player of state.players) {
     const summary = applyEffects(game, player, event.effects);
     if (summary) game.notify(player, { tone: 'good', title: event.name, text: summary });
   }
   startTurn(game);
+}
+
+/** Only a quiet round may come twice in a row. */
+function possibleEvents(lastEventId: string): RoundEvent[] {
+  return ROUND_EVENTS.filter(({ id }) => id === QUIET_ROUND || id !== lastEventId);
 }
 
 function startTurn(game: GameContext): void {

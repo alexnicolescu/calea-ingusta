@@ -21,16 +21,19 @@ export interface RoundEvent {
   };
 }
 
-const OFTEN = 5;
+/** As much as all the other events together, so that about every second round is quiet. */
+const HALF_THE_TIME = 22;
 const SOMETIMES = 3;
 const RARELY = 1;
 
+export const QUIET_ROUND = 'quiet';
+
 export const ROUND_EVENTS: RoundEvent[] = [
   {
-    id: 'quiet',
+    id: QUIET_ROUND,
     name: 'Tură liniștită',
     description: 'Nimic deosebit. Mergem înainte.',
-    weight: OFTEN,
+    weight: HALF_THE_TIME,
     scenery: 'day',
     effects: [],
     rules: {},
