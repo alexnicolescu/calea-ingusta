@@ -142,6 +142,23 @@ describe('questions', () => {
   });
 });
 
+describe('the host', () => {
+  it('stops the game for everybody and lets it go on from the same step', () => {
+    const state = newGame(engine);
+    const paused = engine.setPaused(state, true);
+    expect(play(engine, paused, { type: 'roll' })).toEqual(paused);
+    expect(engine.timeOut(paused)).toEqual(paused);
+    expect(engine.setPaused(paused, false)).toEqual(state);
+  });
+
+  it('ends the game early, with an outcome for everybody', () => {
+    const state = engine.finish(engine.setPaused(newGame(engine), true));
+    expect(state.phase).toBe('finished');
+    expect(publicViewOf(state)).toMatchObject({ isPaused: false });
+    expect(publicViewOf(state).outcomes).toHaveLength(3);
+  });
+});
+
 describe('a free square', () => {
   it('leads straight to the end of the turn', () => {
     const game = newGame(engine);

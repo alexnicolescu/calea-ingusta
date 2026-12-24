@@ -35,7 +35,11 @@ const DOING: Record<StepKind, string> = {
       </p>
     </div>
     @if (game().step.question; as question) {
-      <app-countdown [seconds]="game().step.seconds" [stepId]="game().step.id" />
+      <app-countdown
+        [seconds]="game().step.seconds"
+        [stepId]="game().step.id"
+        [isPaused]="game().isPaused"
+      />
       @if (!canAnswer()) {
         <app-question-form [question]="question" [readOnly]="true" />
       } @else if (isWaiting()) {

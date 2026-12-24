@@ -48,8 +48,12 @@
             [game]="game"
             [me]="me"
             [myId]="session.myId()"
+            [isHost]="session.isHost()"
             [isHostOnline]="session.isHostOnline()"
             (command)="session.send($event)"
+            (paused)="host.pause()"
+            (resumed)="host.resume()"
+            (ended)="host.finish()"
           />
         }
       }

@@ -9,7 +9,7 @@ import { createBoard } from './movement';
 import { QuestionBank } from './question-bank';
 import { intBetween, pick, Random, shuffle, systemRandom } from './random';
 import { handlerFor, isStepFor } from './steps/step-registry';
-import { startRound } from './turn-flow';
+import { finishGame, startRound } from './turn-flow';
 
 /** Turns a game state and a command into the next state. It keeps nothing itself. */
 export class GameEngine {
@@ -29,6 +29,7 @@ export class GameEngine {
         this.createPlayer(identity, setup.values, board.length),
       ),
       phase: 'playing',
+      isPaused: false,
       round: 0,
       totalRounds: intBetween(this.random, min, max),
       roundEventId: '',
@@ -51,7 +52,7 @@ export class GameEngine {
     return this.change(state, (game) => {
       const player = game.player(playerId);
       if (!player || handleAnytimeCommand(game, player, command)) return;
-      if (state.phase === 'finished' || stepId !== state.stepId) return;
+      if (state.phase === 'finished' || state.isPaused || stepId !== state.stepId) return;
       if (isStepFor(game, player)) {
         handlerFor(game.state.step).handle(game, game.state.step, player, command);
       }
@@ -60,7 +61,7 @@ export class GameEngine {
 
   /** The time for the current step is up, or the player is gone. */
   timeOut(state: GameState): GameState {
-    if (state.phase === 'finished') return state;
+    if (state.phase === 'finished' || state.isPaused) return state;
     return this.change(state, (game) => {
       handlerFor(game.state.step).onTimeout(game, game.state.step);
     });
@@ -70,6 +71,15 @@ export class GameEngine {
     return this.change(state, (game) => {
       for (const player of game.state.players) player.online = onlineIds.has(player.id);
     });
+  }
+
+  setPaused(state: GameState, isPaused: boolean): GameState {
+    return { ...state, isPaused: isPaused && state.phase === 'playing' };
+  }
+
+  /** The host ends the game before its last round. */
+  finish(state: GameState): GameState {
+    return state.phase === 'finished' ? state : this.change(state, finishGame);
   }
 
   private change(state: GameState, rules: (game: GameContext) => void): GameState {

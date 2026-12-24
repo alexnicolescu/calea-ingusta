@@ -113,6 +113,26 @@ describe('GameHost', () => {
     expect((await game()).lastMove).toBeNull();
   });
 
+  it('keeps the time that was left while the game is paused', async () => {
+    vi.useFakeTimers();
+    try {
+      const host = await startGame();
+      for (const { id } of PLAYERS) rooms.markOnline(CODE, id);
+      const { step } = await game();
+      await vi.advanceTimersByTimeAsync((step.seconds - 10) * 1000);
+      host.pause();
+      await vi.advanceTimersByTimeAsync(600_000);
+      expect(await game()).toMatchObject({ isPaused: true, step: { id: step.id } });
+      host.resume();
+      await vi.advanceTimersByTimeAsync(5_000);
+      expect((await game()).step.id).toBe(step.id);
+      await vi.advanceTimersByTimeAsync(15_000);
+      expect((await game()).step.id).not.toBe(step.id);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('plays for the bots, and waits for the person', async () => {
     vi.useFakeTimers();
     try {

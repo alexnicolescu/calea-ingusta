@@ -14,6 +14,23 @@ header {
   flex-direction: column;
   gap: 6px;
 }
+app-round-banner {
+  flex: 1;
+  min-width: 0;
+}
+.pause {
+  flex: 0 0 44px;
+  height: 44px;
+  padding: 10px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--paper-dark);
+  cursor: pointer;
+}
+.pause svg {
+  display: block;
+  fill: var(--ink);
+}
 app-player-strip {
   margin: 0 -8px;
 }

@@ -1,11 +1,18 @@
-<header>
-  <app-round-banner [round]="game().round" [eventId]="game().roundEventId" />
+<header [inert]="game().isPaused">
+  <div class="row">
+    <app-round-banner [round]="game().round" [eventId]="game().roundEventId" />
+    @if (isHost()) {
+      <button type="button" class="pause" aria-label="Pauză" (click)="paused.emit()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" /></svg>
+      </button>
+    }
+  </div>
   <app-player-strip [players]="game().players" [activeId]="game().activeId" [myId]="myId()" />
 </header>
 
 <app-board [game]="game()" (walking)="isWalking.set($event)" />
 
-<footer>
+<footer [inert]="game().isPaused">
   @if (!isWalking()) {
     <section class="panel sheet">
       @if (me().mustDiscard) {
@@ -33,7 +40,7 @@
   />
 </footer>
 
-<div class="news">
+<div class="news" [inert]="game().isPaused">
   @if (!isHostOnline()) {
     <p class="panel" role="alert">
       Gazda nu mai este conectată. Jocul continuă când își deschide din nou pagina.
@@ -52,3 +59,7 @@
   }
   <app-inbox [notices]="me().inbox" [held]="hasQuestion()" />
 </div>
+
+@if (game().isPaused) {
+  <app-pause-panel [isHost]="isHost()" (resumed)="resumed.emit()" (ended)="ended.emit()" />
+}

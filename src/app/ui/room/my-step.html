@@ -1,7 +1,11 @@
 @let step = me().step;
 @if (step) {
   @if (step.kind !== 'notice') {
-    <app-countdown [seconds]="game().step.seconds" [stepId]="game().step.id" />
+    <app-countdown
+      [seconds]="game().step.seconds"
+      [stepId]="game().step.id"
+      [isPaused]="game().isPaused"
+    />
   }
   @switch (step.kind) {
     @case ('roll') {

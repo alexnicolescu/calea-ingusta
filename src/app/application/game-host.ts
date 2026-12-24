@@ -52,6 +52,7 @@ export class GameHost {
   private botPlayer!: BotPlayer;
   private state: GameState | null = null;
   private stepStart = 0;
+  private pausedSince = 0;
   private readonly handledCommands = new Set<string>();
   private readonly lastPublished = new Map<string, string>();
 
@@ -88,6 +89,24 @@ export class GameHost {
     await this.run(this.engine.create({ hostId: this.hostId, setup, players }));
   }
 
+  pause(): void {
+    this.pausedSince = Date.now();
+    this.accept(this.engine.setPaused(this.current, true));
+  }
+
+  /** The step goes on with the time that it had left. */
+  resume(): void {
+    const now = Date.now();
+    this.stepStart += now - this.pausedSince;
+    // Phones that went to sleep in the meantime have time to come back.
+    for (const id of this.offlineSince.keys()) this.offlineSince.set(id, now);
+    this.accept(this.engine.setPaused(this.current, false));
+  }
+
+  finish(): void {
+    this.accept(this.engine.finish(this.current));
+  }
+
   /** Goes back to the lobby of the same room, with the same settings. */
   async playAgain(): Promise<void> {
     const { setup, players } = this.current;
@@ -109,6 +128,7 @@ export class GameHost {
 
   private async run(state: GameState): Promise<void> {
     await this.loadEngine();
+    this.pausedSince = Date.now();
     this.accept(state);
     const playerIds = peopleOf(state).map(({ id }) => id);
     this.running.add(
@@ -152,6 +172,7 @@ export class GameHost {
   }
 
   private checkTime(): void {
+    if (this.current.isPaused) return;
     this.playBots();
     const { phase, step } = this.current;
     if (phase === 'finished') return;

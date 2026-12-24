@@ -52,6 +52,8 @@ export interface GameState {
   board: SquareType[];
   players: Player[];
   phase: 'playing' | 'finished';
+  /** The host stopped the clock for everybody. */
+  isPaused: boolean;
   round: number;
   /** Secret: Armageddon comes after this round. */
   totalRounds: number;

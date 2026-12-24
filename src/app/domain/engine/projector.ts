@@ -12,6 +12,7 @@ import { isStepFor, secondsFor } from './steps/step-registry';
 export function publicViewOf(state: GameState): GameView {
   return {
     phase: state.phase,
+    isPaused: state.isPaused,
     hostId: state.hostId,
     setup: state.setup,
     board: state.board,

@@ -12,7 +12,11 @@
         <h1>Calea îngustă</h1>
         <app-round-banner [round]="game.round" [eventId]="game.roundEventId" />
         <app-player-strip [players]="game.players" [activeId]="game.activeId" />
-        <app-turn-caption class="panel" [game]="game" />
+        @if (game.isPaused) {
+          <h2 class="panel">Pauză</h2>
+        } @else {
+          <app-turn-caption class="panel" [game]="game" />
+        }
       </aside>
     </main>
   }

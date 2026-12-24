@@ -52,7 +52,12 @@ export function endTurn(game: GameContext): void {
   } else if (state.round < state.totalRounds) {
     startRound(game);
   } else {
-    state.phase = 'finished';
-    game.goTo({ kind: 'notice', notice: { tone: 'info', title: 'Armaghedonul', text: '' } });
+    finishGame(game);
   }
+}
+
+export function finishGame(game: GameContext): void {
+  game.state.phase = 'finished';
+  game.state.isPaused = false;
+  game.goTo({ kind: 'notice', notice: { tone: 'info', title: 'Armaghedonul', text: '' } });
 }

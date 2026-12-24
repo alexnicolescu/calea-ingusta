@@ -37,6 +37,7 @@ export interface LobbyView {
 /** What everybody sees, the shared screen included. */
 export interface GameView {
   phase: GameState['phase'];
+  isPaused: boolean;
   hostId: string;
   setup: GameSetup;
   board: SquareType[];

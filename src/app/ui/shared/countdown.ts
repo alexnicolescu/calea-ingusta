@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, effect, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  input,
+  signal,
+  untracked,
+} from '@angular/core';
 
 const LAST_SECONDS = 10;
 
@@ -42,16 +49,21 @@ export class Countdown {
   readonly seconds = input.required<number>();
   /** Starts again when this changes. */
   readonly stepId = input.required<number>();
+  readonly isPaused = input(false);
 
   protected readonly lastSeconds = LAST_SECONDS;
   protected readonly left = signal(0);
 
   constructor() {
+    effect(() => {
+      this.stepId();
+      this.left.set(this.seconds());
+    });
     effect((onCleanup) => {
       this.stepId();
-      const end = Date.now() + this.seconds() * 1000;
+      if (this.isPaused()) return;
+      const end = Date.now() + untracked(this.left) * 1000;
       const update = () => this.left.set(Math.max(0, Math.ceil((end - Date.now()) / 1000)));
-      update();
       const timer = setInterval(update, 250);
       onCleanup(() => clearInterval(timer));
     });
