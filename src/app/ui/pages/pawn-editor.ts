@@ -4,6 +4,7 @@ import { Profile } from '../../application/profile';
 import { PawnLook, Sex } from '../../domain/model/pawn';
 import { Pawn } from '../shared/pawn/pawn';
 import { Mood } from '../shared/pawn/pawn-appearance';
+import { downloadPawn, pawnFromText } from './pawn-file';
 import { DEFAULT_CLOTHES, optionRowsFor, PAWN_TABS, PawnTab, randomLook } from './pawn-options';
 
 const MAX_NAME_LENGTH = 14;
@@ -25,6 +26,7 @@ export class PawnEditor {
   protected readonly tabs = PAWN_TABS;
   protected readonly tab = signal<PawnTab>('person');
   protected readonly mood = signal<Mood>('calm');
+  protected readonly fileMessage = signal('');
   protected readonly maxNameLength = MAX_NAME_LENGTH;
   protected readonly rows = computed(() => optionRowsFor(this.tab(), this.profile.pawn()));
 
@@ -40,6 +42,22 @@ export class PawnEditor {
 
   protected randomize(): void {
     this.profile.pawn.set(randomLook(this.profile.pawn().sex));
+  }
+
+  protected saveToFile(): void {
+    downloadPawn(this.profile.pawn());
+  }
+
+  protected async loadFromFile(input: HTMLInputElement): Promise<void> {
+    const file = input.files?.[0];
+    if (!file) return;
+    const look = pawnFromText(await file.text());
+    if (look) this.profile.pawn.set(look);
+    this.fileMessage.set(
+      look ? 'Pionul tău este din nou aici.' : 'Fișierul acesta nu conține un pion.',
+    );
+    // Otherwise choosing the same file again would not be noticed.
+    input.value = '';
   }
 
   protected finish(event: Event): void {

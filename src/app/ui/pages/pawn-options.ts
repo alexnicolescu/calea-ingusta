@@ -157,3 +157,28 @@ export function randomLook(sex: Sex): PawnLook {
     badge: chance(3),
   };
 }
+
+/** Checks a look that comes from outside the game, such as from a file. */
+export function isValidLook(value: unknown): value is PawnLook {
+  const look = value as PawnLook | null;
+  if (look?.sex !== 'brother' && look?.sex !== 'sister') return false;
+  const isOneOf = <T>(values: Choice<T>[], chosen: T) => values.some(([value]) => value === chosen);
+  const isShadeOf = (shades: Shade[], index: number) =>
+    Number.isInteger(index) && index >= 0 && index < shades.length;
+  return (
+    isOneOf(HAIR_STYLES[look.sex], look.hair) &&
+    isOneOf(OUTFITS[look.sex], look.outfit) &&
+    isOneOf(ITEMS, look.item) &&
+    isShadeOf(SKIN, look.skin) &&
+    isShadeOf(HAIR, look.hairColor) &&
+    [
+      look.topColor,
+      look.bottomColor,
+      look.tieColor,
+      look.baseColor,
+      look.itemColor,
+      look.bagColor,
+    ].every((index) => isShadeOf(FABRIC, index)) &&
+    [look.glasses, look.beard, look.bag, look.badge].every((flag) => typeof flag === 'boolean')
+  );
+}

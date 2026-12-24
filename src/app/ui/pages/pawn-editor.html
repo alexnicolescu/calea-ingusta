@@ -73,6 +73,23 @@
     </div>
   }
 
+  <section class="file">
+    <p>Pionul rămâne pe acest telefon. Pentru alt telefon, păstrează-l într-un fișier.</p>
+    <div class="row">
+      <button type="button" class="button grow" (click)="saveToFile()">Salvez pionul</button>
+      <button type="button" class="button grow" (click)="file.click()">Încarc un pion</button>
+    </div>
+    <input
+      #file
+      hidden
+      type="file"
+      accept=".json,application/json"
+      aria-label="Fișierul pionului"
+      (change)="loadFromFile(file)"
+    />
+    <p role="status">{{ fileMessage() }}</p>
+  </section>
+
   <div class="row finish">
     <button type="button" class="button" (click)="randomize()">La întâmplare</button>
     <button class="button primary grow" [disabled]="!profile.isComplete()">
