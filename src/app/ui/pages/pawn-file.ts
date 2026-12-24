@@ -1,4 +1,4 @@
-import { PawnLook } from '../../domain/model/pawn';
+import { completeLook, PawnLook } from '../../domain/model/pawn';
 import { isValidLook } from '../shared/pawn/pawn-options';
 
 const FORMAT = 'calea-ingusta/pion';
@@ -23,7 +23,9 @@ export function pawnToText(look: PawnLook): string {
 export function pawnFromText(text: string): PawnLook | null {
   try {
     const content = JSON.parse(text);
-    return content?.format === FORMAT && isValidLook(content.pawn) ? content.pawn : null;
+    if (content?.format !== FORMAT || !content.pawn) return null;
+    const look = completeLook(content.pawn);
+    return isValidLook(look) ? look : null;
   } catch {
     return null;
   }

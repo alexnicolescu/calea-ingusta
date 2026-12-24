@@ -46,6 +46,7 @@ export function continueTurn(game: GameContext): void {
 export function endTurn(game: GameContext): void {
   const { state } = game;
   ageStatuses(game.active);
+  game.active.hasPlenty = false;
   if (state.activeIndex < state.players.length - 1) {
     state.activeIndex++;
     startTurn(game);

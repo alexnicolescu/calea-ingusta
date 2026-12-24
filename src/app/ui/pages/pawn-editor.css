@@ -1,13 +1,29 @@
+/* Stays in sight while the choices scroll. */
 .stage {
-  position: relative;
+  position: sticky;
+  z-index: 2;
+  top: 0;
   padding: 16px 16px 8px;
   background: linear-gradient(var(--sky), #d9f1e4 62%, var(--grass) 62%);
   text-align: center;
 }
 app-pawn {
-  width: 190px;
-  height: 237px;
+  width: 160px;
+  height: 200px;
   margin: 6px auto 0;
+}
+@media (max-height: 720px) {
+  .stage {
+    padding-top: 8px;
+  }
+  h1 {
+    font-size: 1.4rem;
+  }
+  app-pawn {
+    width: 124px;
+    height: 155px;
+    margin-top: 2px;
+  }
 }
 .cheer {
   position: absolute;
@@ -41,17 +57,25 @@ app-pawn {
   gap: 6px;
   min-height: 46px;
 }
+.values {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
 .label {
   flex: 0 0 72px;
   font-size: 0.95rem;
 }
 .options .button {
+  flex: 1 0 auto;
+  min-width: 58px;
   min-height: 44px;
-  padding: 6px 4px;
+  padding: 6px 8px;
   font-size: 0.95rem;
 }
 .swatch {
-  flex: 1 1 0;
+  flex: 0 0 44px;
   max-width: 44px;
   height: 44px;
   padding: 0;

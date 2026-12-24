@@ -14,7 +14,9 @@ export function gradeRight(
   player: Player,
   { questionId, reward }: { questionId: string; reward: Reward },
 ): StepOf<'notice'> {
-  const gains: string[] = [`+${gainPoints(game, player, reward.points)}`];
+  const hasPlenty = player === game.active && player.points >= game.values.maxPoints;
+  const points = gainPoints(game, player, reward.points);
+  const gains: string[] = hasPlenty ? [] : [`+${points}`];
   if (reward.card && addCard(player, reward.card)) gains.push(CARDS[reward.card].name);
   if (
     isAboutStudy(game.questions.get(questionId).category) &&
@@ -23,6 +25,10 @@ export function gradeRight(
     player.studyStreak = 0;
     addCard(player, 'study');
     gains.push(CARDS.study.name);
+  }
+  if (hasPlenty) {
+    player.hasPlenty = true;
+    gains.push('La sfârșitul mutării poți încuraja pe cineva fără să te coste nimic');
   }
   game.state.cheer = { id: game.nextId(), playerId: player.id };
   return {

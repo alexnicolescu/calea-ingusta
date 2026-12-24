@@ -42,7 +42,8 @@ const DECISIONS: { [K in StepKind]: Decision<K> } = {
   notice: () => ({ type: 'continue' }),
   endAction: (game, bot) => {
     const friend = whomToHelp(game, bot);
-    return canAffordToEncourage(game, bot) && wantsToEncourage(game, friend)
+    return costToEncourage(game, bot) === 0 ||
+      (canAffordToEncourage(game, bot) && wantsToEncourage(game, friend))
       ? { type: 'encourage', playerId: friend.id }
       : { type: 'care' };
   },

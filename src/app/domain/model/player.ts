@@ -44,6 +44,8 @@ export interface Player extends PlayerIdentity {
   statuses: Status[];
   /** Turns in a row that ended with encouraging somebody at the player's own cost. */
   encouragementStreak: number;
+  /** A right answer beyond the most points: encouraging at the end of this turn is free. */
+  hasPlenty: boolean;
   /** Right answers in a row on Bible and history squares. */
   studyStreak: number;
   asksForHelp: boolean;

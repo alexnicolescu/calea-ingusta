@@ -13,6 +13,7 @@ export const PRESENTERS: Record<RulesSlide['presenter'], PawnLook> = {
   sister: {
     ...DEFAULT_PAWN,
     sex: 'sister',
+    neckwear: 'none',
     hair: 'long',
     hairColor: 0,
     outfit: 'skirt',

@@ -1,10 +1,20 @@
-import { HairStyle, HandItem, Outfit, PawnLook, Sex } from '../../../domain/model/pawn';
-import { FABRIC, HAIR, Shade, SKIN } from './pawn-palette';
+import {
+  Face,
+  HairPiece,
+  HairStyle,
+  HandItem,
+  Neckwear,
+  Outfit,
+  PawnLook,
+  Sex,
+} from '../../../domain/model/pawn';
+import { EYES, FABRIC, HAIR, Shade, SKIN } from './pawn-palette';
 
-export type PawnTab = 'person' | 'clothes' | 'items';
+export type PawnTab = 'hair' | 'face' | 'clothes' | 'items';
 
 export const PAWN_TABS: { id: PawnTab; label: string }[] = [
-  { id: 'person', label: 'Chip' },
+  { id: 'face', label: 'Față' },
+  { id: 'hair', label: 'Păr' },
   { id: 'clothes', label: 'Haine' },
   { id: 'items', label: 'Obiecte' },
 ];
@@ -28,13 +38,16 @@ const HAIR_STYLES: Record<Sex, Choice<HairStyle>[]> = {
   brother: [
     ['short', 'Scurt'],
     ['parted', 'Cărare'],
+    ['wavy', 'Ondulat'],
     ['curly', 'Creț'],
     ['balding', 'Rar'],
   ],
   sister: [
     ['long', 'Lung'],
+    ['bob', 'Scurt'],
     ['bun', 'Coc'],
     ['ponytail', 'Coadă'],
+    ['braid', 'Împletit'],
     ['curly', 'Creț'],
   ],
 };
@@ -54,8 +67,51 @@ const OUTFITS: Record<Sex, Choice<Outfit>[]> = {
 const ITEMS: Choice<HandItem>[] = [
   ['bible', 'Biblie'],
   ['magazine', 'Revistă'],
+  ['tablet', 'Tabletă'],
+  ['flowers', 'Flori'],
+  ['umbrella', 'Umbrelă'],
+  ['tea', 'Ceai'],
   ['none', 'Nimic'],
 ];
+
+const FACES: Choice<Face>[] = [
+  ['smile', 'Zâmbet'],
+  ['grin', 'Voios'],
+  ['wink', 'Jucăuș'],
+  ['serene', 'Senin'],
+  ['curious', 'Curios'],
+  ['shy', 'Timid'],
+];
+
+const HAIR_PIECES: Record<Sex, Choice<HairPiece>[]> = {
+  brother: [['none', 'Nimic']],
+  sister: [
+    ['none', 'Nimic'],
+    ['band', 'Bentiță'],
+    ['bow', 'Fundă'],
+    ['flower', 'Floare'],
+  ],
+};
+
+const NECKWEAR: Record<Sex, Choice<Neckwear>[]> = {
+  brother: [
+    ['tie', 'Cravată'],
+    ['bowtie', 'Papion'],
+  ],
+  sister: [
+    ['none', 'Nimic'],
+    ['beads', 'Mărgele'],
+    ['scarf', 'Eșarfă'],
+  ],
+};
+
+/** The items whose colour can be chosen. */
+const ITEM_COLOR_LABELS: Partial<Record<HandItem, string>> = {
+  bible: 'Copertă',
+  flowers: 'Flori',
+  umbrella: 'Umbrelă',
+  tea: 'Cană',
+};
 
 const TOP_LABELS: Record<Outfit, string> = {
   suit: 'Sacou',
@@ -66,8 +122,14 @@ const TOP_LABELS: Record<Outfit, string> = {
 };
 
 export const DEFAULT_CLOTHES: Record<Sex, Partial<PawnLook>> = {
-  brother: { hair: 'short', outfit: 'suit' },
-  sister: { hair: 'long', outfit: 'skirt', beard: false },
+  brother: {
+    hair: 'short',
+    outfit: 'suit',
+    neckwear: 'tie',
+    hairPiece: 'none',
+    earrings: false,
+  },
+  sister: { hair: 'long', outfit: 'skirt', neckwear: 'none', beard: false, moustache: false },
 };
 
 export function optionRowsFor(tab: PawnTab, look: PawnLook): OptionRow[] {
@@ -93,25 +155,40 @@ export function optionRowsFor(tab: PawnTab, look: PawnLook): OptionRow[] {
       change: { [key]: index } as Partial<PawnLook>,
     })),
   });
-  const toggle = (label: string, key: 'glasses' | 'beard' | 'bag' | 'badge') => ({
+  const toggle = (
+    label: string,
+    key: 'glasses' | 'freckles' | 'beard' | 'moustache' | 'earrings' | 'bag' | 'badge',
+  ) => ({
     label,
     isSelected: look[key],
     change: { [key]: !look[key] },
   });
 
+  const itemColorLabel = ITEM_COLOR_LABELS[look.item];
+
   switch (tab) {
-    case 'person':
+    case 'face':
       return [
-        choices('Păr', 'hair', HAIR_STYLES[look.sex]),
-        colors('Nuanță', 'hairColor', HAIR),
+        choices('Expresie', 'face', FACES),
+        colors('Ochi', 'eyeColor', EYES),
         colors('Piele', 'skin', SKIN),
         {
           label: 'Detalii',
           options: [
             toggle('Ochelari', 'glasses'),
-            ...(isBrother ? [toggle('Barbă', 'beard')] : []),
+            toggle('Pistrui', 'freckles'),
+            ...(isBrother
+              ? [toggle('Barbă', 'beard'), toggle('Mustață', 'moustache')]
+              : [toggle('Cercei', 'earrings')]),
           ],
         },
+      ];
+    case 'hair':
+      return [
+        choices('Păr', 'hair', HAIR_STYLES[look.sex]),
+        colors('Nuanță', 'hairColor', HAIR),
+        ...(isBrother ? [] : [choices('În păr', 'hairPiece', HAIR_PIECES.sister)]),
+        ...(look.hairPiece === 'none' ? [] : [colors('Culoare', 'hairPieceColor', FABRIC)]),
       ];
     case 'clothes':
       return [
@@ -120,13 +197,14 @@ export function optionRowsFor(tab: PawnTab, look: PawnLook): OptionRow[] {
         ...(look.outfit === 'dress'
           ? []
           : [colors(look.outfit === 'skirt' ? 'Fustă' : 'Pantaloni', 'bottomColor', FABRIC)]),
-        ...(isBrother ? [colors('Cravată', 'tieColor', FABRIC)] : []),
+        choices('La gât', 'neckwear', NECKWEAR[look.sex]),
+        ...(look.neckwear === 'none' ? [] : [colors('Culoare', 'tieColor', FABRIC)]),
         colors('Soclu', 'baseColor', FABRIC),
       ];
     case 'items':
       return [
         choices('În mână', 'item', ITEMS),
-        ...(look.item === 'bible' ? [colors('Copertă', 'itemColor', FABRIC)] : []),
+        ...(itemColorLabel ? [colors(itemColorLabel, 'itemColor', FABRIC)] : []),
         { label: 'Detalii', options: [toggle('Geantă', 'bag'), toggle('Ecuson', 'badge')] },
         ...(look.bag ? [colors('Geantă', 'bagColor', FABRIC)] : []),
       ];
@@ -143,11 +221,19 @@ export function randomLook(sex: Sex): PawnLook {
     skin: index(SKIN.length),
     hair: oneOf(HAIR_STYLES[sex]),
     hairColor: index(HAIR.length),
-    glasses: chance(2),
+    hairPiece: chance(2) ? oneOf(HAIR_PIECES[sex]) : 'none',
+    hairPieceColor: fabric(),
+    face: oneOf(FACES),
+    eyeColor: index(EYES.length),
+    glasses: chance(3),
+    freckles: chance(5),
     beard: sex === 'brother' && chance(3),
+    moustache: sex === 'brother' && chance(5),
+    earrings: sex === 'sister' && chance(2),
     outfit: oneOf(OUTFITS[sex]),
     topColor: fabric(),
     bottomColor: fabric(),
+    neckwear: oneOf(NECKWEAR[sex]),
     tieColor: fabric(),
     baseColor: fabric(),
     item: oneOf(ITEMS),
@@ -167,11 +253,16 @@ export function isValidLook(value: unknown): value is PawnLook {
     Number.isInteger(index) && index >= 0 && index < shades.length;
   return (
     isOneOf(HAIR_STYLES[look.sex], look.hair) &&
+    isOneOf(HAIR_PIECES[look.sex], look.hairPiece) &&
+    isOneOf(FACES, look.face) &&
     isOneOf(OUTFITS[look.sex], look.outfit) &&
+    isOneOf(NECKWEAR[look.sex], look.neckwear) &&
     isOneOf(ITEMS, look.item) &&
     isShadeOf(SKIN, look.skin) &&
     isShadeOf(HAIR, look.hairColor) &&
+    isShadeOf(EYES, look.eyeColor) &&
     [
+      look.hairPieceColor,
       look.topColor,
       look.bottomColor,
       look.tieColor,
@@ -179,6 +270,14 @@ export function isValidLook(value: unknown): value is PawnLook {
       look.itemColor,
       look.bagColor,
     ].every((index) => isShadeOf(FABRIC, index)) &&
-    [look.glasses, look.beard, look.bag, look.badge].every((flag) => typeof flag === 'boolean')
+    [
+      look.glasses,
+      look.freckles,
+      look.beard,
+      look.moustache,
+      look.earrings,
+      look.bag,
+      look.badge,
+    ].every((flag) => typeof flag === 'boolean')
   );
 }

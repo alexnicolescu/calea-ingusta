@@ -100,6 +100,19 @@ describe('questions', () => {
     expect(closedQuestion).toMatchObject({ stepId: game.stepId, question: { answer: 'Noe' } });
   });
 
+  it('lets those who already have all the points encourage for free, in that turn only', () => {
+    const game = gameAt(question);
+    const { id } = activePlayer(game);
+    const friend = game.players[1].id;
+    activePlayer(game).points = 10;
+    const answered = play(engine, game, { type: 'answer', answer: 'Noe' });
+    const atTheEnd = play(engine, answered, { type: 'continue' });
+    expect(privateViewOf(atTheEnd, id, SAMPLE_BANK).encouragementCost).toBe(0);
+    const after = play(engine, atTheEnd, { type: 'encourage', playerId: friend });
+    expect(after.players[0]).toMatchObject({ points: 10, hasPlenty: false });
+    expect(after.players[1].points).toBe(7);
+  });
+
   it('does not punish a wrong answer, but remembers it', () => {
     const state = play(engine, gameAt(question), { type: 'answer', answer: 'Moise' });
     expect(activePlayer(state).points).toBe(6);

@@ -30,7 +30,7 @@ export class PawnEditor {
   protected readonly profile = inject(Profile);
 
   protected readonly tabs = PAWN_TABS;
-  protected readonly tab = signal<PawnTab>('person');
+  protected readonly tab = signal<PawnTab>('face');
   protected readonly mood = signal<Mood>('calm');
   protected readonly fileMessage = signal('');
   protected readonly maxNameLength = MAX_NAME_LENGTH;

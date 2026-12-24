@@ -1,4 +1,4 @@
-import { DEFAULT_PAWN } from '../../domain/model/pawn';
+import { DEFAULT_PAWN, PawnLook } from '../../domain/model/pawn';
 import { pawnFromText, pawnToText } from './pawn-file';
 import { randomLook } from '../shared/pawn/pawn-options';
 
@@ -10,6 +10,17 @@ describe('A pawn file', () => {
         expect(pawnFromText(pawnToText(look))).toEqual(look);
       }
     }
+  });
+
+  it('brings back a pawn from before there were faces to choose', () => {
+    const { face, eyeColor, neckwear, hairPiece, ...old } = DEFAULT_PAWN;
+    expect(pawnFromText(pawnToText(old as PawnLook))).toEqual({
+      ...old,
+      face,
+      eyeColor,
+      neckwear,
+      hairPiece,
+    });
   });
 
   it.each([

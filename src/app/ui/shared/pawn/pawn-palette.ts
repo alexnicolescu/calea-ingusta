@@ -32,3 +32,11 @@ export const FABRIC: Shade[] = [
   shade('Maro', '#8a5a3c', '#65402a'),
   shade('Crem', '#efe0bd', '#cdb98d'),
 ];
+
+export const EYES: Shade[] = [
+  shade('Negri', '#2b2436', '#2b2436'),
+  shade('Căprui', '#8a5426', '#2b2436'),
+  shade('Verzi', '#3f9464', '#2b2436'),
+  shade('Albaștri', '#3d8bd4', '#2b2436'),
+  shade('Gri', '#7d8b9c', '#2b2436'),
+];

@@ -75,7 +75,7 @@ export function mustDiscard(game: GameContext, player: Player): boolean {
 }
 
 export function costToEncourage(game: GameContext, player: Player): number {
-  return game.roundEvent.rules.freeEncouragement
+  return game.roundEvent.rules.freeEncouragement || player.hasPlenty
     ? 0
     : encouragementCost(game.values, player.encouragementStreak);
 }

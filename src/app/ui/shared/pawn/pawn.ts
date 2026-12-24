@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { PawnLook } from '../../../domain/model/pawn';
+import { completeLook, PawnLook } from '../../../domain/model/pawn';
 import { appearanceOf, Mood, visibleParts } from './pawn-appearance';
 
 @Component({
@@ -9,7 +9,7 @@ import { appearanceOf, Mood, visibleParts } from './pawn-appearance';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Pawn {
-  readonly look = input.required<PawnLook>();
+  readonly look = input.required<PawnLook, PawnLook>({ transform: completeLook });
   readonly mood = input<Mood>('calm');
   readonly label = input('Pion');
 

@@ -49,27 +49,29 @@
   @for (row of rows(); track row.label + $index) {
     <div class="options">
       <span class="label">{{ row.label }}</span>
-      @for (option of row.options; track option.label) {
-        @if (option.color) {
-          <button
-            type="button"
-            class="swatch"
-            [style.background]="option.color"
-            [attr.aria-label]="option.label"
-            [attr.aria-pressed]="option.isSelected"
-            (click)="change(option.change)"
-          ></button>
-        } @else {
-          <button
-            type="button"
-            class="button grow"
-            [attr.aria-pressed]="option.isSelected"
-            (click)="change(option.change)"
-          >
-            {{ option.label }}
-          </button>
+      <div class="values">
+        @for (option of row.options; track option.label) {
+          @if (option.color) {
+            <button
+              type="button"
+              class="swatch"
+              [style.background]="option.color"
+              [attr.aria-label]="option.label"
+              [attr.aria-pressed]="option.isSelected"
+              (click)="change(option.change)"
+            ></button>
+          } @else {
+            <button
+              type="button"
+              class="button grow"
+              [attr.aria-pressed]="option.isSelected"
+              (click)="change(option.change)"
+            >
+              {{ option.label }}
+            </button>
+          }
         }
-      }
+      </div>
     </div>
   }
 
