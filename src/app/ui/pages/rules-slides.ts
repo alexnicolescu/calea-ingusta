@@ -47,7 +47,7 @@ export const RULES_SLIDES: RulesSlide[] = [
     presenter: 'sister',
     mood: 'sad',
     title: 'Încercările',
-    text: 'Zarul se adună cu spiritualitatea ta. Dacă dai 1, cedezi oricât de puternic ai fi, iar cu 6 reziști mereu. Cartea Ajutorul bătrânilor te întărește când ai sub 6 puncte, iar după un păcat grav ai nevoie de ea.',
+    text: 'Se adună zarul și spiritualitatea ta. Cu 1 la zar cedezi mereu, cu 6 reziști mereu. Dacă ești slab sau ai căzut, folosește cartea Ajutorul bătrânilor.',
   },
   {
     presenter: 'brother',
