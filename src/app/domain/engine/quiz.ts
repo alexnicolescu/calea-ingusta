@@ -13,15 +13,13 @@ import { pick } from './random';
 const CATEGORIES: QuestionCategory[] = ['bible', 'history', 'meeting', 'preaching'];
 const AUXILIARY_PIONEER_POINTS = 2;
 
-/** Only Bible and history questions have levels; the others are short and easy. */
-export function hasLevels(category: QuestionCategory): boolean {
+/** Personal study is rewarded for Bible and history questions only. */
+export function isAboutStudy(category: QuestionCategory): boolean {
   return category === 'bible' || category === 'history';
 }
 
 export function askQuestion(game: GameContext, player: Player, category: QuestionCategory): void {
-  const level = hasLevels(category)
-    ? pick(game.random, DIFFICULTIES[game.state.setup.difficulty].levels)
-    : 'easy';
+  const level = pick(game.random, DIFFICULTIES[game.state.setup.difficulty].levels);
   const question = drawQuestion(game, { category, level }, player.id);
   game.doFirst({
     kind: 'question',

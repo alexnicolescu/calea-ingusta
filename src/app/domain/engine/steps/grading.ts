@@ -4,7 +4,7 @@ import { Question } from '../../model/question';
 import { Reward, StepOf } from '../../model/step';
 import { GameContext } from '../game-context';
 import { addCard, gainPoints } from '../player-rules';
-import { hasLevels, lessonOf, rememberMissed } from '../quiz';
+import { isAboutStudy, lessonOf, rememberMissed } from '../quiz';
 
 const ANSWERS_FOR_STUDY_CARD = 2;
 
@@ -17,7 +17,7 @@ export function gradeRight(
   const gains: string[] = [`+${gainPoints(game, player, reward.points)}`];
   if (reward.card && addCard(player, reward.card)) gains.push(CARDS[reward.card].name);
   if (
-    hasLevels(game.questions.get(questionId).category) &&
+    isAboutStudy(game.questions.get(questionId).category) &&
     ++player.studyStreak === ANSWERS_FOR_STUDY_CARD
   ) {
     player.studyStreak = 0;
@@ -41,7 +41,7 @@ export function gradeWrong(
   player: Player,
   question: Question,
 ): StepOf<'notice'> {
-  if (hasLevels(question.category)) player.studyStreak = 0;
+  if (isAboutStudy(question.category)) player.studyStreak = 0;
   rememberMissed(game, player, question.id);
   return {
     kind: 'notice',

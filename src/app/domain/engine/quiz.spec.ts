@@ -1,13 +1,15 @@
 import { DEFAULT_DIFFICULTY, DIFFICULTIES } from '../content/difficulties';
 import { Difficulty } from '../model/game-state';
+import { QuestionCategory } from '../model/question';
 import { alwaysRolling, newGame, SAMPLE_BANK } from '../testing/game-fixtures';
 import { GameContext } from './game-context';
 import { GameEngine } from './game-engine';
 import { askQuestion } from './quiz';
 
+const CATEGORIES: QuestionCategory[] = ['bible', 'history', 'meeting', 'preaching'];
 const PLACES = [1, 2, 3, 4, 5, 6];
 
-function askedLevel(difficulty: Difficulty, place: number, category: 'bible' | 'meeting') {
+function askedLevel(difficulty: Difficulty, place: number, category: QuestionCategory) {
   const random = alwaysRolling(place);
   const state = newGame(new GameEngine(SAMPLE_BANK, random), 3, difficulty);
   const game = new GameContext(state, random, SAMPLE_BANK);
@@ -21,12 +23,10 @@ describe('the difficulty of a game', () => {
     expect(DEFAULT_DIFFICULTY).toBe('medium');
   });
 
-  it.each(['easy', 'medium', 'hard'] as const)('%s decides the levels of the questions', (name) => {
-    const asked = PLACES.map((place) => askedLevel(name, place, 'bible'));
-    expect(asked).toEqual(DIFFICULTIES[name].levels);
-  });
-
-  it('leaves the short questions about meetings as they are', () => {
-    expect(askedLevel('hard', 6, 'meeting')).toBe('easy');
+  describe.each(['easy', 'medium', 'hard'] as const)('%s', (name) => {
+    it.each(CATEGORIES)('decides the levels of the questions about %s', (category) => {
+      const asked = PLACES.map((place) => askedLevel(name, place, category));
+      expect(asked).toEqual(DIFFICULTIES[name].levels);
+    });
   });
 });

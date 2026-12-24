@@ -7,7 +7,7 @@ interface DifficultyRule {
   name: string;
   /** What to expect, in a few words. */
   hint: string;
-  /** One of these is picked for every question that has levels. */
+  /** One of these is picked for every question of a player. */
   levels: QuestionLevel[];
 }
 
