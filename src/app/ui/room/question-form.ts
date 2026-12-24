@@ -75,7 +75,6 @@ export class QuestionForm {
 
   protected readonly caption = computed(() => {
     const { category, level } = this.question();
-    const hasLevel = category === 'bible' || category === 'history';
-    return CATEGORY_NAMES[category] + (hasLevel ? `, ${LEVEL_NAMES[level]}` : '');
+    return `${CATEGORY_NAMES[category]}, ${LEVEL_NAMES[level]}`;
   });
 }
