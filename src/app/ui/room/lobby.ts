@@ -1,14 +1,17 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { roomUrl } from '../../application/room-code';
 import { MAX_PLAYERS, MIN_PLAYERS } from '../../domain/content/game-lengths';
-import { GameSetup } from '../../domain/model/game-state';
+import { RoomSetup } from '../../domain/model/game-state';
 import { PlayerIdentity } from '../../domain/model/player';
 import { Pawn } from '../shared/pawn/pawn';
+import { PreferencesForm } from '../shared/preferences-form';
+import { QrCode } from '../shared/qr-code';
 import { createBot } from './create-bot';
 import { SetupForm } from './setup-form';
 
 @Component({
   selector: 'app-lobby',
-  imports: [Pawn, SetupForm],
+  imports: [Pawn, PreferencesForm, QrCode, SetupForm],
   templateUrl: './lobby.html',
   styleUrl: './lobby.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -16,17 +19,20 @@ import { SetupForm } from './setup-form';
 export class Lobby {
   readonly code = input.required<string>();
   readonly members = input.required<PlayerIdentity[]>();
-  readonly setup = input.required<GameSetup>();
+  readonly setup = input.required<RoomSetup>();
+  readonly online = input<ReadonlySet<string>>(new Set());
+  readonly myId = input('');
   readonly isHost = input(false);
   readonly isStarting = input(false);
-  readonly setupChanged = output<GameSetup>();
+  readonly setupChanged = output<RoomSetup>();
   readonly started = output<void>();
   readonly botAdded = output<PlayerIdentity>();
-  /** The id of the bot. */
-  readonly botRemoved = output<string>();
+  /** The id of the person or bot that the host takes out. */
+  readonly memberRemoved = output<string>();
 
   protected readonly maxPlayers = MAX_PLAYERS;
   protected readonly address = location.host;
+  protected readonly url = computed(() => roomUrl(this.code()));
   protected readonly canShare = 'share' in navigator;
   protected readonly canStart = computed(
     () => this.members().length >= MIN_PLAYERS && this.members().length <= MAX_PLAYERS,
@@ -41,8 +47,9 @@ export class Lobby {
   }
 
   protected share(): void {
-    const url = `${location.origin}/camera/${this.code()}`;
     // Closing the share sheet rejects the promise; there is nothing to do about it.
-    navigator.share({ title: 'Calea îngustă', text: `Codul: ${this.code()}`, url }).catch(() => {});
+    navigator
+      .share({ title: 'Calea îngustă', text: `Codul: ${this.code()}`, url: this.url() })
+      .catch(() => {});
   }
 }

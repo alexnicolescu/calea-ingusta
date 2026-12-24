@@ -30,6 +30,13 @@ app-pawn {
   width: 72px;
   height: 90px;
 }
+app-qr-code {
+  width: 168px;
+  margin: 8px auto 12px;
+}
+.away {
+  opacity: 0.4;
+}
 .remove {
   min-height: 44px;
   padding: 4px 14px;

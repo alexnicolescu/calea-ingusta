@@ -36,11 +36,3 @@ app-pawn {
 .off {
   opacity: 0.5;
 }
-input[type='checkbox'] {
-  width: 22px;
-  height: 22px;
-}
-label.row {
-  min-height: 44px;
-  margin-right: 14px;
-}

@@ -1,8 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
+import { isCorrect } from '../../domain/engine/answer-checker';
+import { lessonAbout } from '../../domain/engine/quiz';
+import { Answer } from '../../domain/model/question';
 import { StepKind } from '../../domain/model/step';
 import { GameView } from '../../domain/model/views';
 import { Countdown } from '../shared/countdown';
 import { Die } from '../shared/die';
+import { LessonView } from '../shared/lesson-view';
 import { QuestionForm } from './question-form';
 
 const DOING: Record<StepKind, string> = {
@@ -20,7 +24,7 @@ const DOING: Record<StepKind, string> = {
 /** What everybody may know about somebody else's turn. */
 @Component({
   selector: 'app-turn-caption',
-  imports: [Countdown, Die, QuestionForm],
+  imports: [Countdown, Die, LessonView, QuestionForm],
   template: `
     <div class="row">
       @if (die(); as side) {
@@ -32,7 +36,18 @@ const DOING: Record<StepKind, string> = {
     </div>
     @if (game().step.question; as question) {
       <app-countdown [seconds]="game().step.seconds" [stepId]="game().step.id" />
-      <app-question-form [question]="question" [readOnly]="true" />
+      @if (!canAnswer()) {
+        <app-question-form [question]="question" [readOnly]="true" />
+      } @else if (isWaiting()) {
+        <p class="soft">Ai răspuns pentru tine. Afli îndată dacă ai știut.</p>
+      } @else {
+        <p class="soft">Răspunde și tu, doar pentru tine:</p>
+        <app-question-form [question]="question" (answered)="answer($event)" />
+      }
+    } @else if (result(); as result) {
+      <h2 [class.good]="result.isRight">{{ result.isRight ? 'Ai știut!' : 'Nu este corect' }}</h2>
+      <app-lesson [lesson]="result.lesson" />
+      <button type="button" class="button" (click)="myAnswer.set(null)">Am înțeles</button>
     }
   `,
   styles: `
@@ -41,11 +56,30 @@ const DOING: Record<StepKind, string> = {
       flex-direction: column;
       gap: 10px;
     }
+    .good {
+      color: var(--good);
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TurnCaption {
   readonly game = input.required<GameView>();
+
+  /** Lets this player answer too, only to learn: nothing is sent and nothing is gained. */
+  readonly canAnswer = input(false);
+
+  protected readonly myAnswer = signal<{ stepId: number; answer: Answer } | null>(null);
+  protected readonly isWaiting = computed(() => this.myAnswer()?.stepId === this.game().step.id);
+  /** Known only after the player on turn has answered. */
+  protected readonly result = computed(() => {
+    const mine = this.myAnswer();
+    const closed = this.game().closedQuestion;
+    if (!mine || closed?.stepId !== mine.stepId) return null;
+    return {
+      isRight: isCorrect(closed.question, mine.answer),
+      lesson: lessonAbout(closed.question),
+    };
+  });
 
   protected readonly doing = computed(() => DOING[this.game().step.kind]);
   protected readonly activeName = computed(
@@ -57,4 +91,8 @@ export class TurnCaption {
       ? lastMove.die
       : null;
   });
+
+  protected answer(answer: Answer): void {
+    this.myAnswer.set({ stepId: this.game().step.id, answer });
+  }
 }

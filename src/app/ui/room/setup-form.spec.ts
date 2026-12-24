@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { DEFAULT_SETUP } from '../../application/game-host';
-import { GameSetup } from '../../domain/model/game-state';
+import { RoomSetup } from '../../domain/model/game-state';
 import { SetupForm } from './setup-form';
 
 describe('SetupForm', () => {
@@ -9,7 +9,7 @@ describe('SetupForm', () => {
     fixture.componentRef.setInput('setup', DEFAULT_SETUP);
     fixture.componentRef.setInput('playerCount', playerCount);
     fixture.componentRef.setInput('readOnly', readOnly);
-    const changes: GameSetup[] = [];
+    const changes: RoomSetup[] = [];
     fixture.componentInstance.changed.subscribe((setup) => changes.push(setup));
     fixture.detectChanges();
     const buttons = [...fixture.nativeElement.querySelectorAll('button')] as HTMLButtonElement[];
@@ -27,6 +27,14 @@ describe('SetupForm', () => {
     const { button, changes } = create();
     button('Greu').click();
     expect(changes).toEqual([{ ...DEFAULT_SETUP, difficulty: 'hard' }]);
+  });
+
+  it('follows the number of players until the host chooses a board', () => {
+    const { button, changes } = create({ playerCount: 6 });
+    expect(button('36').getAttribute('aria-pressed')).toBe('true');
+    button('48').click();
+    button('36').click();
+    expect(changes.map(({ boardSize }) => boardSize)).toEqual([48, null]);
   });
 
   it('cannot be changed by the other players', () => {

@@ -8,12 +8,12 @@ import { GameEngine } from '../domain/engine/game-engine';
 import { privateViewOf, publicViewOf } from '../domain/engine/projector';
 import { QuestionBank } from '../domain/engine/question-bank';
 import { secondsFor } from '../domain/engine/steps/step-registry';
-import { GameSetup, GameState } from '../domain/model/game-state';
+import { GameState, RoomSetup } from '../domain/model/game-state';
 import { DEFAULT_VALUES } from '../domain/model/game-values';
 import { Player, PlayerIdentity } from '../domain/model/player';
 import { StepKind } from '../domain/model/step';
 import { ReceivedCommand, RoomRepository } from '../infrastructure/room-repository';
-import { readStored, writeStored } from './stored-signal';
+import { readStored, removeStored, writeStored } from './stored-signal';
 
 /** Time for the pawn to walk and for the network, on top of the time to decide. */
 const GRACE_SECONDS = 4;
@@ -27,10 +27,10 @@ const BOT_SECONDS_FOR_STEP: Partial<Record<StepKind, number>> = {
   groupQuestion: 5,
 };
 
-export const DEFAULT_SETUP: GameSetup = {
+export const DEFAULT_SETUP: RoomSetup = {
   length: 'short',
   difficulty: DEFAULT_DIFFICULTY,
-  boardSize: suggestedBoardSize(1),
+  boardSize: null,
   values: { ...DEFAULT_VALUES },
 };
 
@@ -41,7 +41,8 @@ export const DEFAULT_SETUP: GameSetup = {
 @Injectable()
 export class GameHost {
   private readonly rooms = inject(RoomRepository);
-  private readonly subscriptions = new Subscription();
+  /** Everything that runs only while a game goes on. */
+  private running = new Subscription();
   private readonly offlineSince = new Map<string, number>();
 
   private code = '';
@@ -55,7 +56,7 @@ export class GameHost {
   private readonly lastPublished = new Map<string, string>();
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.subscriptions.unsubscribe());
+    inject(DestroyRef).onDestroy(() => this.running.unsubscribe());
   }
 
   /** Opens the lobby, or takes the game up again after the page was closed. */
@@ -67,7 +68,7 @@ export class GameHost {
     else await this.changeSetup(DEFAULT_SETUP);
   }
 
-  changeSetup(setup: GameSetup): Promise<void> {
+  changeSetup(setup: RoomSetup): Promise<void> {
     return this.rooms.publish(this.code, { phase: 'lobby', hostId: this.hostId, setup });
   }
 
@@ -75,29 +76,51 @@ export class GameHost {
     return this.rooms.saveMember(this.code, bot);
   }
 
-  removeBot(botId: string): Promise<void> {
-    return this.rooms.removeMember(this.code, botId);
+  removeMember(memberId: string): Promise<void> {
+    return this.rooms.removeMember(this.code, memberId);
   }
 
-  async start(setup: GameSetup, players: PlayerIdentity[]): Promise<void> {
+  async start(roomSetup: RoomSetup, players: PlayerIdentity[]): Promise<void> {
     await this.loadEngine();
+    const boardSize = roomSetup.boardSize ?? suggestedBoardSize(players.length);
+    const setup = { ...roomSetup, boardSize };
+    await this.clearGameOf(players);
     await this.run(this.engine.create({ hostId: this.hostId, setup, players }));
+  }
+
+  /** Goes back to the lobby of the same room, with the same settings. */
+  async playAgain(): Promise<void> {
+    const { setup, players } = this.current;
+    this.running.unsubscribe();
+    this.running = new Subscription();
+    this.state = null;
+    this.lastPublished.clear();
+    this.offlineSince.clear();
+    removeStored(this.storageKey);
+    const isSuggestedSize = setup.boardSize === suggestedBoardSize(players.length);
+    await this.changeSetup({ ...setup, boardSize: isSuggestedSize ? null : setup.boardSize });
+    await this.clearGameOf(players);
+  }
+
+  private async clearGameOf(players: PlayerIdentity[]): Promise<void> {
+    const people = players.filter(({ isBot }) => !isBot);
+    await Promise.all(people.map(({ id }) => this.rooms.clearGameOf(this.code, id)));
   }
 
   private async run(state: GameState): Promise<void> {
     await this.loadEngine();
     this.accept(state);
     const playerIds = peopleOf(state).map(({ id }) => id);
-    this.subscriptions.add(
+    this.running.add(
       this.rooms
         .watchCommands(this.code, playerIds)
         .subscribe((commands) => this.handleCommands(commands)),
     );
-    this.subscriptions.add(
+    this.running.add(
       this.rooms.watchOnline(this.code).subscribe((online) => this.handleOnline(online)),
     );
     const clock = setInterval(() => this.checkTime(), 1000);
-    this.subscriptions.add(() => clearInterval(clock));
+    this.running.add(() => clearInterval(clock));
   }
 
   private async loadEngine(): Promise<void> {

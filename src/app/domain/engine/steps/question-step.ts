@@ -19,6 +19,7 @@ export const questionStep: StepHandler<'question'> = {
 
 function grade(game: GameContext, step: StepOf<'question'>, answer: Answer): void {
   const question = game.questions.get(step.questionId);
+  game.state.closedQuestion = { stepId: game.state.stepId, question };
   if (isCorrect(question, answer)) {
     game.doFirst(gradeRight(game, game.active, step));
     continueTurn(game);

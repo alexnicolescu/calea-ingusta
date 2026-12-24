@@ -17,7 +17,25 @@
     </main>
   }
   @case ('ready') {
-    @if (session.game(); as game) {
+    @if (finale(); as last) {
+      <app-finale
+        [game]="last.game"
+        [me]="last.me"
+        [myId]="session.myId()"
+        (pointsRevealed)="session.send({ type: 'revealPoints' })"
+      >
+        @if (session.isHost()) {
+          <button type="button" class="button primary" (click)="playAgain()">Încă o partidă</button>
+        } @else if (lobby()) {
+          <button type="button" class="button primary" (click)="finale.set(null)">
+            Încă o partidă
+          </button>
+        } @else {
+          <p class="soft">Gazda poate începe încă o partidă, în aceeași cameră.</p>
+        }
+        <a class="button" routerLink="/">Ies din cameră</a>
+      </app-finale>
+    } @else if (session.game(); as game) {
       @if (!session.isPlayer()) {
         <main class="page">
           <h1>Partida a început deja</h1>
@@ -25,14 +43,7 @@
           <a class="button primary" [routerLink]="['/ecran', session.code()]">Privesc partida</a>
         </main>
       } @else if (session.me(); as me) {
-        @if (game.phase === 'finished') {
-          <app-finale
-            [game]="game"
-            [me]="me"
-            [myId]="session.myId()"
-            (pointsRevealed)="session.send({ type: 'revealPoints' })"
-          />
-        } @else {
+        @if (game.phase === 'playing') {
           <app-game-table
             [game]="game"
             [me]="me"
@@ -44,17 +55,28 @@
       }
     } @else if (lobby(); as lobby) {
       <main class="page">
-        <app-lobby
-          [code]="session.code()"
-          [members]="session.members()"
-          [setup]="lobby.setup"
-          [isHost]="session.isHost()"
-          [isStarting]="isStarting()"
-          (setupChanged)="changeSetup($event)"
-          (started)="start()"
-          (botAdded)="host.addBot($event)"
-          (botRemoved)="host.removeBot($event)"
-        />
+        @if (!session.wasRemoved()) {
+          <app-lobby
+            [code]="session.code()"
+            [members]="session.members()"
+            [online]="session.online()"
+            [myId]="session.myId()"
+            [setup]="lobby.setup"
+            [isHost]="session.isHost()"
+            [isStarting]="isStarting()"
+            (setupChanged)="changeSetup($event)"
+            (started)="start()"
+            (botAdded)="host.addBot($event)"
+            (memberRemoved)="host.removeMember($event)"
+          />
+        } @else {
+          <h1>Nu mai ești în cameră</h1>
+          <p>Gazda te-a scos din listă. Dacă vrei să joci, poți intra din nou.</p>
+          <button type="button" class="button primary" (click)="session.takeSeat()">
+            Intru din nou
+          </button>
+          <a class="button" routerLink="/">Înapoi</a>
+        }
       </main>
     }
   }

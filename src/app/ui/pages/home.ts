@@ -1,14 +1,14 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { Preferences } from '../../application/preferences';
 import { Profile } from '../../application/profile';
 import { isRoomCode, normalizeRoomCode } from '../../application/room-code';
 import { RoomCreator } from '../../application/room-creator';
 import { Pawn } from '../shared/pawn/pawn';
+import { PreferencesForm } from '../shared/preferences-form';
 
 @Component({
   selector: 'app-home',
-  imports: [Pawn, RouterLink],
+  imports: [Pawn, PreferencesForm, RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -17,7 +17,6 @@ export class Home {
   private readonly router = inject(Router);
   private readonly roomCreator = inject(RoomCreator);
   protected readonly profile = inject(Profile);
-  protected readonly preferences = inject(Preferences);
 
   protected readonly code = signal('');
   protected readonly isCreating = signal(false);

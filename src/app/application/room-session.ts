@@ -35,15 +35,26 @@ export class RoomSession {
     const players = this.game()?.players ?? this.members();
     return players.some(({ id }) => id === this.myId());
   });
+  /** Whether the host took this player out of the lobby. */
+  readonly wasRemoved = computed(() => this.members().length > 0 && !this.isPlayer());
   readonly isMyTurn = computed(() => this.game()?.activeId === this.myId());
 
   joinAsPlayer(code: string): Promise<void> {
     return this.enter(code, async (id) => {
-      const member = { id, name: this.profile.name().trim(), pawn: this.profile.pawn() };
-      await this.rooms.saveMember(code, member);
+      await this.takeSeat();
       this.rooms.markOnline(code, id);
       this.follow(this.rooms.watchPrivateView(code, id), (view) => this.me.set(view));
     });
+  }
+
+  /** Also for somebody whom the host took out of the lobby. */
+  takeSeat(): Promise<void> {
+    const member = {
+      id: this.myId(),
+      name: this.profile.name().trim(),
+      pawn: this.profile.pawn(),
+    };
+    return this.rooms.saveMember(this.code(), member);
   }
 
   /** A shared screen only watches: it never receives anything private. */

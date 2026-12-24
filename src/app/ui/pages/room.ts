@@ -3,6 +3,7 @@ import {
   Component,
   computed,
   DestroyRef,
+  effect,
   inject,
   input,
   OnInit,
@@ -14,6 +15,7 @@ import { Profile } from '../../application/profile';
 import { normalizeRoomCode } from '../../application/room-code';
 import { RoomSession } from '../../application/room-session';
 import { keepScreenOn } from '../../application/wake-lock';
+import { GameView, PrivateView } from '../../domain/model/views';
 import { Finale } from '../room/finale';
 import { GameTable } from '../room/game-table';
 import { Lobby } from '../room/lobby';
@@ -40,7 +42,16 @@ export class Room implements OnInit {
     return view?.phase === 'lobby' ? view : null;
   });
 
+  /** Stays on the screen until its reader leaves it, even if the host opens the next game. */
+  protected readonly finale = signal<{ game: GameView; me: PrivateView } | null>(null);
+
   constructor() {
+    effect(() => {
+      const game = this.session.game();
+      const me = this.session.me();
+      if (game?.phase === 'finished' && me) this.finale.set({ game, me });
+      if (game?.phase === 'playing') this.finale.set(null);
+    });
     inject(DestroyRef).onDestroy(keepScreenOn());
   }
 
@@ -58,7 +69,16 @@ export class Room implements OnInit {
     const lobby = this.lobby();
     if (!lobby) return;
     this.isStarting.set(true);
-    await this.host.start(lobby.setup, this.session.members());
+    try {
+      await this.host.start(lobby.setup, this.session.members());
+    } finally {
+      this.isStarting.set(false);
+    }
+  }
+
+  protected async playAgain(): Promise<void> {
+    await this.host.playAgain();
+    this.finale.set(null);
   }
 
   protected changeSetup(setup: Parameters<GameHost['changeSetup']>[0]): void {

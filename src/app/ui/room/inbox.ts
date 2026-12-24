@@ -45,11 +45,13 @@ const SHOW_MILLISECONDS = 6000;
 })
 export class Inbox {
   readonly notices = input.required<Notice[]>();
+  /** Keeps the news for later, while something with a clock needs the whole screen. */
+  readonly held = input(false);
 
   private readonly sounds = inject(Sounds);
   private readonly lastSeen = signal(0);
   protected readonly current = computed(() =>
-    this.notices().find(({ id }) => id > this.lastSeen()),
+    this.held() ? undefined : this.notices().find(({ id }) => id > this.lastSeen()),
   );
   private readonly currentId = computed(() => this.current()?.id);
 

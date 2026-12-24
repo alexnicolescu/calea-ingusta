@@ -47,7 +47,7 @@ const STATUS_NAMES: Record<StatusKind, string> = {
         (keyup.space)="isOpen.set(false)"
         (contextmenu)="$event.preventDefault()"
       >
-        Ține apăsat: punctele mele
+        Punctele mele (ține apăsat)
       </button>
       <button
         type="button"
@@ -93,6 +93,8 @@ const STATUS_NAMES: Record<StatusKind, string> = {
       color: var(--bad);
     }
     .hold {
+      padding-inline: 8px;
+      font-size: 0.95rem;
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;

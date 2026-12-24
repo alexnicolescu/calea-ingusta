@@ -3,13 +3,14 @@
   <app-pawn [look]="profile.pawn()" label="Pionul tău" />
 </div>
 <main class="page">
-  <a class="button" routerLink="/pion">
-    {{ profile.isComplete() ? profile.name() + ', schimbă pionul' : 'Fă-ți pionul' }}
+  <a class="button" [class.primary]="!profile.isComplete()" routerLink="/pion">
+    {{ profile.isComplete() ? profile.name() + ', schimbă pionul' : 'Fă-ți întâi pionul' }}
   </a>
 
   <button
     type="button"
-    class="button primary"
+    class="button"
+    [class.primary]="profile.isComplete()"
     [disabled]="isCreating() || !profile.isComplete()"
     (click)="create()"
   >
@@ -30,7 +31,11 @@
       (input)="changeCode($any($event.target))"
     />
     <div class="row">
-      <button class="button primary grow" [disabled]="!canJoin() || !profile.isComplete()">
+      <button
+        class="button grow"
+        [class.primary]="profile.isComplete()"
+        [disabled]="!canJoin() || !profile.isComplete()"
+      >
         Intru în joc
       </button>
       <a
@@ -45,22 +50,5 @@
 
   <a class="button" routerLink="/reguli">Cum se joacă</a>
 
-  <div class="row">
-    <label class="row"
-      ><input
-        type="checkbox"
-        [checked]="preferences.sound()"
-        (change)="preferences.sound.set($any($event.target).checked)"
-      />
-      Sunete</label
-    >
-    <label class="row"
-      ><input
-        type="checkbox"
-        [checked]="preferences.animations()"
-        (change)="preferences.animations.set($any($event.target).checked)"
-      />
-      Animații</label
-    >
-  </div>
+  <app-preferences-form />
 </main>

@@ -27,6 +27,7 @@ export function publicViewOf(state: GameState): GameView {
     roundEventId: state.roundEventId,
     activeId: state.players[state.activeIndex].id,
     step: publicStepOf(state),
+    closedQuestion: state.closedQuestion,
     lastMove: state.lastMove,
     cheer: state.cheer,
     outcomes:

@@ -1,5 +1,5 @@
 import { CardType } from './card';
-import { Dispute, GameSetup, GameState } from './game-state';
+import { ClosedQuestion, Dispute, GameSetup, GameState, RoomSetup } from './game-state';
 import { Notice } from './notice';
 import { PlayerIdentity, Status } from './player';
 import { Lesson, QuestionView } from './question';
@@ -31,7 +31,7 @@ export interface Outcome {
 export interface LobbyView {
   phase: 'lobby';
   hostId: string;
-  setup: GameSetup;
+  setup: RoomSetup;
 }
 
 /** What everybody sees, the shared screen included. */
@@ -45,6 +45,8 @@ export interface GameView {
   roundEventId: string;
   activeId: string;
   step: PublicStep;
+  /** For those who answered for themselves while somebody else was asked. */
+  closedQuestion: ClosedQuestion | null;
   lastMove: GameState['lastMove'];
   cheer: GameState['cheer'];
   outcomes: Outcome[];

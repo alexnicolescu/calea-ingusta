@@ -38,8 +38,11 @@ export class LocalStore extends RealtimeStore {
   }
 
   override async remove(path: string): Promise<void> {
-    localStorage.removeItem(PREFIX + path);
-    this.changes.next(path);
+    const below = Object.keys(this.childrenOf(path)).map((key) => `${path}/${key}`);
+    for (const removed of [path, ...below]) {
+      localStorage.removeItem(PREFIX + removed);
+      this.changes.next(removed);
+    }
   }
 
   override append(path: string, value: unknown): Promise<void> {

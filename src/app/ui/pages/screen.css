@@ -30,6 +30,9 @@ app-player-strip {
   font: 700 7rem/1 var(--title-font);
   letter-spacing: 0.12em;
 }
+app-qr-code {
+  width: 280px;
+}
 ul {
   display: flex;
   flex-wrap: wrap;

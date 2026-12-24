@@ -38,6 +38,7 @@ export class GameEngine {
       queue: [],
       usedQuestionIds: [],
       retries: [],
+      closedQuestion: null,
       dispute: null,
       lastMove: null,
       cheer: null,

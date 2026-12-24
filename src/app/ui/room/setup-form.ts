@@ -7,7 +7,7 @@ import {
   SECONDS_PER_MOVE,
 } from '../../domain/content/game-lengths';
 import { BOARD_SIZES, suggestedBoardSize } from '../../domain/content/squares';
-import { Difficulty, GameLength, GameSetup } from '../../domain/model/game-state';
+import { Difficulty, GameLength, RoomSetup } from '../../domain/model/game-state';
 import { DEFAULT_VALUES } from '../../domain/model/game-values';
 import { ValuesForm } from './values-form';
 
@@ -55,9 +55,9 @@ const LENGTHS = Object.keys(LENGTH_NAMES) as GameLength[];
         <button
           type="button"
           class="button grow option"
-          [attr.aria-pressed]="size === setup().boardSize"
+          [attr.aria-pressed]="size === boardSize()"
           [disabled]="readOnly()"
-          (click)="change({ boardSize: size })"
+          (click)="change({ boardSize: size === suggested() ? null : size })"
         >
           {{ size }}
           @if (size === suggested()) {
@@ -108,10 +108,10 @@ const LENGTHS = Object.keys(LENGTH_NAMES) as GameLength[];
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SetupForm {
-  readonly setup = input.required<GameSetup>();
+  readonly setup = input.required<RoomSetup>();
   readonly playerCount = input.required<number>();
   readonly readOnly = input(false);
-  readonly changed = output<GameSetup>();
+  readonly changed = output<RoomSetup>();
 
   protected readonly defaults = { ...DEFAULT_VALUES };
   protected readonly difficulties = (Object.keys(DIFFICULTIES) as Difficulty[]).map((id) => ({
@@ -120,6 +120,7 @@ export class SetupForm {
   }));
   protected readonly sizes = BOARD_SIZES;
   protected readonly suggested = computed(() => suggestedBoardSize(this.playerCount()));
+  protected readonly boardSize = computed(() => this.setup().boardSize ?? this.suggested());
   protected readonly lengths = computed(() => {
     // Nobody plays alone, so the first one in the room already sees the times for two.
     const playerCount = Math.max(this.playerCount(), MIN_PLAYERS);
@@ -136,7 +137,7 @@ export class SetupForm {
     });
   });
 
-  protected change(part: Partial<GameSetup>): void {
+  protected change(part: Partial<RoomSetup>): void {
     this.changed.emit({ ...this.setup(), ...part });
   }
 }

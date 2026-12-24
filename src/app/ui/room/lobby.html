@@ -1,6 +1,7 @@
 <header>
   <p class="soft">Intrați pe {{ address }} cu acest cod</p>
   <p class="code" aria-label="Codul camerei">{{ code() }}</p>
+  <app-qr-code [text]="url()" label="Cod QR pentru intrarea în cameră" />
   @if (canShare) {
     <button type="button" class="button" (click)="share()">Trimit linkul</button>
   }
@@ -10,14 +11,21 @@
 <ul>
   @for (member of members(); track member.id) {
     <li>
-      <app-pawn [look]="member.pawn" [label]="member.name" />
+      <app-pawn
+        [class.away]="!member.isBot && !online().has(member.id)"
+        [look]="member.pawn"
+        [label]="member.name"
+      />
       <strong>{{ member.name }}</strong>
-      @if (member.isBot && isHost()) {
+      @if (!member.isBot && !online().has(member.id)) {
+        <small class="soft">nu e conectat</small>
+      }
+      @if (isHost() && member.id !== myId()) {
         <button
           type="button"
           class="button remove"
           [attr.aria-label]="'Scot pe ' + member.name"
-          (click)="botRemoved.emit(member.id)"
+          (click)="memberRemoved.emit(member.id)"
         >
           Scot
         </button>
@@ -35,6 +43,8 @@
   [readOnly]="!isHost()"
   (changed)="setupChanged.emit($event)"
 />
+
+<app-preferences-form />
 
 @if (isHost()) {
   <button

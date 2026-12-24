@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import {
+  afterRenderEffect,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  inject,
+  input,
+} from '@angular/core';
 import { PublicPlayer } from '../../domain/model/views';
 import { Pawn } from '../shared/pawn/pawn';
 
@@ -19,6 +26,7 @@ import { Pawn } from '../shared/pawn/pawn';
   host: { role: 'list', 'aria-label': 'Jucători' },
   styles: `
     :host {
+      position: relative;
       display: flex;
       gap: 6px;
       margin: 0;
@@ -63,4 +71,15 @@ export class PlayerStrip {
   readonly players = input.required<PublicPlayer[]>();
   readonly activeId = input('');
   readonly myId = input('');
+
+  constructor() {
+    const strip: HTMLElement = inject(ElementRef).nativeElement;
+    afterRenderEffect(() => {
+      this.activeId();
+      const active = strip.querySelector<HTMLElement>('.active');
+      if (!active) return;
+      const left = active.offsetLeft - (strip.clientWidth - active.offsetWidth) / 2;
+      strip.scrollTo?.({ left, behavior: 'smooth' });
+    });
+  }
 }

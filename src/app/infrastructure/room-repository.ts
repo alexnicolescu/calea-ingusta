@@ -68,6 +68,12 @@ export class RoomRepository {
     return this.store.watch<PrivateView>(`rooms/${code}/private/${playerId}`);
   }
 
+  /** Leaves nothing of the last game behind, neither what a player saw nor late commands. */
+  async clearGameOf(code: string, playerId: string): Promise<void> {
+    await this.store.remove(`rooms/${code}/private/${playerId}`);
+    await this.store.remove(`rooms/${code}/commands/${playerId}`);
+  }
+
   send(code: string, playerId: string, command: SentCommand): Promise<void> {
     return this.store.append(`rooms/${code}/commands/${playerId}`, command);
   }

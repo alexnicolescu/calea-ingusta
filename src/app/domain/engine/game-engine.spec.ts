@@ -93,6 +93,13 @@ describe('questions', () => {
     expect(activePlayer(state).points).toBe(7);
   });
 
+  it('tells everybody the answer only after the player has answered', () => {
+    const game = gameAt(question);
+    expect(publicViewOf(game).closedQuestion).toBeNull();
+    const { closedQuestion } = publicViewOf(play(engine, game, { type: 'answer', answer: 'Noe' }));
+    expect(closedQuestion).toMatchObject({ stepId: game.stepId, question: { answer: 'Noe' } });
+  });
+
   it('does not punish a wrong answer, but remembers it', () => {
     const state = play(engine, gameAt(question), { type: 'answer', answer: 'Moise' });
     expect(activePlayer(state).points).toBe(6);

@@ -1,5 +1,6 @@
 import { GameValues } from './game-values';
 import { Player, PlayerIdentity } from './player';
+import { Question } from './question';
 import { Reward, Step } from './step';
 import { BoardSize, SquareType } from './square';
 
@@ -13,6 +14,12 @@ export interface GameSetup {
   difficulty: Difficulty;
   boardSize: BoardSize;
   values: GameValues;
+}
+
+/** What the host chooses in the lobby. */
+export interface RoomSetup extends Omit<GameSetup, 'boardSize'> {
+  /** Null for the size that suits the number of players. */
+  boardSize: BoardSize | null;
 }
 
 export interface Move {
@@ -29,6 +36,13 @@ export interface Dispute {
   questionId: string;
   answer: string;
   reward: Reward;
+}
+
+/** A question whose time has passed, so that everybody may know its answer. */
+export interface ClosedQuestion {
+  /** The step in which it was asked. */
+  stepId: number;
+  question: Question;
 }
 
 /** The whole game, known only to the host's phone. */
@@ -50,6 +64,7 @@ export interface GameState {
   usedQuestionIds: string[];
   /** Missed questions, which come back later for somebody else. */
   retries: { questionId: string; missedBy: string }[];
+  closedQuestion: ClosedQuestion | null;
   dispute: Dispute | null;
   lastMove: Move | null;
   /** A right answer, for the happy pawn everybody sees. */

@@ -20,29 +20,29 @@ const LEVEL_NAMES: Record<QuestionLevel, string> = { easy: 'ușor', medium: 'med
   imports: [ChoiceAnswer, OrderAnswer, MatchAnswer, TextAnswer],
   template: `
     <p class="soft">{{ caption() }}</p>
-    <h2>{{ question().prompt }}</h2>
-    @if (question().hint; as hint) {
+    <h2>{{ view().prompt }}</h2>
+    @if (view().hint; as hint) {
       <p class="hint">{{ hint }}</p>
     }
-    @switch (question().format) {
+    @switch (view().format) {
       @case ('choice') {
         <app-choice-answer
-          [options]="question().options"
+          [options]="view().options"
           [readOnly]="readOnly()"
           (answered)="answered.emit($event)"
         />
       }
       @case ('order') {
         <app-order-answer
-          [options]="question().options"
+          [options]="view().options"
           [readOnly]="readOnly()"
           (answered)="answered.emit($event)"
         />
       }
       @case ('match') {
         <app-match-answer
-          [left]="question().left"
-          [options]="question().options"
+          [left]="view().left"
+          [options]="view().options"
           [readOnly]="readOnly()"
           (answered)="answered.emit($event)"
         />
@@ -73,8 +73,12 @@ export class QuestionForm {
   readonly readOnly = input(false);
   readonly answered = output<Answer>();
 
+  /** The same question may arrive again while it is answered; what was tapped has to stay. */
+  protected readonly view = computed(() => this.question(), {
+    equal: (one, other) => JSON.stringify(one) === JSON.stringify(other),
+  });
   protected readonly caption = computed(() => {
-    const { category, level } = this.question();
+    const { category, level } = this.view();
     return `${CATEGORY_NAMES[category]}, ${LEVEL_NAMES[level]}`;
   });
 }

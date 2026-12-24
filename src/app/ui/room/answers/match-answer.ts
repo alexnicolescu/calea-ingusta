@@ -27,25 +27,36 @@ import {
     @if (!readOnly()) {
       <p class="soft">Alege perechea pentru „{{ left()[current()] }}”:</p>
     }
-    @for (option of options(); track option) {
-      <button
-        type="button"
-        class="button"
-        [class.shown]="readOnly()"
-        [class.selected]="chosen().includes(option)"
-        [disabled]="readOnly()"
-        (click)="choose(option)"
-      >
-        {{ option }}
-      </button>
-    }
+    <div class="options">
+      @for (option of options(); track option) {
+        <button
+          type="button"
+          class="button"
+          [class.shown]="readOnly()"
+          [class.selected]="chosen().includes(option)"
+          [disabled]="readOnly()"
+          (click)="choose(option)"
+        >
+          {{ option }}
+        </button>
+      }
+    </div>
     @if (!readOnly()) {
-      <button type="button" class="button primary" [disabled]="!isComplete()" (click)="send()">
+      <button type="button" class="button primary send" [disabled]="!isComplete()" (click)="send()">
         Trimite
       </button>
     }
   `,
   styles: `
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      overflow-wrap: break-word;
+    }
+    .options .button {
+      padding: 6px 10px;
+    }
     .pair {
       display: flex;
       flex-wrap: wrap;

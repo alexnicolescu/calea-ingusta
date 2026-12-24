@@ -152,6 +152,20 @@ select {
   flex: 1;
 }
 
+/* Stays in sight at the bottom of a sheet that scrolls. */
+.button.send {
+  position: sticky;
+  z-index: 1;
+  bottom: 0;
+  flex: none;
+  box-shadow: 0 8px 0 8px #fff;
+}
+
+.button.send:disabled {
+  opacity: 1;
+  background: #e39b8c;
+}
+
 .field {
   width: 100%;
   min-height: 50px;
@@ -167,6 +181,21 @@ select {
   border-radius: var(--radius);
   background: #fff;
   box-shadow: var(--shadow);
+}
+
+/* Small phones: a whole question fits without scrolling. */
+@media (max-height: 720px) {
+  .sheet h2 {
+    font-size: 1.15rem;
+  }
+  .sheet .stack {
+    gap: 7px;
+  }
+  .sheet .button,
+  .sheet .field {
+    min-height: 44px;
+    padding-block: 5px;
+  }
 }
 
 .visually-hidden {

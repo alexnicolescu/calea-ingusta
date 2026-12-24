@@ -24,7 +24,7 @@ import { ChangeDetectionStrategy, Component, computed, input, output, signal } f
     @if (!readOnly()) {
       <button
         type="button"
-        class="button primary"
+        class="button primary send"
         [disabled]="!isComplete()"
         (click)="answered.emit(chosen())"
       >

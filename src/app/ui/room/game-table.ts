@@ -8,7 +8,7 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { Sounds } from '../../application/sounds';
+import { TurnSignal } from '../../application/turn-signal';
 import { Command } from '../../domain/model/command';
 import { GameView, PrivateView } from '../../domain/model/views';
 import { Board } from './board';
@@ -38,15 +38,16 @@ export class GameTable {
   /** Nothing covers the board while a pawn is on its way. */
   protected readonly isWalking = signal(false);
   protected readonly isMyMove = computed(() => this.me().step !== null);
+  protected readonly hasQuestion = computed(() => !!this.game().step.question);
   protected readonly myself = computed(() =>
     this.game().players.find(({ id }) => id === this.myId()),
   );
 
   constructor() {
-    const sounds = inject(Sounds);
+    const turnSignal = inject(TurnSignal);
     const turnKey = computed(() => this.me().step?.kind === 'roll' && this.game().step.id);
     effect(() => {
-      if (turnKey()) sounds.play('turn');
+      if (turnKey()) turnSignal.give();
     });
   }
 }

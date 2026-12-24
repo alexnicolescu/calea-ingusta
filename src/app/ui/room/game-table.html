@@ -7,7 +7,7 @@
 
 <footer>
   @if (!isWalking()) {
-    <section class="panel sheet" [class.mine]="isMyMove()">
+    <section class="panel sheet">
       @if (me().mustDiscard) {
         <h2>Ai prea multe cărți</h2>
         <p>Alege la care renunți:</p>
@@ -21,7 +21,7 @@
           <app-my-step [game]="game()" [me]="me()" [myId]="myId()" (done)="command.emit($event)" />
         }
       } @else {
-        <app-turn-caption [game]="game()" />
+        <app-turn-caption [game]="game()" [canAnswer]="true" />
       }
     </section>
   }
@@ -50,5 +50,5 @@
       </button>
     </section>
   }
-  <app-inbox [notices]="me().inbox" />
+  <app-inbox [notices]="me().inbox" [held]="hasQuestion()" />
 </div>

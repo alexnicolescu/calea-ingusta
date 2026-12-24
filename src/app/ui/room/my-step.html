@@ -25,10 +25,6 @@
       }
     }
     @case ('question') {
-      <app-question-form
-        [question]="step.view"
-        (answered)="done.emit({ type: 'answer', answer: $event })"
-      />
       @if (canUseStudyCard()) {
         <button
           type="button"
@@ -38,6 +34,10 @@
           Folosesc cartea Studiu personal
         </button>
       }
+      <app-question-form
+        [question]="step.view"
+        (answered)="done.emit({ type: 'answer', answer: $event })"
+      />
     }
     @case ('groupQuestion') {
       @if (me().hasAnswered) {

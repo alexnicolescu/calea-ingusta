@@ -21,6 +21,8 @@
     <h1>Calea îngustă</h1>
     <p>Intrați pe {{ address }} cu codul</p>
     <p class="code">{{ session.code() }}</p>
+    <p>sau scanați codul QR</p>
+    <app-qr-code [text]="url()" label="Cod QR pentru intrarea în cameră" />
     <ul>
       @for (member of session.members(); track member.id) {
         <li>

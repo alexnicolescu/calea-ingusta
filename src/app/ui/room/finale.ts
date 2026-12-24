@@ -7,7 +7,6 @@ import {
   input,
   output,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { Sounds } from '../../application/sounds';
 import { GameView, PrivateView } from '../../domain/model/views';
 import { LessonView } from '../shared/lesson-view';
@@ -16,7 +15,7 @@ import { Throne } from './throne';
 
 @Component({
   selector: 'app-finale',
-  imports: [LessonView, Pawn, RouterLink, Throne],
+  imports: [LessonView, Pawn, Throne],
   templateUrl: './finale.html',
   styleUrl: './finale.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -47,7 +47,10 @@ export function askEverybody(game: GameContext): void {
 }
 
 export function lessonOf(questions: QuestionBank, questionId: string): Lesson {
-  const question = questions.get(questionId);
+  return lessonAbout(questions.get(questionId));
+}
+
+export function lessonAbout(question: Question): Lesson {
   return {
     prompt: question.prompt,
     answer: rightAnswer(question),

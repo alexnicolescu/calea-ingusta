@@ -29,12 +29,15 @@ footer {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  max-height: 34dvh;
+  max-height: 76dvh;
   overflow-y: auto;
   animation: rise 0.3s ease-out;
 }
-.sheet.mine {
-  max-height: 72dvh;
+@media (max-height: 720px) {
+  .sheet {
+    max-height: calc(100dvh - 128px);
+    padding: 12px;
+  }
 }
 .news {
   position: absolute;

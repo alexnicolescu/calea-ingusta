@@ -85,6 +85,34 @@ describe('GameHost', () => {
     expect(await game()).toEqual(before);
   });
 
+  it('makes the board as large as the players need, unless the host chose', async () => {
+    const host = TestBed.inject(GameHost);
+    await host.open(CODE, HOST_ID);
+    await host.start(DEFAULT_SETUP, identities(6));
+    expect((await game()).board).toHaveLength(36);
+    await host.playAgain();
+    await host.start({ ...DEFAULT_SETUP, boardSize: 24 }, identities(6));
+    expect((await game()).board).toHaveLength(24);
+  });
+
+  it('plays again in the same room, with the same settings and nothing left behind', async () => {
+    const host = TestBed.inject(GameHost);
+    await host.open(CODE, HOST_ID);
+    await host.start({ ...DEFAULT_SETUP, difficulty: 'hard' }, PLAYERS);
+    await host.playAgain();
+    const lobby = await view();
+    expect(lobby.phase).toBe('lobby');
+    expect(lobby.setup).toEqual({ ...DEFAULT_SETUP, difficulty: 'hard' });
+    expect(await privateView('p2')).toBeNull();
+
+    // Late taps from the last game must not play in the next one.
+    for (const { id } of PLAYERS) {
+      await rooms.send(CODE, id, { stepId: 1, command: { type: 'roll' } });
+    }
+    await host.start(DEFAULT_SETUP, PLAYERS);
+    expect((await game()).lastMove).toBeNull();
+  });
+
   it('plays for the bots, and waits for the person', async () => {
     vi.useFakeTimers();
     try {

@@ -32,10 +32,21 @@ export class Sounds {
   private readonly preferences = inject(Preferences);
   private audio?: AudioContext;
 
+  constructor() {
+    // Phones let a page make sounds only after a tap, and stop them when it was in the background.
+    document.addEventListener('pointerdown', () => {
+      if (this.preferences.sound()) void this.context().resume();
+    });
+  }
+
   play(name: SoundName): void {
     if (!this.preferences.sound()) return;
-    const audio = (this.audio ??= new AudioContext());
+    const audio = this.context();
     for (const note of MELODIES[name]) this.playNote(audio, note);
+  }
+
+  private context(): AudioContext {
+    return (this.audio ??= new AudioContext());
   }
 
   private playNote(audio: AudioContext, { pitch, at, length }: Note): void {
