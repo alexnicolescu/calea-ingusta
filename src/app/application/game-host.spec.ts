@@ -84,4 +84,29 @@ describe('GameHost', () => {
     await TestBed.inject(GameHost).open(CODE, HOST_ID);
     expect(await game()).toEqual(before);
   });
+
+  it('plays for the bots, and waits for the person', async () => {
+    vi.useFakeTimers();
+    try {
+      const [person, ...others] = PLAYERS;
+      const bots = others.map((bot) => ({ ...bot, isBot: true }));
+      const host = TestBed.inject(GameHost);
+      await host.open(CODE, HOST_ID);
+      await host.start(DEFAULT_SETUP, [person, ...bots]);
+      for (let second = 0; second < 600; second++) {
+        const { activeId, step } = await game();
+        if (activeId === person.id && step.kind === 'roll') break;
+        await vi.advanceTimersByTimeAsync(1000);
+      }
+      const { activeId, step, players } = await game();
+      expect(activeId).toBe(person.id);
+      expect(players.every(({ online }, index) => online || players[index].id === person.id)).toBe(
+        true,
+      );
+      await vi.advanceTimersByTimeAsync(20_000);
+      expect((await game()).step.id).toBe(step.id);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

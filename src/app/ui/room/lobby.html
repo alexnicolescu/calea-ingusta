@@ -12,9 +12,22 @@
     <li>
       <app-pawn [look]="member.pawn" [label]="member.name" />
       <strong>{{ member.name }}</strong>
+      @if (member.isBot && isHost()) {
+        <button
+          type="button"
+          class="button remove"
+          [attr.aria-label]="'Scot pe ' + member.name"
+          (click)="botRemoved.emit(member.id)"
+        >
+          Scot
+        </button>
+      }
     </li>
   }
 </ul>
+@if (isHost() && members().length < maxPlayers) {
+  <button type="button" class="button" (click)="addBot()">Adaug un bot</button>
+}
 
 <app-setup-form
   [setup]="setup()"

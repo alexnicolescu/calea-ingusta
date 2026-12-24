@@ -3,19 +3,29 @@ import { Subscription } from 'rxjs';
 import { DEFAULT_DIFFICULTY } from '../domain/content/difficulties';
 import { suggestedBoardSize } from '../domain/content/squares';
 import { loadQuestions } from '../domain/content/questions/load-questions';
+import { BotPlayer } from '../domain/engine/bot-player';
 import { GameEngine } from '../domain/engine/game-engine';
 import { privateViewOf, publicViewOf } from '../domain/engine/projector';
 import { QuestionBank } from '../domain/engine/question-bank';
 import { secondsFor } from '../domain/engine/steps/step-registry';
 import { GameSetup, GameState } from '../domain/model/game-state';
 import { DEFAULT_VALUES } from '../domain/model/game-values';
-import { PlayerIdentity } from '../domain/model/player';
+import { Player, PlayerIdentity } from '../domain/model/player';
+import { StepKind } from '../domain/model/step';
 import { ReceivedCommand, RoomRepository } from '../infrastructure/room-repository';
 import { readStored, writeStored } from './stored-signal';
 
 /** Time for the pawn to walk and for the network, on top of the time to decide. */
 const GRACE_SECONDS = 4;
 const SECONDS_UNTIL_SKIPPED = 60;
+
+/** Bots wait, so that people can see the pawn walk and read the question. */
+const BOT_SECONDS = 3;
+const BOT_SECONDS_FOR_STEP: Partial<Record<StepKind, number>> = {
+  notice: 1,
+  question: 7,
+  groupQuestion: 5,
+};
 
 export const DEFAULT_SETUP: GameSetup = {
   length: 'short',
@@ -38,8 +48,9 @@ export class GameHost {
   private hostId = '';
   private questions!: QuestionBank;
   private engine!: GameEngine;
+  private botPlayer!: BotPlayer;
   private state: GameState | null = null;
-  private deadline = 0;
+  private stepStart = 0;
   private readonly handledCommands = new Set<string>();
   private readonly lastPublished = new Map<string, string>();
 
@@ -60,6 +71,14 @@ export class GameHost {
     return this.rooms.publish(this.code, { phase: 'lobby', hostId: this.hostId, setup });
   }
 
+  addBot(bot: PlayerIdentity): Promise<void> {
+    return this.rooms.saveMember(this.code, bot);
+  }
+
+  removeBot(botId: string): Promise<void> {
+    return this.rooms.removeMember(this.code, botId);
+  }
+
   async start(setup: GameSetup, players: PlayerIdentity[]): Promise<void> {
     await this.loadEngine();
     await this.run(this.engine.create({ hostId: this.hostId, setup, players }));
@@ -68,7 +87,7 @@ export class GameHost {
   private async run(state: GameState): Promise<void> {
     await this.loadEngine();
     this.accept(state);
-    const playerIds = state.players.map(({ id }) => id);
+    const playerIds = peopleOf(state).map(({ id }) => id);
     this.subscriptions.add(
       this.rooms
         .watchCommands(this.code, playerIds)
@@ -85,6 +104,7 @@ export class GameHost {
     if (this.engine) return;
     this.questions = new QuestionBank(await loadQuestions());
     this.engine = new GameEngine(this.questions);
+    this.botPlayer = new BotPlayer(this.questions);
   }
 
   private handleCommands(commands: ReceivedCommand[]): void {
@@ -99,18 +119,37 @@ export class GameHost {
   }
 
   private handleOnline(online: Set<string>): void {
-    for (const { id } of this.current.players) {
-      if (online.has(id)) this.offlineSince.delete(id);
+    const present = new Set(online);
+    for (const { id, isBot } of this.current.players) {
+      if (isBot) present.add(id);
+      if (present.has(id)) this.offlineSince.delete(id);
       else if (!this.offlineSince.has(id)) this.offlineSince.set(id, Date.now());
     }
-    this.accept(this.engine.setOnline(this.current, online));
+    this.accept(this.engine.setOnline(this.current, present));
   }
 
   private checkTime(): void {
-    if (this.current.phase === 'finished') return;
-    if (Date.now() > this.deadline || this.isActivePlayerGone()) {
+    this.playBots();
+    const { phase, step } = this.current;
+    if (phase === 'finished') return;
+    const isTimeUp = this.secondsInStep() > secondsFor(step) + GRACE_SECONDS;
+    if (isTimeUp || this.isActivePlayerGone()) {
       this.accept(this.engine.timeOut(this.current));
     }
+  }
+
+  private playBots(): void {
+    for (const { id, isBot } of this.current.players) {
+      const { stepId, step } = this.current;
+      if (this.secondsInStep() < (BOT_SECONDS_FOR_STEP[step.kind] ?? BOT_SECONDS)) return;
+      const command = isBot && this.botPlayer.decide(this.current, id);
+      if (command)
+        this.accept(this.engine.execute(this.current, { playerId: id, stepId, command }));
+    }
+  }
+
+  private secondsInStep(): number {
+    return (Date.now() - this.stepStart) / 1000;
   }
 
   private isActivePlayerGone(): boolean {
@@ -120,9 +159,7 @@ export class GameHost {
   }
 
   private accept(state: GameState): void {
-    if (state.stepId !== this.state?.stepId) {
-      this.deadline = Date.now() + (secondsFor(state.step) + GRACE_SECONDS) * 1000;
-    }
+    if (state.stepId !== this.state?.stepId) this.stepStart = Date.now();
     this.state = state;
     writeStored(this.storageKey, state);
     this.publish(state);
@@ -131,7 +168,7 @@ export class GameHost {
   private publish(state: GameState): void {
     const view = publicViewOf(state);
     this.publishChange('view', view, () => this.rooms.publish(this.code, view));
-    for (const { id } of state.players) {
+    for (const { id } of peopleOf(state)) {
       const own = privateViewOf(state, id, this.questions);
       this.publishChange(id, own, () => this.rooms.publishTo(this.code, id, own));
     }
@@ -155,4 +192,8 @@ export class GameHost {
   private get storageKey(): string {
     return `host/${this.code}`;
   }
+}
+
+function peopleOf(state: GameState): Player[] {
+  return state.players.filter(({ isBot }) => !isBot);
 }

@@ -1,6 +1,6 @@
 import { DEFAULT_PAWN } from '../../domain/model/pawn';
 import { pawnFromText, pawnToText } from './pawn-file';
-import { randomLook } from './pawn-options';
+import { randomLook } from '../shared/pawn/pawn-options';
 
 describe('A pawn file', () => {
   it('brings back the same pawn', () => {

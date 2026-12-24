@@ -3,6 +3,7 @@ import { MAX_PLAYERS, MIN_PLAYERS } from '../../domain/content/game-lengths';
 import { GameSetup } from '../../domain/model/game-state';
 import { PlayerIdentity } from '../../domain/model/player';
 import { Pawn } from '../shared/pawn/pawn';
+import { createBot } from './create-bot';
 import { SetupForm } from './setup-form';
 
 @Component({
@@ -20,6 +21,9 @@ export class Lobby {
   readonly isStarting = input(false);
   readonly setupChanged = output<GameSetup>();
   readonly started = output<void>();
+  readonly botAdded = output<PlayerIdentity>();
+  /** The id of the bot. */
+  readonly botRemoved = output<string>();
 
   protected readonly maxPlayers = MAX_PLAYERS;
   protected readonly address = location.host;
@@ -31,6 +35,10 @@ export class Lobby {
     if (this.isStarting()) return 'Pregătesc tabla…';
     return this.canStart() ? 'Începem!' : `Așteptăm cel puțin ${MIN_PLAYERS} jucători`;
   });
+
+  protected addBot(): void {
+    this.botAdded.emit(createBot(this.members()));
+  }
 
   protected share(): void {
     const url = `${location.origin}/camera/${this.code()}`;

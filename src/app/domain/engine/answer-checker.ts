@@ -21,6 +21,21 @@ export function isCorrect(question: Question, answer: Answer): boolean {
   }
 }
 
+/** What a player who knows would answer. */
+export function solutionOf(question: Question): Answer {
+  switch (question.format) {
+    case 'choice':
+      return question.answer;
+    case 'order':
+      return question.items;
+    case 'match':
+      return question.pairs.map(([, right]) => right);
+    case 'text':
+      return question.accepted[0];
+  }
+}
+
+/** The answer as a text to read. */
 export function rightAnswer(question: Question): string {
   switch (question.format) {
     case 'choice':

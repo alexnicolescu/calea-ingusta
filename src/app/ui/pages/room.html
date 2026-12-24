@@ -52,6 +52,8 @@
           [isStarting]="isStarting()"
           (setupChanged)="changeSetup($event)"
           (started)="start()"
+          (botAdded)="host.addBot($event)"
+          (botRemoved)="host.removeBot($event)"
         />
       </main>
     }

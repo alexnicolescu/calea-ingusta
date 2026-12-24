@@ -30,6 +30,11 @@ app-pawn {
   width: 72px;
   height: 90px;
 }
+.remove {
+  min-height: 44px;
+  padding: 4px 14px;
+  font-size: 0.9rem;
+}
 .start {
   position: sticky;
   z-index: 1;

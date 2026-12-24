@@ -17,7 +17,7 @@ npm run build
 ```
 
 Fără Firebase, jocul merge **în modul de probă**: leagă filele aceluiași browser. Deschide
-mai multe file și fiecare este un jucător.
+mai multe file și fiecare este un jucător. Poți juca și singur, cu boți: îi adaugi din camera de așteptare.
 
 ## Jocul pe mai multe telefoane (Firebase)
 
@@ -59,6 +59,7 @@ să vadă (`projector.ts`). Punctele și cărțile celorlalți nu ajung la tine.
 | adaug sau corectez o întrebare         | `content/questions/*.json`                                |
 | schimb punctele, timpii sau pragurile  | `model/game-values.ts`                                    |
 | schimb cât de grele sunt întrebările   | `content/difficulties.ts`                                 |
+| schimb cum joacă boții                 | `engine/bot-player.ts`                                    |
 | adaug un eveniment al turei            | `content/round-events.ts`                                 |
 | adaug un eveniment de viață            | `content/life-events.ts`                                  |
 | adaug o situație de încercare          | `content/trial-situations.ts`                             |

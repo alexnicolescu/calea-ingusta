@@ -26,6 +26,8 @@ export interface PlayerIdentity {
   id: string;
   name: string;
   pawn: PawnLook;
+  /** Played by the host's phone, not by a person. */
+  isBot?: boolean;
 }
 
 export interface Player extends PlayerIdentity {

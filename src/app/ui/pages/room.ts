@@ -29,7 +29,7 @@ import { Lobby } from '../room/lobby';
 export class Room implements OnInit {
   readonly code = input.required<string>();
 
-  private readonly host = inject(GameHost);
+  protected readonly host = inject(GameHost);
   private readonly profile = inject(Profile);
   private readonly router = inject(Router);
   protected readonly session = inject(RoomSession);

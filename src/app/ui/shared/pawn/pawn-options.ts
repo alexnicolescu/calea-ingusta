@@ -1,5 +1,5 @@
-import { HairStyle, HandItem, Outfit, PawnLook, Sex } from '../../domain/model/pawn';
-import { FABRIC, HAIR, Shade, SKIN } from '../shared/pawn/pawn-palette';
+import { HairStyle, HandItem, Outfit, PawnLook, Sex } from '../../../domain/model/pawn';
+import { FABRIC, HAIR, Shade, SKIN } from './pawn-palette';
 
 export type PawnTab = 'person' | 'clothes' | 'items';
 

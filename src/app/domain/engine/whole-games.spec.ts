@@ -4,7 +4,7 @@ import { Command } from '../model/command';
 import { GameState } from '../model/game-state';
 import { Answer, Question, QuestionView } from '../model/question';
 import { newGame, seededRandom } from '../testing/game-fixtures';
-import { isCorrect, rightAnswer } from './answer-checker';
+import { isCorrect, solutionOf } from './answer-checker';
 import { GameEngine } from './game-engine';
 import { privateViewOf, publicViewOf } from './projector';
 import { QuestionBank } from './question-bank';
@@ -86,13 +86,7 @@ describe('whole games with the real questions', () => {
 
   it('accepts the right answer of every question', () => {
     for (const question of questions) {
-      const answer =
-        question.format === 'order'
-          ? question.items
-          : question.format === 'match'
-            ? question.pairs.map(([, right]) => right)
-            : rightAnswer(question);
-      expect(isCorrect(question, answer), question.id).toBe(true);
+      expect(isCorrect(question, solutionOf(question)), question.id).toBe(true);
     }
   });
 

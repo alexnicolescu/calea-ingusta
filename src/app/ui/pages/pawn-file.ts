@@ -1,5 +1,5 @@
 import { PawnLook } from '../../domain/model/pawn';
-import { isValidLook } from './pawn-options';
+import { isValidLook } from '../shared/pawn/pawn-options';
 
 const FORMAT = 'calea-ingusta/pion';
 const FILE_NAME = 'pionul-meu.json';

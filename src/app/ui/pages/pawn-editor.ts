@@ -5,7 +5,13 @@ import { PawnLook, Sex } from '../../domain/model/pawn';
 import { Pawn } from '../shared/pawn/pawn';
 import { Mood } from '../shared/pawn/pawn-appearance';
 import { downloadPawn, pawnFromText } from './pawn-file';
-import { DEFAULT_CLOTHES, optionRowsFor, PAWN_TABS, PawnTab, randomLook } from './pawn-options';
+import {
+  DEFAULT_CLOTHES,
+  optionRowsFor,
+  PAWN_TABS,
+  PawnTab,
+  randomLook,
+} from '../shared/pawn/pawn-options';
 
 const MAX_NAME_LENGTH = 14;
 
