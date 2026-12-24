@@ -16,7 +16,8 @@ npm test
 npm run build
 ```
 
-Fără Firebase, jocul merge **în modul de probă**: leagă filele aceluiași browser. Deschide
+Dacă golești `databaseURL` din `src/environments/environment.ts`, jocul merge **în modul de
+probă**, fără Firebase: leagă filele aceluiași browser. Deschide
 mai multe file și fiecare este un jucător. Poți juca și singur, cu boți: îi adaugi din camera de așteptare.
 
 ## Jocul pe mai multe telefoane (Firebase)
@@ -31,7 +32,6 @@ mai multe file și fiecare este un jucător. Poți juca și singur, cu boți: î
 
 ```bash
 npx firebase-tools login
-npx firebase-tools use --add
 npm run build
 npx firebase-tools deploy --only database,hosting
 ```
