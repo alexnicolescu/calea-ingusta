@@ -1,4 +1,5 @@
 import { Answer, Lesson, Question, QuestionCategory, QuestionLevel } from '../model/question';
+import { DIFFICULTIES } from '../content/difficulties';
 import { pointsForLevel, secondsForLevel } from '../model/game-values';
 import { Player } from '../model/player';
 import { Reward } from '../model/step';
@@ -7,7 +8,7 @@ import { GameContext } from './game-context';
 import { hasStatus } from './player-rules';
 import { QuestionBank, QuestionFilter } from './question-bank';
 import { viewOf } from './question-view';
-import { pick, rollDie } from './random';
+import { pick } from './random';
 
 const CATEGORIES: QuestionCategory[] = ['bible', 'history', 'meeting', 'preaching'];
 const AUXILIARY_PIONEER_POINTS = 2;
@@ -18,7 +19,9 @@ export function hasLevels(category: QuestionCategory): boolean {
 }
 
 export function askQuestion(game: GameContext, player: Player, category: QuestionCategory): void {
-  const level = hasLevels(category) ? randomLevel(game) : 'easy';
+  const level = hasLevels(category)
+    ? pick(game.random, DIFFICULTIES[game.state.setup.difficulty].levels)
+    : 'easy';
   const question = drawQuestion(game, { category, level }, player.id);
   game.doFirst({
     kind: 'question',
@@ -67,12 +70,6 @@ export function forgetMissed(game: GameContext, player: Player, questionId: stri
 
 export function isBlank(answer: Answer): boolean {
   return answer.length === 0;
-}
-
-function randomLevel(game: GameContext): QuestionLevel {
-  const die = rollDie(game.random);
-  if (die <= 3) return 'easy';
-  return die <= 5 ? 'medium' : 'hard';
 }
 
 function rewardFor(

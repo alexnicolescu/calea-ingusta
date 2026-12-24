@@ -58,6 +58,7 @@ să vadă (`projector.ts`). Punctele și cărțile celorlalți nu ajung la tine.
 | -------------------------------------- | --------------------------------------------------------- |
 | adaug sau corectez o întrebare         | `content/questions/*.json`                                |
 | schimb punctele, timpii sau pragurile  | `model/game-values.ts`                                    |
+| schimb cât de grele sunt întrebările   | `content/difficulties.ts`                                 |
 | adaug un eveniment al turei            | `content/round-events.ts`                                 |
 | adaug un eveniment de viață            | `content/life-events.ts`                                  |
 | adaug o situație de încercare          | `content/trial-situations.ts`                             |
@@ -65,5 +66,5 @@ să vadă (`projector.ts`). Punctele și cărțile celorlalți nu ajung la tine.
 | schimb durata partidelor               | `content/game-lengths.ts`                                 |
 | adaug un fel nou de pas într-o mutare  | un fișier în `engine/steps`, trecut în `step-registry.ts` |
 
-Testele joacă și partide întregi, cu 2–12 jucători și cu toate întrebările, așa că
+Testele verifică fișierele cu întrebări și evenimente, regulile, telefonul gazdei și setările camerei. Joacă și partide întregi, cu 2–12 jucători și cu toate întrebările, așa că
 `npm test` prinde repede o schimbare care strică jocul.

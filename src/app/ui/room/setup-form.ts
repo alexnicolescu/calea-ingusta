@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { DIFFICULTIES } from '../../domain/content/difficulties';
 import { LENGTH_NAMES, roundRange, SECONDS_PER_MOVE } from '../../domain/content/game-lengths';
 import { BOARD_SIZES, suggestedBoardSize } from '../../domain/content/squares';
-import { GameLength, GameSetup } from '../../domain/model/game-state';
+import { Difficulty, GameLength, GameSetup } from '../../domain/model/game-state';
 import { DEFAULT_VALUES } from '../../domain/model/game-values';
 import { ValuesForm } from './values-form';
 
@@ -28,6 +29,21 @@ const LENGTHS = Object.keys(LENGTH_NAMES) as GameLength[];
       }
     </div>
     <p class="soft">Numărul exact de ture rămâne secret.</p>
+    <h2>Cât de grele sunt întrebările?</h2>
+    <div class="row">
+      @for (option of difficulties; track option.id) {
+        <button
+          type="button"
+          class="button grow option"
+          [attr.aria-pressed]="option.id === setup().difficulty"
+          [disabled]="readOnly()"
+          (click)="change({ difficulty: option.id })"
+        >
+          {{ option.name }}
+          <small>{{ option.hint }}</small>
+        </button>
+      }
+    </div>
     <h2>Câte căsuțe are tabla?</h2>
     <div class="row">
       @for (size of sizes; track size) {
@@ -93,6 +109,10 @@ export class SetupForm {
   readonly changed = output<GameSetup>();
 
   protected readonly defaults = { ...DEFAULT_VALUES };
+  protected readonly difficulties = (Object.keys(DIFFICULTIES) as Difficulty[]).map((id) => ({
+    id,
+    ...DIFFICULTIES[id],
+  }));
   protected readonly sizes = BOARD_SIZES;
   protected readonly suggested = computed(() => suggestedBoardSize(this.playerCount()));
   protected readonly lengths = computed(() =>

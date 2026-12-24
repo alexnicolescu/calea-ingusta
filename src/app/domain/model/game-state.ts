@@ -5,8 +5,12 @@ import { BoardSize, SquareType } from './square';
 
 export type GameLength = 'short' | 'medium' | 'long';
 
+/** How hard the questions are in the whole game. */
+export type Difficulty = 'easy' | 'medium' | 'hard';
+
 export interface GameSetup {
   length: GameLength;
+  difficulty: Difficulty;
   boardSize: BoardSize;
   values: GameValues;
 }

@@ -1,5 +1,6 @@
 import { DestroyRef, inject, Injectable } from '@angular/core';
 import { Subscription } from 'rxjs';
+import { DEFAULT_DIFFICULTY } from '../domain/content/difficulties';
 import { suggestedBoardSize } from '../domain/content/squares';
 import { loadQuestions } from '../domain/content/questions/load-questions';
 import { GameEngine } from '../domain/engine/game-engine';
@@ -18,6 +19,7 @@ const SECONDS_UNTIL_SKIPPED = 60;
 
 export const DEFAULT_SETUP: GameSetup = {
   length: 'short',
+  difficulty: DEFAULT_DIFFICULTY,
   boardSize: suggestedBoardSize(1),
   values: { ...DEFAULT_VALUES },
 };

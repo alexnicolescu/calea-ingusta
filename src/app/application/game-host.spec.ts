@@ -1,0 +1,87 @@
+import { TestBed } from '@angular/core/testing';
+import { firstValueFrom } from 'rxjs';
+import { GameView, PrivateView, PublicView } from '../domain/model/views';
+import { identities } from '../domain/testing/game-fixtures';
+import { LocalStore } from '../infrastructure/local-store';
+import { RealtimeStore } from '../infrastructure/realtime-store';
+import { RoomRepository } from '../infrastructure/room-repository';
+import { DEFAULT_SETUP, GameHost } from './game-host';
+
+const CODE = 'TEST';
+const PLAYERS = identities(3);
+const HOST_ID = PLAYERS[0].id;
+
+/** Everything from the command of a phone to what the phones see, without the network. */
+describe('GameHost', () => {
+  let rooms: RoomRepository;
+
+  beforeEach(() => {
+    localStorage.clear();
+    usePhone();
+  });
+
+  function usePhone(): void {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [GameHost, { provide: RealtimeStore, useClass: LocalStore }],
+    });
+    rooms = TestBed.inject(RoomRepository);
+  }
+
+  async function startGame(): Promise<GameHost> {
+    const host = TestBed.inject(GameHost);
+    await host.open(CODE, HOST_ID);
+    await host.start(DEFAULT_SETUP, PLAYERS);
+    return host;
+  }
+
+  const view = () => firstValueFrom(rooms.watchView(CODE)) as Promise<PublicView>;
+  const game = async () => (await view()) as GameView;
+  const privateView = (id: string) =>
+    firstValueFrom(rooms.watchPrivateView(CODE, id)) as Promise<PrivateView>;
+
+  it('opens the lobby with medium difficulty', async () => {
+    await TestBed.inject(GameHost).open(CODE, HOST_ID);
+    const lobby = await view();
+    expect(lobby.phase).toBe('lobby');
+    expect(lobby.setup.difficulty).toBe('medium');
+  });
+
+  it('shows the settings that the host changes', async () => {
+    const host = TestBed.inject(GameHost);
+    await host.open(CODE, HOST_ID);
+    await host.changeSetup({ ...DEFAULT_SETUP, difficulty: 'hard' });
+    expect((await view()).setup.difficulty).toBe('hard');
+  });
+
+  it('starts with the points known only to each player', async () => {
+    await startGame();
+    expect(JSON.stringify((await game()).players)).not.toContain('points');
+    for (const { id } of PLAYERS) {
+      expect((await privateView(id)).points).toBeLessThanOrEqual(DEFAULT_SETUP.values.maxPoints);
+    }
+  });
+
+  it('obeys the player whose turn it is and nobody else', async () => {
+    await startGame();
+    const { activeId, step } = await game();
+    expect(step.kind).toBe('roll');
+    const other = PLAYERS.find(({ id }) => id !== activeId)!.id;
+
+    await rooms.send(CODE, other, { stepId: step.id, command: { type: 'roll' } });
+    expect((await game()).step.id).toBe(step.id);
+
+    await rooms.send(CODE, activeId, { stepId: step.id, command: { type: 'roll' } });
+    const after = await game();
+    expect(after.step.id).not.toBe(step.id);
+    expect(after.lastMove?.playerId).toBe(activeId);
+  });
+
+  it('takes the game up again after the page was closed', async () => {
+    await startGame();
+    const before = await game();
+    usePhone();
+    await TestBed.inject(GameHost).open(CODE, HOST_ID);
+    expect(await game()).toEqual(before);
+  });
+});

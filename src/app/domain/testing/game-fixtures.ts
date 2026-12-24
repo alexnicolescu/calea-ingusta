@@ -1,6 +1,7 @@
 import { Question } from '../model/question';
 import { Command } from '../model/command';
 import { DEFAULT_VALUES } from '../model/game-values';
+import { DEFAULT_DIFFICULTY } from '../content/difficulties';
 import { GameState } from '../model/game-state';
 import { DEFAULT_PAWN } from '../model/pawn';
 import { Player, PlayerIdentity } from '../model/player';
@@ -72,10 +73,14 @@ export function identities(count: number): PlayerIdentity[] {
   }));
 }
 
-export function newGame(engine: GameEngine, players = 3): GameState {
+export function newGame(
+  engine: GameEngine,
+  players = 3,
+  difficulty = DEFAULT_DIFFICULTY,
+): GameState {
   return engine.create({
     hostId: 'p1',
-    setup: { length: 'short', boardSize: 24, values: { ...DEFAULT_VALUES } },
+    setup: { length: 'short', difficulty, boardSize: 24, values: { ...DEFAULT_VALUES } },
     players: identities(players),
   });
 }
