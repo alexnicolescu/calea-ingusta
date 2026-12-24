@@ -32,7 +32,7 @@ describe('a new game', () => {
   it('starts with a full board, a hidden end and one card of the elders', () => {
     const state = newGame(engine);
     expect(state.board).toHaveLength(24);
-    expect(state.board.filter((type) => type === 'trial')).toHaveLength(6);
+    expect(state.board.filter((type) => type === 'trial')).toHaveLength(5);
     expect(state.totalRounds).toBeGreaterThanOrEqual(8);
     expect(state.totalRounds).toBeLessThanOrEqual(12);
     expect(state.players.every((player) => player.cards.includes('elders'))).toBe(true);
@@ -135,12 +135,24 @@ describe('questions', () => {
   });
 });
 
+describe('a free square', () => {
+  it('leads straight to the end of the turn', () => {
+    const game = newGame(engine);
+    game.board = game.board.map(() => 'free');
+    const state = play(engine, game, { type: 'roll' });
+    expect(state.lastMove?.playerId).toBe(activePlayer(game).id);
+    expect(state.step.kind).toBe('endAction');
+    expect(activePlayer(state).points).toBe(activePlayer(game).points);
+  });
+});
+
 describe('trials', () => {
   const unlucky = new GameEngine(SAMPLE_BANK, alwaysRolling(1));
+  const middling = new GameEngine(SAMPLE_BANK, alwaysRolling(3));
   const lucky = new GameEngine(SAMPLE_BANK, alwaysRolling(6));
 
   it('are endured when die and spirituality reach the threshold', () => {
-    const state = play(unlucky, gameAt(trial('minor', 5)), { type: 'roll' });
+    const state = play(middling, gameAt(trial('minor', 9)), { type: 'roll' });
     expect(activePlayer(state).points).toBe(7);
   });
 
@@ -155,6 +167,16 @@ describe('trials', () => {
     expect(activePlayer(state).graveSin).toBe(false);
   });
 
+  it('are always lost with a one, however strong the player is', () => {
+    const game = gameAt(trial('minor', 11));
+    activePlayer(game).points = 10;
+    const state = play(unlucky, game, { type: 'roll' });
+    expect(activePlayer(state).points).toBe(8);
+    expect(state.step).toMatchObject({
+      notice: { text: expect.stringContaining('cu 1 la zar cedezi mereu') },
+    });
+  });
+
   it('offer a second roll to those who have a prayer card', () => {
     const game = gameAt(trial('minor', 9));
     activePlayer(game).cards = ['prayer'];
@@ -166,9 +188,9 @@ describe('trials', () => {
   });
 
   it('use the friend card by themselves', () => {
-    const game = gameAt(trial('minor', 8));
+    const game = gameAt(trial('minor', 10));
     activePlayer(game).cards = ['friend'];
-    const state = play(unlucky, game, { type: 'roll' });
+    const state = play(middling, game, { type: 'roll' });
     expect(activePlayer(state).points).toBe(7);
     expect(activePlayer(state).cards).toEqual([]);
   });
@@ -210,6 +232,13 @@ describe('the end of a turn', () => {
     expect(state.players[0].points).toBe(points);
     expect(state.players[0].cards).toContain('friend');
     expect(state.players[1].points).toBe(7);
+  });
+
+  it('encouraging for free does not count for the row', () => {
+    const game = { ...gameAt({ kind: 'endAction' }), queue: [], roundEventId: 'memorial' };
+    const player = play(engine, game, encourage(game)).players[0];
+    expect(player.points).toBe(6);
+    expect(player.encouragementStreak).toBe(0);
   });
 
   it('caring for yourself ends the row', () => {

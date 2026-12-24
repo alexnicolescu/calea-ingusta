@@ -24,6 +24,7 @@ const SQUARE_RULES: Record<SquareType, SquareRule> = {
       onSelf: [{ type: 'card', card: 'friend' }],
     }),
   surprise: resolveSurprise,
+  free: () => undefined,
 };
 
 /** What happens on the square where the player stands. */

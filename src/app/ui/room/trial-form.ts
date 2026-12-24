@@ -17,6 +17,9 @@ import { Die } from '../shared/die';
         <p>
           Cu tot cu spiritualitatea ta ai {{ attempt.total }}, iar pragul este
           {{ step().threshold }}.
+          @if (attempt.total >= step().threshold) {
+            Dar cu 1 la zar cedezi mereu.
+          }
         </p>
       </div>
       <button
@@ -32,7 +35,7 @@ import { Die } from '../shared/die';
     } @else {
       <p>
         Pragul este {{ step().threshold }}. Se adună zarul, spiritualitatea ta și un prieten, dacă
-        ai.
+        ai. Cu 6 la zar reziști mereu, iar cu 1 cedezi mereu.
       </p>
       <button type="button" class="button primary" (click)="done.emit({ type: 'roll' })">
         Dau cu zarul

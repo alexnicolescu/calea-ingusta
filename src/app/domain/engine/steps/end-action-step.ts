@@ -46,8 +46,9 @@ function careForYourself(game: GameContext): void {
 }
 
 function encourageAtOwnCost(game: GameContext, player: Player, target: Player): void {
-  losePoints(player, costToEncourage(game, player));
-  player.encouragementStreak++;
+  const cost = costToEncourage(game, player);
+  losePoints(player, cost);
+  if (cost > 0) player.encouragementStreak++;
   encourage(game, player, target);
   addCard(player, 'friend');
   continueTurn(game);

@@ -9,6 +9,7 @@ export const SQUARE_COLORS: Record<SquareType, string> = {
   preaching: '#b86b12',
   encouragement: '#cf4a78',
   surprise: '#14324a',
+  free: '#f3dba0',
 };
 
 /** Paths in a 24 by 24 square. */
@@ -22,6 +23,7 @@ const SHAPES: Record<SquareType, string> = {
   encouragement:
     'M12 20C4 14 3 10 4 7.500c1.5-3.5 6-3.5 8 0 2-3.5 6.5-3.5 8 0 1 2.5 0 6.5-8 12.500Z',
   surprise: 'M8.5 8.500c0-5 7.5-5 7.5-.5 0 3-4 3-4 6.500M12 19v.2',
+  free: '',
 };
 
 /** An SVG group, so it can be part of the board as well as stand alone. */

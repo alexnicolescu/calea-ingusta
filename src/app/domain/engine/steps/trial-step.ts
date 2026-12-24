@@ -6,6 +6,8 @@ import { rollDie } from '../random';
 import { continueTurn } from '../turn-flow';
 import { StepHandler } from './step-handler';
 
+/** However strong or weak the player is, these two sides decide by themselves. */
+const DIE_SIDE_THAT_ALWAYS_YIELDS = 1;
 const DIE_SIDE_THAT_ALWAYS_ENDURES = 6;
 const FRIEND_BONUS = 1;
 
@@ -28,11 +30,16 @@ function attempt(game: GameContext, step: StepOf<'trial'>, player: Player): void
     step.failedAttempt?.friendBonus ?? (takeCard(player, 'friend') ? FRIEND_BONUS : 0);
   const die = rollDie(game.random);
   const total = die + player.points + friendBonus;
-  const passed = die === DIE_SIDE_THAT_ALWAYS_ENDURES || total >= step.threshold;
+  const passed = endures(die, total, step.threshold);
   const result: TrialAttempt = { die, points: player.points, friendBonus, total, passed };
   if (passed) endure(game, step, player, result);
   else if (player.cards.includes('prayer')) game.goTo({ ...step, failedAttempt: result });
   else yieldToTrial(game, { ...step, failedAttempt: result }, player);
+}
+
+function endures(die: number, total: number, threshold: number): boolean {
+  if (die === DIE_SIDE_THAT_ALWAYS_YIELDS) return false;
+  return die === DIE_SIDE_THAT_ALWAYS_ENDURES || total >= threshold;
 }
 
 function endure(
@@ -73,7 +80,12 @@ function yieldToTrial(game: GameContext, step: StepOf<'trial'>, player: Player):
   });
 }
 
-function describe({ die, points, friendBonus, total }: TrialAttempt, threshold: number): string {
+function describe(
+  { die, points, friendBonus, total, passed }: TrialAttempt,
+  threshold: number,
+): string {
   const friend = friendBonus ? ` + prieten ${friendBonus}` : '';
-  return `Zar ${die} + spiritualitate ${points}${friend} = ${total}, pragul era ${threshold}`;
+  const sum = `Zar ${die} + spiritualitate ${points}${friend} = ${total}, pragul era ${threshold}`;
+  if (passed === total >= threshold) return sum;
+  return `${sum}, dar cu ${die} la zar ${passed ? 'reziști' : 'cedezi'} mereu`;
 }

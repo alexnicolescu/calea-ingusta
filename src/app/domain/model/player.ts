@@ -42,7 +42,7 @@ export interface Player extends PlayerIdentity {
   graveSin: boolean;
   cards: CardType[];
   statuses: Status[];
-  /** Turns in a row that ended with encouraging somebody. */
+  /** Turns in a row that ended with encouraging somebody at the player's own cost. */
   encouragementStreak: number;
   /** Right answers in a row on Bible and history squares. */
   studyStreak: number;

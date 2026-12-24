@@ -47,7 +47,7 @@ export const RULES_SLIDES: RulesSlide[] = [
     presenter: 'sister',
     mood: 'sad',
     title: 'Încercările',
-    text: 'Zarul se adună cu spiritualitatea ta. Când ești slab, cedezi mai ușor. După un păcat grav, ai nevoie de cartea Ajutorul bătrânilor.',
+    text: 'Zarul se adună cu spiritualitatea ta. Dacă dai 1, cedezi oricât de puternic ai fi, iar cu 6 reziști mereu. După un păcat grav, ai nevoie de cartea Ajutorul bătrânilor.',
   },
   {
     presenter: 'brother',
