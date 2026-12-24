@@ -1,0 +1,39 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+header {
+  text-align: center;
+}
+.code {
+  font: 700 3.6rem/1.1 var(--title-font);
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+}
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+app-pawn {
+  width: 72px;
+  height: 90px;
+}
+.start {
+  position: sticky;
+  z-index: 1;
+  bottom: 12px;
+  /* Hides the text that scrolls under the button. */
+  box-shadow: 0 0 0 12px var(--paper);
+}

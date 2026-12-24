@@ -1,0 +1,88 @@
+import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
+import { CARDS } from '../../domain/content/cards';
+import { CardType, isTransferable } from '../../domain/model/card';
+import { Command } from '../../domain/model/command';
+import { PublicPlayer } from '../../domain/model/views';
+import { CardList } from './card-list';
+import { PlayerPicker } from './player-picker';
+
+type Plan = 'encourage' | 'gift' | 'trade';
+
+/** The one thing a player does at the end of a turn. */
+@Component({
+  selector: 'app-end-action',
+  imports: [CardList, PlayerPicker],
+  template: `
+    @if (!plan()) {
+      <h2>Ce faci la sfârșitul mutării?</h2>
+      <button type="button" class="button primary" (click)="done.emit({ type: 'care' })">
+        Mă îngrijesc de mine
+      </button>
+      <button type="button" class="button" (click)="plan.set('encourage')">
+        Încurajez pe cineva ({{ cost() ? 'mă costă ' + cost() : 'nu mă costă nimic' }})
+      </button>
+      <button
+        type="button"
+        class="button"
+        [disabled]="!transferable().length"
+        (click)="plan.set('gift')"
+      >
+        Dăruiesc o carte
+      </button>
+      <button
+        type="button"
+        class="button"
+        [disabled]="!transferable().length"
+        (click)="plan.set('trade')"
+      >
+        Propun un schimb de cărți
+      </button>
+    } @else {
+      @if (needsCard()) {
+        <h2>{{ plan() === 'gift' ? 'Ce carte dăruiești?' : 'Ce carte oferi la schimb?' }}</h2>
+        <app-card-list [cards]="transferable()" [selectable]="true" (picked)="card.set($event)" />
+      } @else {
+        <h2>{{ question() }}</h2>
+        <app-player-picker [players]="others()" (picked)="finish($event)" />
+      }
+      <button type="button" class="button" (click)="goBack()">Înapoi</button>
+    }
+  `,
+  styles: `
+    :host {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class EndAction {
+  readonly cards = input.required<CardType[]>();
+  readonly others = input.required<PublicPlayer[]>();
+  readonly cost = input.required<number>();
+  readonly done = output<Command>();
+
+  protected readonly plan = signal<Plan | null>(null);
+  protected readonly card = signal<CardType | null>(null);
+  protected readonly transferable = computed(() => this.cards().filter(isTransferable));
+  protected readonly needsCard = computed(() => this.plan() !== 'encourage' && !this.card());
+  protected readonly question = computed(() => {
+    const card = this.card();
+    if (!card) return 'Pe cine încurajezi?';
+    return `Cui ${this.plan() === 'gift' ? 'dăruiești' : 'propui schimbul pentru'} cartea ${CARDS[card].name}?`;
+  });
+
+  protected finish(playerId: string): void {
+    const card = this.card();
+    if (this.plan() === 'encourage') this.done.emit({ type: 'encourage', playerId });
+    else if (card) {
+      this.done.emit({ type: this.plan() === 'gift' ? 'gift' : 'offerTrade', playerId, card });
+    }
+  }
+
+  protected goBack(): void {
+    this.card.set(null);
+    this.plan.set(null);
+  }
+}

@@ -1,0 +1,59 @@
+@switch (session.status()) {
+  @case ('connecting') {
+    <main class="page"><p>Mă conectez…</p></main>
+  }
+  @case ('noRoom') {
+    <main class="page">
+      <h1>Nu găsesc camera {{ code() }}</h1>
+      <p>Verifică codul împreună cu gazda.</p>
+      <a class="button primary" routerLink="/">Înapoi</a>
+    </main>
+  }
+  @case ('failed') {
+    <main class="page">
+      <h1>Conexiunea nu merge</h1>
+      <p>Verifică internetul, apoi reîncarcă pagina. Punctele și cărțile tale s-au păstrat.</p>
+      <a class="button primary" routerLink="/">Înapoi</a>
+    </main>
+  }
+  @case ('ready') {
+    @if (session.game(); as game) {
+      @if (!session.isPlayer()) {
+        <main class="page">
+          <h1>Partida a început deja</h1>
+          <p>O poți urmări pe ecranul comun și intri în următoarea.</p>
+          <a class="button primary" [routerLink]="['/ecran', session.code()]">Privesc partida</a>
+        </main>
+      } @else if (session.me(); as me) {
+        @if (game.phase === 'finished') {
+          <app-finale
+            [game]="game"
+            [me]="me"
+            [myId]="session.myId()"
+            (pointsRevealed)="session.send({ type: 'revealPoints' })"
+          />
+        } @else {
+          <app-game-table
+            [game]="game"
+            [me]="me"
+            [myId]="session.myId()"
+            [isHostOnline]="session.isHostOnline()"
+            (command)="session.send($event)"
+          />
+        }
+      }
+    } @else if (lobby(); as lobby) {
+      <main class="page">
+        <app-lobby
+          [code]="session.code()"
+          [members]="session.members()"
+          [setup]="lobby.setup"
+          [isHost]="session.isHost()"
+          [isStarting]="isStarting()"
+          (setupChanged)="changeSetup($event)"
+          (started)="start()"
+        />
+      </main>
+    }
+  }
+}

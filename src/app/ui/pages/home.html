@@ -1,0 +1,66 @@
+<div class="hero">
+  <h1>Calea îngustă</h1>
+  <app-pawn [look]="profile.pawn()" label="Pionul tău" />
+</div>
+<main class="page">
+  <a class="button" routerLink="/pion">
+    {{ profile.isComplete() ? profile.name() + ', schimbă pionul' : 'Fă-ți pionul' }}
+  </a>
+
+  <button
+    type="button"
+    class="button primary"
+    [disabled]="isCreating() || !profile.isComplete()"
+    (click)="create()"
+  >
+    {{ isCreating() ? 'Deschid camera…' : 'Joc nou' }}
+  </button>
+  @if (error()) {
+    <p role="alert">{{ error() }}</p>
+  }
+
+  <form class="panel stack" (submit)="join($event)">
+    <label for="code">Am primit un cod</label>
+    <input
+      id="code"
+      class="field code"
+      autocomplete="off"
+      autocapitalize="characters"
+      placeholder="CODUL"
+      (input)="changeCode($any($event.target))"
+    />
+    <div class="row">
+      <button class="button primary grow" [disabled]="!canJoin() || !profile.isComplete()">
+        Intru în joc
+      </button>
+      <a
+        class="button"
+        [class.off]="!canJoin()"
+        [routerLink]="canJoin() ? ['/ecran', code()] : null"
+      >
+        Ecran comun
+      </a>
+    </div>
+  </form>
+
+  <a class="button" routerLink="/reguli">Cum se joacă</a>
+
+  <div class="row">
+    <label class="row"
+      ><input
+        type="checkbox"
+        [checked]="preferences.sound()"
+        (change)="preferences.sound.set($any($event.target).checked)"
+      />
+      Sunete</label
+    >
+    <label class="row"
+      ><input
+        type="checkbox"
+        [checked]="preferences.animations()"
+        (change)="preferences.animations.set($any($event.target).checked)"
+      />
+      Animații</label
+    >
+  </div>
+</main>

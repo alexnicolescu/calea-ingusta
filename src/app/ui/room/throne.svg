@@ -1,0 +1,75 @@
+<svg viewBox="0 0 400 420" role="img" aria-label="Isus Cristos, Rege întronat în cer">
+  <defs>
+    <radialGradient id="heaven" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#fffbe6" />
+      <stop offset="0.45" stop-color="#ffe39a" />
+      <stop offset="1" stop-color="#e2a74a" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbe5a0" />
+      <stop offset="0.5" stop-color="#d9a53a" />
+      <stop offset="1" stop-color="#a87420" />
+    </linearGradient>
+    <linearGradient id="robe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#dfe3ea" />
+    </linearGradient>
+    <linearGradient id="mantle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7d2436" />
+      <stop offset="1" stop-color="#4f1422" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="420" fill="url(#heaven)" />
+  <path class="rays" fill="#fff" opacity="0.4" d="M200 170L620 170L618 207ZM200 170L606 279L595 314ZM200 170L564 380L544 411ZM200 170L497 467L470 492ZM200 170L410 534L377 551ZM200 170L309 576L273 584ZM200 170L200 590L163 588ZM200 170L91 576L56 565ZM200 170L-10 534L-41 514ZM200 170L-97 467L-122 440ZM200 170L-164 380L-181 347ZM200 170L-206 279L-214 243ZM200 170L-220 170L-218 133ZM200 170L-206 61L-195 26ZM200 170L-164 -40L-144 -71ZM200 170L-97 -127L-70 -152ZM200 170L-10 -194L23 -211ZM200 170L91 -236L127 -244ZM200 170L200 -250L237 -248ZM200 170L309 -236L344 -225ZM200 170L410 -194L441 -174ZM200 170L497 -127L522 -100ZM200 170L564 -40L581 -7ZM200 170L606 61L614 97Z" />
+
+  <!-- Throne -->
+  <path d="M132 338V120C132 70 164 44 200 36 236 44 268 70 268 120V338Z" fill="url(#gold)" />
+  <path d="M146 338V124C146 84 172 60 200 53 228 60 254 84 254 124V338Z" fill="#6e2030" />
+  <path d="M104 236h42v16h-42ZM254 236h42v16h-42Z" fill="url(#gold)" />
+  <path d="M110 252h26v86h-26ZM264 252h26v86h-26Z" fill="url(#gold)" />
+  <path d="M84 338H316V356H84ZM60 356H340V376H60ZM36 376H364V400H36Z" fill="url(#gold)" />
+  <path d="M84 356H316M60 376H340" stroke="#8d5f18" stroke-width="1.5" />
+
+  <!-- Mantle behind the figure -->
+  <path d="M164 150C146 160 138 190 134 236L126 332H274L266 236C262 190 254 160 236 150Z" fill="url(#mantle)" />
+
+  <!-- Robe -->
+  <path d="M170 152C160 172 158 204 158 232L150 346C176 356 224 356 250 346L242 232C242 204 240 172 230 152 214 146 186 146 170 152Z" fill="url(#robe)" />
+  <path d="M158 236C176 250 224 250 242 236L247 300C226 290 174 290 153 300Z" fill="#cfd5de" opacity="0.55" />
+  <path d="M182 262C176 290 174 320 174 350M218 262C224 290 226 320 226 350M200 268V352" stroke="#b9c1cd" stroke-width="2.2" fill="none" stroke-linecap="round" />
+  <path d="M165 214C186 222 214 222 235 214L236 226C214 234 186 234 164 226Z" fill="url(#gold)" />
+
+  <!-- Arms resting on the throne -->
+  <path d="M170 156C152 168 140 200 130 226L118 234C112 238 116 246 124 245L142 242C156 226 164 206 172 190Z" fill="url(#robe)" />
+  <path d="M230 156C248 168 260 200 270 226L282 234C288 238 284 246 276 245L258 242C244 226 236 206 228 190Z" fill="url(#robe)" />
+  <path d="M130 228C120 229 112 233 110 238 112 243 126 244 138 240ZM270 228C280 229 288 233 290 238 288 243 274 244 262 240Z" fill="#c99a76" />
+  <!-- Sceptre -->
+  <path d="M289 128 283 330" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" />
+  <circle cx="289" cy="122" r="8" fill="url(#gold)" />
+
+  <!-- Feet -->
+  <path d="M178 346C172 352 172 358 186 358H196V348ZM222 346C228 352 228 358 214 358H204V348Z" fill="#c99a76" />
+
+  <!-- Neck and head -->
+  <path d="M189 128H211V150C206 158 194 158 189 150Z" fill="#b98a66" />
+  <path d="M176 100C174 78 184 66 200 66 216 66 226 78 224 100 223 122 212 138 200 138 188 138 177 122 176 100Z" fill="#cfa27e" />
+  <!-- Short hair and beard -->
+  <path d="M173 106C166 74 182 54 201 54 220 54 234 74 227 106 224 98 223 90 220 84 208 82 194 80 184 78 180 88 176 96 173 106Z" fill="#4a3020" />
+  <path d="M176 102C177 126 188 146 200 146 212 146 223 126 224 102 220 114 214 119 208 118 203 116 197 116 192 118 186 119 180 114 176 102Z" fill="#4a3020" />
+  <path d="M194 124C198 126 202 126 206 124" stroke="#a9705a" stroke-width="2.2" fill="none" stroke-linecap="round" />
+  <!-- Calm face -->
+  <path d="M184 95C187 93 191 93 194 95M206 95C209 93 213 93 216 95" stroke="#4a3020" stroke-width="2.2" fill="none" stroke-linecap="round" />
+  <ellipse cx="189.5" cy="101" rx="2.6" ry="2.2" fill="#33231a" />
+  <ellipse cx="210.5" cy="101" rx="2.6" ry="2.2" fill="#33231a" />
+  <path d="M200 101 198 111 202 112" stroke="#a87a58" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Crown -->
+  <path d="M174 76 171 50 184 62 192 42 200 58 208 42 216 62 229 50 226 76C210 70 190 70 174 76Z" fill="url(#gold)" stroke="#94651b" stroke-width="1.2" />
+  <path d="M175 74C190 68 210 68 225 74" stroke="#fff3c4" stroke-width="2.5" fill="none" />
+
+  <!-- Clouds -->
+  <g fill="#fff8e8">
+    <ellipse cx="60" cy="404" rx="92" ry="26" />
+    <ellipse cx="190" cy="412" rx="120" ry="24" />
+    <ellipse cx="340" cy="402" rx="96" ry="28" />
+  </g>
+</svg>

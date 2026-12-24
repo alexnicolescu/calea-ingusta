@@ -1,0 +1,8 @@
+{
+  "database": { "rules": "database.rules.json" },
+  "hosting": {
+    "public": "dist/calea-ingusta/browser",
+    "ignore": ["firebase.json", "**/.*"],
+    "rewrites": [{ "source": "**", "destination": "/index.html" }]
+  }
+}

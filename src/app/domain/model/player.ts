@@ -1,0 +1,51 @@
+import { CardType } from './card';
+import { Notice } from './notice';
+import { PawnLook } from './pawn';
+
+export type StatusKind =
+  /** Preaching brings more. */
+  | 'auxiliaryPioneer'
+  /** No points can be gained, unless somebody encourages the player first. */
+  | 'discouraged'
+  /** Moves at most three squares. */
+  | 'cold'
+  /** Loses the turn. */
+  | 'missTurn'
+  /** Meetings bring nothing. */
+  | 'missesMeetings';
+
+export interface Status {
+  kind: StatusKind;
+  /** How many of the player's own turns it still lasts. */
+  turns: number;
+  /** Received during the current turn, so it only starts with the next one. */
+  fresh: boolean;
+}
+
+export interface PlayerIdentity {
+  id: string;
+  name: string;
+  pawn: PawnLook;
+}
+
+export interface Player extends PlayerIdentity {
+  online: boolean;
+  /** For the later expansion (appointments, special service); unused for now. */
+  role: null;
+  position: number;
+  direction: 1 | -1;
+  movesInDirection: number;
+  points: number;
+  /** An unresolved grave sin: no points can be gained until the elders help. */
+  graveSin: boolean;
+  cards: CardType[];
+  statuses: Status[];
+  /** Turns in a row that ended with encouraging somebody. */
+  encouragementStreak: number;
+  /** Right answers in a row on Bible and history squares. */
+  studyStreak: number;
+  asksForHelp: boolean;
+  missedQuestionIds: string[];
+  inbox: Notice[];
+  pointsRevealed: boolean;
+}

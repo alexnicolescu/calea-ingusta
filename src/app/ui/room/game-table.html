@@ -1,0 +1,54 @@
+<header>
+  <app-round-banner [round]="game().round" [eventId]="game().roundEventId" />
+  <app-player-strip [players]="game().players" [activeId]="game().activeId" [myId]="myId()" />
+</header>
+
+<app-board [game]="game()" (walking)="isWalking.set($event)" />
+
+<footer>
+  @if (!isWalking()) {
+    <section class="panel sheet" [class.mine]="isMyMove()">
+      @if (me().mustDiscard) {
+        <h2>Ai prea multe cărți</h2>
+        <p>Alege la care renunți:</p>
+        <app-card-list
+          [cards]="me().cards"
+          [selectable]="true"
+          (picked)="command.emit({ type: 'discard', card: $event })"
+        />
+      } @else if (isMyMove()) {
+        @for (stepId of [game().step.id]; track stepId) {
+          <app-my-step [game]="game()" [me]="me()" [myId]="myId()" (done)="command.emit($event)" />
+        }
+      } @else {
+        <app-turn-caption [game]="game()" />
+      }
+    </section>
+  }
+  <app-my-status
+    [me]="me()"
+    [maxPoints]="game().setup.values.maxPoints"
+    [asksForHelp]="myself()?.asksForHelp ?? false"
+    (helpToggled)="command.emit({ type: 'askForHelp', asks: $event })"
+  />
+</footer>
+
+<div class="news">
+  @if (!isHostOnline()) {
+    <p class="panel" role="alert">
+      Gazda nu mai este conectată. Jocul continuă când își deschide din nou pagina.
+    </p>
+  }
+  @if (me().dispute; as dispute) {
+    <section class="panel stack" role="alert">
+      <p>
+        <strong>{{ dispute.playerName }}</strong> a scris „{{ dispute.answer }}”. Răspunsul din joc
+        este „{{ dispute.rightAnswer }}”.
+      </p>
+      <button type="button" class="button" (click)="command.emit({ type: 'acceptAnswer' })">
+        Accept răspunsul
+      </button>
+    </section>
+  }
+  <app-inbox [notices]="me().inbox" />
+</div>

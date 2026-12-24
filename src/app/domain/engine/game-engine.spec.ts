@@ -1,0 +1,245 @@
+import { Command } from '../model/command';
+import { GameState } from '../model/game-state';
+import { StepKind, StepOf } from '../model/step';
+import {
+  activePlayer,
+  alwaysRolling,
+  newGame,
+  play,
+  SAMPLE_BANK,
+  seededRandom,
+} from '../testing/game-fixtures';
+import { GameEngine } from './game-engine';
+import { privateViewOf, publicViewOf } from './projector';
+
+const engine = new GameEngine(SAMPLE_BANK, seededRandom(7));
+
+/** A game that waits on the given step, as if the round event changed nothing. */
+function gameAt<K extends StepKind>(step: StepOf<K>, engineInUse = engine): GameState {
+  const state = newGame(engineInUse);
+  for (const player of state.players) {
+    player.points = state.setup.values.startPoints;
+    player.cards = ['elders'];
+  }
+  return { ...state, roundEventId: 'quiet', step, queue: [{ kind: 'endAction' }] };
+}
+
+function trial(level: 'minor' | 'grave', threshold: number): StepOf<'trial'> {
+  return { kind: 'trial', level, threshold, text: '' };
+}
+
+describe('a new game', () => {
+  it('starts with a full board, a hidden end and one card of the elders', () => {
+    const state = newGame(engine);
+    expect(state.board).toHaveLength(24);
+    expect(state.board.filter((type) => type === 'trial')).toHaveLength(6);
+    expect(state.totalRounds).toBeGreaterThanOrEqual(8);
+    expect(state.totalRounds).toBeLessThanOrEqual(12);
+    expect(state.players.every((player) => player.cards.includes('elders'))).toBe(true);
+  });
+
+  it('never tells anybody when Armageddon comes, nor the points of the others', () => {
+    const state = newGame(engine);
+    expect(JSON.stringify(publicViewOf(state))).not.toMatch(/totalRounds|graveSin|"cards"/);
+    expect(JSON.stringify(privateViewOf(state, 'p2', SAMPLE_BANK))).not.toContain('totalRounds');
+  });
+});
+
+describe('turns', () => {
+  it('lets only the active player roll', () => {
+    const state = newGame(engine);
+    const other = state.players[1].id;
+    expect(play(engine, state, { type: 'roll' }, other)).toEqual(state);
+    expect(play(engine, state, { type: 'roll' }).lastMove?.playerId).toBe(activePlayer(state).id);
+  });
+
+  it('ignores a late tap that belongs to an earlier step', () => {
+    const state = newGame(engine);
+    const late = { playerId: activePlayer(state).id, stepId: state.stepId - 1 };
+    expect(engine.execute(state, { ...late, command: { type: 'roll' } })).toEqual(state);
+  });
+
+  it('does not change the state it receives', () => {
+    const state = newGame(engine);
+    const before = structuredClone(state);
+    play(engine, state, { type: 'roll' });
+    expect(state).toEqual(before);
+  });
+
+  it('goes to the next player when a player does not roll in time', () => {
+    const state = newGame(engine);
+    expect(engine.timeOut(state).activeIndex).toBe(1);
+  });
+});
+
+describe('questions', () => {
+  const question: StepOf<'question'> = {
+    kind: 'question',
+    questionId: 'bible-choice',
+    view: {
+      category: 'bible',
+      level: 'easy',
+      format: 'choice',
+      prompt: '',
+      options: ['Noe', 'Moise', 'David', 'Pavel'],
+      left: [],
+    },
+    reward: { points: 1 },
+    seconds: 20,
+  };
+
+  it('rewards a right answer', () => {
+    const state = play(engine, gameAt(question), { type: 'answer', answer: 'Noe' });
+    expect(activePlayer(state).points).toBe(7);
+  });
+
+  it('does not punish a wrong answer, but remembers it', () => {
+    const state = play(engine, gameAt(question), { type: 'answer', answer: 'Moise' });
+    expect(activePlayer(state).points).toBe(6);
+    expect(activePlayer(state).missedQuestionIds).toEqual(['bible-choice']);
+    expect(state.retries).toHaveLength(1);
+  });
+
+  it('gives a personal study card after two right answers in a row', () => {
+    const game = gameAt(question);
+    activePlayer(game).studyStreak = 1;
+    const state = play(engine, game, { type: 'answer', answer: 'Noe' });
+    expect(activePlayer(state).cards).toContain('study');
+  });
+
+  it('leaves two options when the study card is used, without restarting the clock', () => {
+    const game = gameAt(question);
+    activePlayer(game).cards = ['study'];
+    const state = play(engine, game, { type: 'useCard', card: 'study' });
+    const step = state.step as StepOf<'question'>;
+    expect(step.view.options).toHaveLength(2);
+    expect(step.view.options).toContain('Noe');
+    expect(state.stepId).toBe(game.stepId);
+    expect(activePlayer(state).cards).toEqual([]);
+  });
+
+  it('lets the host accept a written answer that was rejected', () => {
+    const game = gameAt({
+      ...question,
+      questionId: 'bible-text',
+      view: { ...question.view, format: 'text' },
+      reward: { points: 3 },
+    });
+    const rejected = play(engine, game, { type: 'answer', answer: 'Zarefat' });
+    expect(privateViewOf(rejected, 'p1', SAMPLE_BANK).dispute?.answer).toBe('Zarefat');
+    expect(play(engine, rejected, { type: 'acceptAnswer' }, 'p2')).toEqual(rejected);
+    const accepted = play(engine, rejected, { type: 'acceptAnswer' }, 'p1');
+    expect(activePlayer(accepted).points).toBe(9);
+    expect(activePlayer(accepted).missedQuestionIds).toEqual([]);
+    expect(accepted.retries).toEqual([]);
+  });
+});
+
+describe('trials', () => {
+  const unlucky = new GameEngine(SAMPLE_BANK, alwaysRolling(1));
+  const lucky = new GameEngine(SAMPLE_BANK, alwaysRolling(6));
+
+  it('are endured when die and spirituality reach the threshold', () => {
+    const state = play(unlucky, gameAt(trial('minor', 5)), { type: 'roll' });
+    expect(activePlayer(state).points).toBe(7);
+  });
+
+  it('take two points when a minor one is lost', () => {
+    const state = play(unlucky, gameAt(trial('minor', 9)), { type: 'roll' });
+    expect(activePlayer(state).points).toBe(4);
+    expect(activePlayer(state).graveSin).toBe(false);
+  });
+
+  it('are always endured with a six', () => {
+    const state = play(lucky, gameAt(trial('grave', 99)), { type: 'roll' });
+    expect(activePlayer(state).graveSin).toBe(false);
+  });
+
+  it('offer a second roll to those who have a prayer card', () => {
+    const game = gameAt(trial('minor', 9));
+    activePlayer(game).cards = ['prayer'];
+    const failed = play(unlucky, game, { type: 'roll' });
+    expect(failed.step.kind).toBe('trial');
+    const state = play(lucky, failed, { type: 'useCard', card: 'prayer' });
+    expect(activePlayer(state).points).toBe(7);
+    expect(activePlayer(state).cards).toEqual([]);
+  });
+
+  it('use the friend card by themselves', () => {
+    const game = gameAt(trial('minor', 8));
+    activePlayer(game).cards = ['friend'];
+    const state = play(unlucky, game, { type: 'roll' });
+    expect(activePlayer(state).points).toBe(7);
+    expect(activePlayer(state).cards).toEqual([]);
+  });
+
+  it('after a grave sin nothing can be gained until the elders help', () => {
+    const game = gameAt(trial('grave', 9));
+    const fallen = play(unlucky, game, { type: 'roll' });
+    const player = activePlayer(fallen);
+    expect(player.points).toBe(0);
+    expect(player.graveSin).toBe(true);
+
+    const encouraging = { ...fallen, step: { kind: 'endAction' as const }, activeIndex: 1 };
+    const encouraged = play(unlucky, encouraging, { type: 'encourage', playerId: player.id });
+    expect(encouraged.players[0].points).toBe(0);
+
+    const ownTurn = { ...fallen, step: { kind: 'roll' as const }, queue: [] };
+    const restored = play(unlucky, ownTurn, { type: 'useCard', card: 'elders' });
+    expect(activePlayer(restored).points).toBe(2);
+    expect(activePlayer(restored).graveSin).toBe(false);
+    expect(play(unlucky, restored, { type: 'continue' }).activeIndex).toBe(1);
+  });
+});
+
+describe('the end of a turn', () => {
+  const encourage = (state: GameState): Command => ({
+    type: 'encourage',
+    playerId: state.players[1].id,
+  });
+
+  it.each([
+    [0, 5],
+    [1, 4],
+    [2, 3],
+    [5, 3],
+  ])('encouraging for the time after %i in a row leaves %i points', (streak, points) => {
+    const game = { ...gameAt({ kind: 'endAction' }), queue: [] };
+    game.players[0].encouragementStreak = streak;
+    const state = play(engine, game, encourage(game));
+    expect(state.players[0].points).toBe(points);
+    expect(state.players[0].cards).toContain('friend');
+    expect(state.players[1].points).toBe(7);
+  });
+
+  it('caring for yourself ends the row', () => {
+    const game = { ...gameAt({ kind: 'endAction' }), queue: [] };
+    game.players[0].encouragementStreak = 2;
+    expect(play(engine, game, { type: 'care' }).players[0].encouragementStreak).toBe(0);
+  });
+
+  it('trades a card for a card only when the partner agrees', () => {
+    const game = { ...gameAt({ kind: 'endAction' }), queue: [] };
+    const [giver, partner] = game.players;
+    giver.cards = ['prayer'];
+    partner.cards = ['study'];
+    const offer: Command = { type: 'offerTrade', playerId: partner.id, card: 'prayer' };
+    const offered = play(engine, game, offer);
+    expect(publicViewOf(offered).step.partnerId).toBe(partner.id);
+
+    const answer: Command = { type: 'respondTrade', card: 'study' };
+    const traded = play(engine, offered, answer, partner.id);
+    expect(traded.players[0].cards).toEqual(['study']);
+    expect(traded.players[1].cards).toEqual(['prayer']);
+
+    const refused = play(engine, offered, { type: 'respondTrade', card: null }, partner.id);
+    expect(refused.players[0].cards).toEqual(['prayer']);
+  });
+
+  it('never gives the friend card away', () => {
+    const game = { ...gameAt({ kind: 'endAction' }), queue: [] };
+    game.players[0].cards = ['friend'];
+    const gift: Command = { type: 'gift', playerId: game.players[1].id, card: 'friend' };
+    expect(play(engine, game, gift)).toEqual(game);
+  });
+});

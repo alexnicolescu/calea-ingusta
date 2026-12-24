@@ -1,0 +1,99 @@
+@let step = me().step;
+@if (step) {
+  @if (step.kind !== 'notice') {
+    <app-countdown [seconds]="game().step.seconds" [stepId]="game().step.id" />
+  }
+  @switch (step.kind) {
+    @case ('roll') {
+      @if (me().graveSin && me().cards.includes('elders')) {
+        <h2>Bătrânii te pot ajuta</h2>
+        <p>Folosești cartea Ajutorul bătrânilor în loc să muți și reiei drumul.</p>
+        <button
+          type="button"
+          class="button primary"
+          (click)="done.emit({ type: 'useCard', card: 'elders' })"
+        >
+          Cer ajutorul bătrânilor
+        </button>
+        <button type="button" class="button" (click)="done.emit({ type: 'roll' })">
+          Nu acum, mut
+        </button>
+      } @else {
+        <button type="button" class="button primary" (click)="done.emit({ type: 'roll' })">
+          E rândul tău: dă cu zarul
+        </button>
+      }
+    }
+    @case ('question') {
+      <app-question-form
+        [question]="step.view"
+        (answered)="done.emit({ type: 'answer', answer: $event })"
+      />
+      @if (canUseStudyCard()) {
+        <button
+          type="button"
+          class="button"
+          (click)="done.emit({ type: 'useCard', card: 'study' })"
+        >
+          Folosesc cartea Studiu personal
+        </button>
+      }
+    }
+    @case ('groupQuestion') {
+      @if (me().hasAnswered) {
+        <p>Ai răspuns. Îi așteptăm și pe ceilalți.</p>
+      } @else {
+        <p class="soft">Întrebare pentru toți</p>
+        <app-question-form
+          [question]="step.view"
+          (answered)="done.emit({ type: 'answer', answer: $event })"
+        />
+      }
+    }
+    @case ('trial') {
+      <app-trial-form [step]="step" (done)="done.emit($event)" />
+    }
+    @case ('choice') {
+      <h2>{{ step.text }}</h2>
+      @for (option of step.options; track $index) {
+        <button
+          type="button"
+          class="button"
+          [disabled]="!option.enabled"
+          (click)="done.emit({ type: 'choose', option: $index })"
+        >
+          {{ option.label }}
+        </button>
+      }
+    }
+    @case ('pickPlayer') {
+      <h2>{{ step.prompt }}</h2>
+      <app-player-picker
+        [players]="others()"
+        (picked)="done.emit({ type: 'pickPlayer', playerId: $event })"
+      />
+    }
+    @case ('notice') {
+      <app-notice [notice]="step.notice" />
+      <button type="button" class="button primary" (click)="done.emit({ type: 'continue' })">
+        Continuă
+      </button>
+    }
+    @case ('endAction') {
+      <app-end-action
+        [cards]="me().cards"
+        [others]="others()"
+        [cost]="me().encouragementCost"
+        (done)="done.emit($event)"
+      />
+    }
+    @case ('trade') {
+      <app-trade-form
+        [step]="step"
+        [cards]="me().cards"
+        [from]="activeName()"
+        (done)="done.emit($event)"
+      />
+    }
+  }
+}

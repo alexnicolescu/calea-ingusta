@@ -1,0 +1,53 @@
+import { ROUND_EVENTS } from '../content/round-events';
+import { applyEffects } from './effects';
+import { GameContext } from './game-context';
+import { ageStatuses, hasStatus } from './player-rules';
+import { pickWeighted } from './random';
+
+export function startRound(game: GameContext): void {
+  const { state } = game;
+  state.round++;
+  state.activeIndex = 0;
+  const event = pickWeighted(game.random, ROUND_EVENTS);
+  state.roundEventId = event.id;
+  for (const player of state.players) {
+    const summary = applyEffects(game, player, event.effects);
+    if (summary) game.notify(player, { tone: 'good', title: event.name, text: summary });
+  }
+  startTurn(game);
+}
+
+function startTurn(game: GameContext): void {
+  game.state.queue = [];
+  if (hasStatus(game.active, 'missTurn')) {
+    game.notify(game.active, {
+      tone: 'info',
+      title: 'Pierzi mutarea',
+      text: 'Ți-ai folosit timpul ca să ajuți pe altcineva.',
+    });
+    endTurn(game);
+    return;
+  }
+  game.goTo({ kind: 'roll' });
+}
+
+/** Goes to the next step of the turn, or to the next player when there is none left. */
+export function continueTurn(game: GameContext): void {
+  const next = game.state.queue.shift();
+  if (next) game.goTo(next);
+  else endTurn(game);
+}
+
+export function endTurn(game: GameContext): void {
+  const { state } = game;
+  ageStatuses(game.active);
+  if (state.activeIndex < state.players.length - 1) {
+    state.activeIndex++;
+    startTurn(game);
+  } else if (state.round < state.totalRounds) {
+    startRound(game);
+  } else {
+    state.phase = 'finished';
+    game.goTo({ kind: 'notice', notice: { tone: 'info', title: 'Armaghedonul', text: '' } });
+  }
+}

@@ -1,0 +1,71 @@
+import { CardType } from './card';
+import { Dispute, GameSetup, GameState } from './game-state';
+import { Notice } from './notice';
+import { PlayerIdentity, Status } from './player';
+import { Lesson, QuestionView } from './question';
+import { Step, StepKind } from './step';
+import { SquareType } from './square';
+
+export interface PublicPlayer extends PlayerIdentity {
+  online: boolean;
+  position: number;
+  asksForHelp: boolean;
+}
+
+export interface PublicStep {
+  id: number;
+  kind: StepKind;
+  seconds: number;
+  /** Everybody may follow the question, but not whether a trial was endured. */
+  question?: QuestionView;
+  partnerId?: string;
+}
+
+export interface Outcome {
+  playerId: string;
+  endured: boolean;
+  /** Only when the player chose to show them. */
+  points: number | null;
+}
+
+export interface LobbyView {
+  phase: 'lobby';
+  hostId: string;
+  setup: GameSetup;
+}
+
+/** What everybody sees, the shared screen included. */
+export interface GameView {
+  phase: GameState['phase'];
+  hostId: string;
+  setup: GameSetup;
+  board: SquareType[];
+  players: PublicPlayer[];
+  round: number;
+  roundEventId: string;
+  activeId: string;
+  step: PublicStep;
+  lastMove: GameState['lastMove'];
+  cheer: GameState['cheer'];
+  outcomes: Outcome[];
+}
+
+export type PublicView = LobbyView | GameView;
+
+/** What only one player sees. */
+export interface PrivateView {
+  points: number;
+  graveSin: boolean;
+  cards: CardType[];
+  statuses: Status[];
+  encouragementCost: number;
+  mustDiscard: boolean;
+  inbox: Notice[];
+  /** The current step, when it is this player's to handle. */
+  step: Step | null;
+  hasAnswered: boolean;
+  /** Only at the end: the questions to learn from. */
+  missed: Lesson[];
+  /** Only for the host. */
+  dispute: (Dispute & { playerName: string; rightAnswer: string }) | null;
+}

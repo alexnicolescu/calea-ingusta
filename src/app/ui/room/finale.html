@@ -1,0 +1,56 @@
+<app-throne />
+<div class="page">
+  <h1>A venit Armaghedonul</h1>
+  @if (faithful().length) {
+    <h2>Au rămas integri pe calea îngustă</h2>
+    <ul class="faithful">
+      @for (outcome of faithful(); track outcome.playerId) {
+        <li>
+          <app-pawn [look]="outcome.player.pawn" mood="happy" [label]="outcome.player.name" />
+          <strong>{{ outcome.player.name }}</strong>
+          @if (outcome.points !== null) {
+            <span>{{ outcome.points }} puncte</span>
+          }
+        </li>
+      }
+    </ul>
+  } @else {
+    <p>De data aceasta, nimeni nu a ajuns pregătit până la capăt. Mai încercăm?</p>
+  }
+
+  @if (me(); as me) {
+    <section class="panel stack">
+      @if (myOutcome()?.endured) {
+        <h2>Ai reușit!</h2>
+        <p>Cine perseverează până la sfârșit va fi salvat (Matei 24:13).</p>
+      } @else {
+        <h2>De data aceasta nu ai reușit</h2>
+        <p>
+          @if (me.graveSin) {
+            Ai rămas cu un păcat grav nerezolvat. Ajutorul bătrânilor se câștigă la Întrunire.
+          } @else {
+            Ai avut {{ me.points }} puncte și îți trebuiau {{ game().setup.values.pointsToEndure }}.
+          }
+        </p>
+      }
+      @if (myOutcome()?.endured && myOutcome()?.points === null) {
+        <button type="button" class="button" (click)="pointsRevealed.emit()">
+          Arată-le tuturor punctele mele ({{ me.points }})
+        </button>
+      }
+    </section>
+
+    @if (me.missed.length) {
+      <section class="stack">
+        <h2>Ce mai am de învățat</h2>
+        @for (lesson of me.missed; track lesson.prompt) {
+          <article class="panel stack">
+            <strong>{{ lesson.prompt }}</strong>
+            <app-lesson [lesson]="lesson" />
+          </article>
+        }
+      </section>
+    }
+  }
+  <a class="button primary" routerLink="/">Joc nou</a>
+</div>

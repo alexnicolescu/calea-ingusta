@@ -1,0 +1,54 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  input,
+  OnInit,
+} from '@angular/core';
+import { normalizeRoomCode } from '../../application/room-code';
+import { RoomSession } from '../../application/room-session';
+import { keepScreenOn } from '../../application/wake-lock';
+import { Board } from '../room/board';
+import { Finale } from '../room/finale';
+import { PlayerStrip } from '../room/player-strip';
+import { RoundBanner } from '../room/round-banner';
+import { TurnCaption } from '../room/turn-caption';
+import { Pawn } from '../shared/pawn/pawn';
+
+/** The optional shared screen (a TV or a laptop). It shows only what everybody may see. */
+@Component({
+  selector: 'app-screen',
+  imports: [Board, Finale, Pawn, PlayerStrip, RoundBanner, TurnCaption],
+  templateUrl: './screen.html',
+  styleUrl: './screen.css',
+  providers: [RoomSession],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class Screen implements OnInit {
+  readonly code = input.required<string>();
+
+  protected readonly session = inject(RoomSession);
+  protected readonly address = location.host;
+  protected readonly message = computed(() => {
+    switch (this.session.status()) {
+      case 'connecting':
+        return 'Mă conectez…';
+      case 'noRoom':
+        return `Nu găsesc camera ${this.code()}.`;
+      case 'failed':
+        return 'Conexiunea nu merge. Reîncarcă pagina.';
+      default:
+        return '';
+    }
+  });
+
+  constructor() {
+    inject(DestroyRef).onDestroy(keepScreenOn());
+  }
+
+  ngOnInit(): void {
+    void this.session.joinAsScreen(normalizeRoomCode(this.code()));
+  }
+}

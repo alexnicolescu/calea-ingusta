@@ -1,2 +1,69 @@
-# calea-ingusta
-JOC
+# Calea îngustă
+
+Joc biblic de masă, pentru 2–12 jucători aflați în aceeași cameră, fiecare cu telefonul lui.
+Un ecran comun (televizor, tabletă) este opțional.
+
+Angular + Firebase Realtime Database. Regulile sunt scrise în TypeScript simplu, fără Angular.
+
+## Pornire
+
+Ai nevoie de [Node.js](https://nodejs.org) 22.22 sau mai nou.
+
+```bash
+npm install
+npm start        # http://localhost:4200
+npm test
+npm run build
+```
+
+Fără Firebase, jocul merge **în modul de probă**: leagă filele aceluiași browser. Deschide
+mai multe file și fiecare este un jucător.
+
+## Jocul pe mai multe telefoane (Firebase)
+
+1. Creează un proiect în [consola Firebase](https://console.firebase.google.com).
+2. **Authentication → Sign-in method**: activează **Anonymous**.
+3. **Realtime Database**: creează baza de date, în modul blocat (_locked mode_).
+4. **Project settings → Your apps**: adaugă o aplicație web și copiază configurația ei în
+   `src/environments/environment.ts`. Aceste valori sunt publice; accesul îl apără regulile din
+   `database.rules.json`. Nu pune niciodată în repo o cheie de tip _service account_.
+5. Publică regulile și jocul:
+
+```bash
+npx firebase-tools login
+npx firebase-tools use --add
+npm run build
+npx firebase-tools deploy --only database,hosting
+```
+
+Camerele vechi nu se șterg singure din baza de date; le poți șterge din consolă.
+
+## Cum este împărțit codul
+
+Fiecare strat le cunoaște numai pe cele de deasupra lui.
+
+| Dosar                | Ce conține                                                                     |
+| -------------------- | ------------------------------------------------------------------------------ |
+| `app/domain`         | Regulile: `model` (tipuri), `content` (întrebări, evenimente), `engine`        |
+| `app/infrastructure` | Legătura dintre telefoane: `RealtimeStore`, cu variantele Firebase și locală   |
+| `app/application`    | Ce leagă regulile de ecrane: camera, gazda, profilul, sunetele                 |
+| `app/ui`             | Ecranele: `pages`, `room` (masa de joc), `shared` (pionul, zarul, cronometrul) |
+
+Telefonul gazdei rulează regulile (`GameEngine`) și trimite fiecărui telefon numai ce are voie
+să vadă (`projector.ts`). Punctele și cărțile celorlalți nu ajung la tine.
+
+## Unde schimbi ceva
+
+| Vreau să…                              | Fișier (în `src/app/domain`)                              |
+| -------------------------------------- | --------------------------------------------------------- |
+| adaug sau corectez o întrebare         | `content/questions/*.json`                                |
+| schimb punctele, timpii sau pragurile  | `model/game-values.ts`                                    |
+| adaug un eveniment al turei            | `content/round-events.ts`                                 |
+| adaug un eveniment de viață            | `content/life-events.ts`                                  |
+| adaug o situație de încercare          | `content/trial-situations.ts`                             |
+| schimb câte pătrățele sunt din fiecare | `content/squares.ts`                                      |
+| schimb durata partidelor               | `content/game-lengths.ts`                                 |
+| adaug un fel nou de pas într-o mutare  | un fișier în `engine/steps`, trecut în `step-registry.ts` |
+
+Testele joacă și partide întregi, cu 2–12 jucători și cu toate întrebările, așa că
+`npm test` prinde repede o schimbare care strică jocul.

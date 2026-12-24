@@ -1,0 +1,51 @@
+<div class="land" [class]="scenery()" [style.--ratio]="layout().width / layout().height">
+  <svg
+    class="ground"
+    [attr.viewBox]="'0 0 ' + layout().width + ' ' + layout().height"
+    role="img"
+    aria-label="Tabla de joc"
+  >
+    <path [attr.d]="layout().road" class="road-edge" />
+    <path [attr.d]="layout().road" class="road" />
+    @for (bush of layout().bushes; track $index) {
+      <g [attr.transform]="'translate(' + bush.x + ' ' + bush.y + ')'">
+        <circle cx="-5" cy="1" r="6" fill="#3f9464" />
+        <circle cx="5" cy="1" r="6" fill="#3f9464" />
+        <circle cy="-3" r="7" fill="#56ab78" />
+      </g>
+    }
+    @for (type of game().board; track $index) {
+      <g
+        [attr.transform]="
+          'translate(' + layout().points[$index].x + ' ' + layout().points[$index].y + ')'
+        "
+      >
+        <title>{{ names[type] }}</title>
+        <circle r="21" fill="#fffdf6" />
+        <circle r="18" [attr.fill]="colors[type]" />
+        <svg [appSquareIcon]="type" x="-12" y="-12" width="24" height="24" color="#fff" />
+      </g>
+    }
+  </svg>
+  @for (pawn of pawns(); track pawn.player.id) {
+    <div
+      class="pawn"
+      [class.active]="pawn.isActive"
+      [class.walking]="pawn.isWalking"
+      [class.away]="!pawn.player.online"
+      [style.left.%]="pawn.left"
+      [style.top.%]="pawn.top"
+      [style.z-index]="pawn.order"
+    >
+      <app-pawn
+        [class.still]="!pawn.isActive && pawn.mood === 'calm'"
+        [look]="pawn.player.pawn"
+        [mood]="pawn.mood"
+        [label]="pawn.player.name"
+      />
+      @if (pawn.isActive) {
+        <span class="name">{{ pawn.player.name }}</span>
+      }
+    </div>
+  }
+</div>

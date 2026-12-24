@@ -1,0 +1,52 @@
+:host {
+  position: relative;
+  display: grid;
+  /* The last row is only as high as the shortest sheet; longer ones rise over the board. */
+  grid-template: auto minmax(0, 1fr) 148px / minmax(0, 1fr);
+  gap: 8px;
+  height: 100dvh;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+}
+header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+app-player-strip {
+  margin: 0 -8px;
+}
+footer {
+  position: absolute;
+  inset: auto 8px calc(8px + env(safe-area-inset-bottom));
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 34dvh;
+  overflow-y: auto;
+  animation: rise 0.3s ease-out;
+}
+.sheet.mine {
+  max-height: 72dvh;
+}
+.news {
+  position: absolute;
+  inset: 8px 8px auto;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}

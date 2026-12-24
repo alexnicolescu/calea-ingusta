@@ -1,0 +1,73 @@
+:host {
+  display: block;
+}
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.bob,
+.jump,
+.sag {
+  transform-origin: 120px 266px;
+}
+.bob {
+  animation: bob 2.6s ease-in-out infinite;
+}
+.jump {
+  animation: jump 1.2s ease-in-out infinite;
+}
+.sag {
+  animation: sag 3s ease-in-out infinite;
+}
+.eyes {
+  animation: blink 4.2s infinite;
+  transform-origin: 120px 124px;
+}
+.arm {
+  animation: wave 1.4s ease-in-out infinite;
+  transform-origin: 154px 202px;
+}
+:host(.still) :is(.bob, .arm) {
+  animation: none;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes jump {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  10%,
+  50% {
+    transform: translateY(0) scale(1.05, 0.94);
+  }
+  30% {
+    transform: translateY(-26px) scale(0.97, 1.04);
+  }
+}
+@keyframes sag {
+  50% {
+    transform: translateY(3px) rotate(-1.5deg);
+  }
+}
+@keyframes blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes wave {
+  50% {
+    transform: rotate(-16deg);
+  }
+}

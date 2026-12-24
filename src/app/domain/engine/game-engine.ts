@@ -1,0 +1,100 @@
+import { roundRange } from '../content/game-lengths';
+import { PlayerCommand } from '../model/command';
+import { GameState, NewGame } from '../model/game-state';
+import { GameValues } from '../model/game-values';
+import { Player, PlayerIdentity } from '../model/player';
+import { handleAnytimeCommand } from './anytime-commands';
+import { GameContext } from './game-context';
+import { createBoard } from './movement';
+import { QuestionBank } from './question-bank';
+import { intBetween, pick, Random, shuffle, systemRandom } from './random';
+import { handlerFor, isStepFor } from './steps/step-registry';
+import { startRound } from './turn-flow';
+
+/** Turns a game state and a command into the next state. It keeps nothing itself. */
+export class GameEngine {
+  constructor(
+    private readonly questions: QuestionBank,
+    private readonly random: Random = systemRandom,
+  ) {}
+
+  create({ hostId, setup, players }: NewGame): GameState {
+    const board = createBoard(setup.boardSize, this.random);
+    const [min, max] = roundRange(setup.length, players.length);
+    const state: GameState = {
+      hostId,
+      setup,
+      board,
+      players: shuffle(this.random, players).map((identity) =>
+        this.createPlayer(identity, setup.values, board.length),
+      ),
+      phase: 'playing',
+      round: 0,
+      totalRounds: intBetween(this.random, min, max),
+      roundEventId: '',
+      activeIndex: 0,
+      step: { kind: 'roll' },
+      stepId: 0,
+      queue: [],
+      usedQuestionIds: [],
+      retries: [],
+      dispute: null,
+      lastMove: null,
+      cheer: null,
+      lastId: 0,
+    };
+    return this.change(state, startRound);
+  }
+
+  execute(state: GameState, { playerId, stepId, command }: PlayerCommand): GameState {
+    return this.change(state, (game) => {
+      const player = game.player(playerId);
+      if (!player || handleAnytimeCommand(game, player, command)) return;
+      if (state.phase === 'finished' || stepId !== state.stepId) return;
+      if (isStepFor(game, player)) {
+        handlerFor(game.state.step).handle(game, game.state.step, player, command);
+      }
+    });
+  }
+
+  /** The time for the current step is up, or the player is gone. */
+  timeOut(state: GameState): GameState {
+    if (state.phase === 'finished') return state;
+    return this.change(state, (game) => {
+      handlerFor(game.state.step).onTimeout(game, game.state.step);
+    });
+  }
+
+  setOnline(state: GameState, onlineIds: ReadonlySet<string>): GameState {
+    return this.change(state, (game) => {
+      for (const player of game.state.players) player.online = onlineIds.has(player.id);
+    });
+  }
+
+  private change(state: GameState, rules: (game: GameContext) => void): GameState {
+    const copy = structuredClone(state);
+    rules(new GameContext(copy, this.random, this.questions));
+    return copy;
+  }
+
+  private createPlayer(identity: PlayerIdentity, values: GameValues, boardLength: number): Player {
+    return {
+      ...identity,
+      online: true,
+      role: null,
+      position: intBetween(this.random, 0, boardLength - 1),
+      direction: pick(this.random, [1, -1] as const),
+      movesInDirection: 0,
+      points: values.startPoints,
+      graveSin: false,
+      cards: ['elders'],
+      statuses: [],
+      encouragementStreak: 0,
+      studyStreak: 0,
+      asksForHelp: false,
+      missedQuestionIds: [],
+      inbox: [],
+      pointsRevealed: false,
+    };
+  }
+}

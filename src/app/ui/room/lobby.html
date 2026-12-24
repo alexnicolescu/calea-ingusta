@@ -1,0 +1,38 @@
+<header>
+  <p class="soft">Intrați pe {{ address }} cu acest cod</p>
+  <p class="code" aria-label="Codul camerei">{{ code() }}</p>
+  @if (canShare) {
+    <button type="button" class="button" (click)="share()">Trimit linkul</button>
+  }
+</header>
+
+<h2>Jucători ({{ members().length }} din {{ maxPlayers }})</h2>
+<ul>
+  @for (member of members(); track member.id) {
+    <li>
+      <app-pawn [look]="member.pawn" [label]="member.name" />
+      <strong>{{ member.name }}</strong>
+    </li>
+  }
+</ul>
+
+<app-setup-form
+  [setup]="setup()"
+  [playerCount]="members().length || 1"
+  [readOnly]="!isHost()"
+  (changed)="setupChanged.emit($event)"
+/>
+
+@if (isHost()) {
+  <button
+    type="button"
+    class="button primary start"
+    [disabled]="!canStart() || isStarting()"
+    (click)="started.emit()"
+  >
+    {{ startCaption() }}
+  </button>
+  <p class="soft">Telefonul tău conduce partida: ține pagina deschisă până la final.</p>
+} @else {
+  <p class="soft">Gazda pornește jocul când sunteți toți.</p>
+}

@@ -1,0 +1,95 @@
+import { Question } from '../model/question';
+import { Command } from '../model/command';
+import { DEFAULT_VALUES } from '../model/game-values';
+import { GameState } from '../model/game-state';
+import { DEFAULT_PAWN } from '../model/pawn';
+import { Player, PlayerIdentity } from '../model/player';
+import { GameEngine } from '../engine/game-engine';
+import { QuestionBank } from '../engine/question-bank';
+import { Random } from '../engine/random';
+
+/** A repeatable source of chance (mulberry32). */
+export function seededRandom(seed: number): Random {
+  let state = seed;
+  return {
+    next: () => {
+      state = (state + 0x6d2b79f5) | 0;
+      let t = Math.imul(state ^ (state >>> 15), 1 | state);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    },
+  };
+}
+
+/** Chance that always rolls the given die side. */
+export function alwaysRolling(side: number): Random {
+  return { next: () => (side - 0.5) / 6 };
+}
+
+export const SAMPLE_QUESTIONS: Question[] = (
+  ['bible', 'history', 'meeting', 'preaching'] as const
+).flatMap((category) => [
+  {
+    id: `${category}-choice`,
+    category,
+    level: 'easy' as const,
+    prompt: 'Cine a construit arca?',
+    learn: '',
+    sources: [],
+    format: 'choice' as const,
+    answer: 'Noe',
+    wrong: ['Moise', 'David', 'Pavel'],
+  },
+  {
+    id: `${category}-order`,
+    category,
+    level: 'medium' as const,
+    prompt: 'Pune în ordine',
+    learn: '',
+    sources: [],
+    format: 'order' as const,
+    items: ['Noe', 'Moise', 'David'],
+  },
+  {
+    id: `${category}-text`,
+    category,
+    level: 'hard' as const,
+    prompt: 'Unde a fost trimis Ilie?',
+    learn: '',
+    sources: [],
+    format: 'text' as const,
+    accepted: ['Sarepta'],
+  },
+]);
+
+export const SAMPLE_BANK = new QuestionBank(SAMPLE_QUESTIONS);
+
+export function identities(count: number): PlayerIdentity[] {
+  return Array.from({ length: count }, (_, index) => ({
+    id: `p${index + 1}`,
+    name: `Jucător ${index + 1}`,
+    pawn: DEFAULT_PAWN,
+  }));
+}
+
+export function newGame(engine: GameEngine, players = 3): GameState {
+  return engine.create({
+    hostId: 'p1',
+    setup: { length: 'short', boardSize: 24, values: { ...DEFAULT_VALUES } },
+    players: identities(players),
+  });
+}
+
+export function activePlayer(state: GameState): Player {
+  return state.players[state.activeIndex];
+}
+
+/** Lets a player (by default the active one) send a command for the current step. */
+export function play(
+  engine: GameEngine,
+  state: GameState,
+  command: Command,
+  playerId = activePlayer(state).id,
+): GameState {
+  return engine.execute(state, { playerId, stepId: state.stepId, command });
+}

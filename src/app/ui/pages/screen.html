@@ -1,0 +1,33 @@
+@if (message()) {
+  <main class="page">
+    <p>{{ message() }}</p>
+  </main>
+} @else if (session.game(); as game) {
+  @if (game.phase === 'finished') {
+    <app-finale [game]="game" />
+  } @else {
+    <main class="table">
+      <app-board [game]="game" />
+      <aside>
+        <h1>Calea îngustă</h1>
+        <app-round-banner [round]="game.round" [eventId]="game.roundEventId" />
+        <app-player-strip [players]="game.players" [activeId]="game.activeId" />
+        <app-turn-caption class="panel" [game]="game" />
+      </aside>
+    </main>
+  }
+} @else {
+  <main class="waiting">
+    <h1>Calea îngustă</h1>
+    <p>Intrați pe {{ address }} cu codul</p>
+    <p class="code">{{ session.code() }}</p>
+    <ul>
+      @for (member of session.members(); track member.id) {
+        <li>
+          <app-pawn [look]="member.pawn" [label]="member.name" />
+          <strong>{{ member.name }}</strong>
+        </li>
+      }
+    </ul>
+  </main>
+}

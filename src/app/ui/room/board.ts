@@ -1,0 +1,131 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+  untracked,
+} from '@angular/core';
+import { Preferences } from '../../application/preferences';
+import { Sounds } from '../../application/sounds';
+import { roundEvent } from '../../domain/content/round-events';
+import { SQUARE_NAMES } from '../../domain/content/squares';
+import { GameView } from '../../domain/model/views';
+import { Pawn } from '../shared/pawn/pawn';
+import { Mood } from '../shared/pawn/pawn-appearance';
+import { SQUARE_COLORS, SquareIcon } from '../shared/square-icon';
+import { layoutFor } from './board-layout';
+
+const HOP_MILLISECONDS = 300;
+const CHEER_MILLISECONDS = 2600;
+
+/** Pawns on the same square stand a little apart, in rows of this many. */
+const PAWNS_IN_ROW = 4;
+
+@Component({
+  selector: 'app-board',
+  imports: [Pawn, SquareIcon],
+  templateUrl: './board.html',
+  styleUrl: './board.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class Board {
+  readonly game = input.required<GameView>();
+  /** Tells when a pawn starts and stops walking. */
+  readonly walking = output<boolean>();
+
+  private readonly preferences = inject(Preferences);
+  private readonly sounds = inject(Sounds);
+
+  protected readonly colors = SQUARE_COLORS;
+  protected readonly names = SQUARE_NAMES;
+  protected readonly layout = computed(() => layoutFor(this.game().setup.boardSize));
+  protected readonly scenery = computed(() => roundEvent(this.game().roundEventId).scenery);
+
+  /** Where the walking pawn is for now; the others stand on their own position. */
+  private readonly walker = signal<{ playerId: string; position: number } | null>(null);
+  private readonly cheering = signal<string | null>(null);
+
+  protected readonly pawns = computed(() => {
+    const { width, height, points } = this.layout();
+    const walker = this.walker();
+    const { players, activeId } = this.game();
+    const placed = players.map((player) => ({
+      player,
+      position: walker?.playerId === player.id ? walker.position : player.position,
+    }));
+    return placed.map(({ player, position }) => {
+      const together = placed.filter((other) => other.position === position);
+      const { dx, dy } = spread(
+        together.findIndex((other) => other.player === player),
+        together.length,
+      );
+      const isActive = player.id === activeId;
+      const mood: Mood = this.cheering() === player.id ? 'happy' : 'calm';
+      return {
+        player,
+        isActive,
+        mood,
+        isWalking: walker?.playerId === player.id,
+        left: ((points[position].x + dx) / width) * 100,
+        top: ((points[position].y + dy) / height) * 100,
+        order: Math.round(points[position].y + dy) + (isActive ? 1000 : 0),
+      };
+    });
+  });
+
+  constructor() {
+    effect((onCleanup) => {
+      const moveId = this.lastMoveId();
+      const isFirst = this.seenMoveId === undefined;
+      this.seenMoveId = moveId;
+      if (isFirst || moveId === null) return;
+      onCleanup(untracked(() => this.walk()));
+    });
+    effect((onCleanup) => {
+      if (this.cheerId() === null) return;
+      this.cheering.set(untracked(this.game).cheer?.playerId ?? null);
+      const timer = setTimeout(() => this.cheering.set(null), CHEER_MILLISECONDS);
+      onCleanup(() => clearTimeout(timer));
+    });
+  }
+
+  private readonly lastMoveId = computed(() => this.game().lastMove?.id ?? null);
+  private readonly cheerId = computed(() => this.game().cheer?.id ?? null);
+  /** Moves made before this page was opened are not shown again. */
+  private seenMoveId?: number | null;
+
+  /** @returns how to stop the walk */
+  private walk(): () => void {
+    const move = this.game().lastMove;
+    if (!move || !this.preferences.animations()) return () => undefined;
+    const { playerId, path } = move;
+    let step = 0;
+    this.walking.emit(true);
+    this.walker.set({ playerId, position: path[0] });
+    const finish = () => {
+      clearInterval(timer);
+      this.walker.set(null);
+      this.walking.emit(false);
+    };
+    const timer = setInterval(() => {
+      if (++step >= path.length) return finish();
+      this.walker.set({ playerId, position: path[step] });
+      this.sounds.play('hop');
+    }, HOP_MILLISECONDS);
+    return () => {
+      if (step < path.length) finish();
+    };
+  }
+}
+
+function spread(index: number, count: number): { dx: number; dy: number } {
+  if (count === 1) return { dx: 0, dy: 0 };
+  const row = Math.floor(index / PAWNS_IN_ROW);
+  const inThisRow = Math.min(PAWNS_IN_ROW, count - row * PAWNS_IN_ROW);
+  const column = index % PAWNS_IN_ROW;
+  return { dx: (column - (inThisRow - 1) / 2) * 15, dy: row * 12 - 4 };
+}

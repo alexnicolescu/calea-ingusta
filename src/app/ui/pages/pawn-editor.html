@@ -1,0 +1,82 @@
+<div class="stage">
+  <h1>Fă-ți pionul</h1>
+  <app-pawn [look]="profile.pawn()" [mood]="mood()" label="Pionul tău" />
+  <button
+    type="button"
+    class="button cheer"
+    (click)="mood.set(mood() === 'happy' ? 'calm' : 'happy')"
+  >
+    {{ mood() === 'happy' ? 'Liniștit' : 'Bucuros' }}
+  </button>
+</div>
+<form class="page" (submit)="finish($event)">
+  <label class="visually-hidden" for="name">Numele tău</label>
+  <input
+    id="name"
+    class="field"
+    placeholder="Numele tău"
+    autocomplete="given-name"
+    [maxLength]="maxNameLength"
+    [value]="profile.name()"
+    (input)="profile.name.set($any($event.target).value)"
+  />
+  <div class="row">
+    <button
+      type="button"
+      class="button grow"
+      [attr.aria-pressed]="profile.pawn().sex === 'brother'"
+      (click)="chooseSex('brother')"
+    >
+      Frate
+    </button>
+    <button
+      type="button"
+      class="button grow"
+      [attr.aria-pressed]="profile.pawn().sex === 'sister'"
+      (click)="chooseSex('sister')"
+    >
+      Soră
+    </button>
+  </div>
+
+  <div class="tabs">
+    @for (item of tabs; track item.id) {
+      <button type="button" [attr.aria-pressed]="item.id === tab()" (click)="tab.set(item.id)">
+        {{ item.label }}
+      </button>
+    }
+  </div>
+  @for (row of rows(); track row.label + $index) {
+    <div class="options">
+      <span class="label">{{ row.label }}</span>
+      @for (option of row.options; track option.label) {
+        @if (option.color) {
+          <button
+            type="button"
+            class="swatch"
+            [style.background]="option.color"
+            [attr.aria-label]="option.label"
+            [attr.aria-pressed]="option.isSelected"
+            (click)="change(option.change)"
+          ></button>
+        } @else {
+          <button
+            type="button"
+            class="button grow"
+            [attr.aria-pressed]="option.isSelected"
+            (click)="change(option.change)"
+          >
+            {{ option.label }}
+          </button>
+        }
+      }
+    </div>
+  }
+
+  <div class="row finish">
+    <button type="button" class="button" (click)="randomize()">La întâmplare</button>
+    <button class="button primary grow" [disabled]="!profile.isComplete()">
+      {{ profile.isComplete() ? 'Gata' : 'Scrie-ți numele' }}
+    </button>
+  </div>
+</form>

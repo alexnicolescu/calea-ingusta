@@ -1,0 +1,27 @@
+import { CardType } from './card';
+import { Answer } from './question';
+
+/** Everything a player can ask the game to do. */
+export type Command =
+  | { type: 'roll' }
+  | { type: 'answer'; answer: Answer }
+  | { type: 'useCard'; card: CardType }
+  | { type: 'continue' }
+  | { type: 'choose'; option: number }
+  | { type: 'pickPlayer'; playerId: string }
+  | { type: 'care' }
+  | { type: 'encourage'; playerId: string }
+  | { type: 'gift'; playerId: string; card: CardType }
+  | { type: 'offerTrade'; playerId: string; card: CardType }
+  | { type: 'respondTrade'; card: CardType | null }
+  | { type: 'discard'; card: CardType }
+  | { type: 'askForHelp'; asks: boolean }
+  | { type: 'acceptAnswer' }
+  | { type: 'revealPoints' };
+
+export interface PlayerCommand {
+  playerId: string;
+  /** The step the player was looking at, so a late tap cannot affect the next one. */
+  stepId: number;
+  command: Command;
+}

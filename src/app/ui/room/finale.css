@@ -1,0 +1,34 @@
+:host {
+  display: block;
+  background: linear-gradient(#e2a74a, var(--paper) 480px);
+}
+app-throne {
+  max-width: 480px;
+  margin: 0 auto;
+}
+.page {
+  min-height: 0;
+  text-align: center;
+}
+.panel {
+  text-align: left;
+}
+.faithful {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+  padding: 24px 0 0;
+  list-style: none;
+}
+.faithful li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 96px;
+}
+.faithful app-pawn {
+  width: 84px;
+  height: 105px;
+}
