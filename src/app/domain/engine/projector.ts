@@ -2,7 +2,7 @@ import { GameState } from '../model/game-state';
 import { Player } from '../model/player';
 import { GameView, Outcome, PrivateView, PublicStep } from '../model/views';
 import { GameContext } from './game-context';
-import { costToEncourage, mustDiscard } from './player-rules';
+import { canAskElders, costToEncourage, mustDiscard } from './player-rules';
 import { QuestionBank } from './question-bank';
 import { lessonOf } from './quiz';
 import { systemRandom } from './random';
@@ -48,6 +48,7 @@ export function privateViewOf(
   return {
     points: player.points,
     graveSin: player.graveSin,
+    canAskElders: canAskElders(game, player),
     cards: player.cards,
     statuses: player.statuses,
     encouragementCost: costToEncourage(game, player),

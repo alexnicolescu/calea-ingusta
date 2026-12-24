@@ -22,6 +22,15 @@ describe('BotPlayer', () => {
     expect(bots.decide(state, activePlayer(state).id)).toEqual({ type: 'useCard', card: 'elders' });
   });
 
+  it('asks the elders for help when too weak to endure', () => {
+    const state = newGame(engine);
+    const bot = activePlayer(state);
+    bot.points = 4;
+    expect(bots.decide(state, bot.id)).toEqual({ type: 'useCard', card: 'elders' });
+    bot.points = 5;
+    expect(bots.decide(state, bot.id)).toEqual({ type: 'roll' });
+  });
+
   it('gives up a card it has twice when it has too many', () => {
     const state = newGame(engine);
     activePlayer(state).cards = ['elders', 'prayer', 'study', 'prayer'];

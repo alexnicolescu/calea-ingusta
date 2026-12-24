@@ -16,7 +16,9 @@ export interface GameValues {
   minorSinPoints: number;
   minorThreshold: number;
   graveThreshold: number;
-  pointsAfterRestoration: number;
+  /** With fewer points than this, the elders help even without a grave sin. */
+  weakBelow: number;
+  eldersPoints: number;
   firstEncouragementCost: number;
   secondEncouragementCost: number;
   laterEncouragementCost: number;
@@ -38,7 +40,8 @@ export const DEFAULT_VALUES: Readonly<GameValues> = {
   minorSinPoints: 2,
   minorThreshold: 11,
   graveThreshold: 14,
-  pointsAfterRestoration: 2,
+  weakBelow: 6,
+  eldersPoints: 2,
   firstEncouragementCost: 1,
   secondEncouragementCost: 2,
   laterEncouragementCost: 3,

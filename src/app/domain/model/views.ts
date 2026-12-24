@@ -58,6 +58,7 @@ export type PublicView = LobbyView | GameView;
 export interface PrivateView {
   points: number;
   graveSin: boolean;
+  canAskElders: boolean;
   cards: CardType[];
   statuses: Status[];
   encouragementCost: number;

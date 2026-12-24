@@ -6,7 +6,7 @@ import { QuestionLevel } from '../model/question';
 import { Step, StepKind, StepOf } from '../model/step';
 import { solutionOf } from './answer-checker';
 import { GameContext } from './game-context';
-import { costToEncourage, mustDiscard } from './player-rules';
+import { canAskElders, costToEncourage, mustDiscard } from './player-rules';
 import { QuestionBank } from './question-bank';
 import { pick, Random, systemRandom } from './random';
 import { isStepFor } from './steps/step-registry';
@@ -19,8 +19,8 @@ const CHANCE_TO_ENCOURAGE_WHO_ASKS = 0.75;
 type Decision<K extends StepKind> = (game: GameContext, bot: Player, step: StepOf<K>) => Command;
 
 const DECISIONS: { [K in StepKind]: Decision<K> } = {
-  roll: (_game, bot) =>
-    bot.graveSin && bot.cards.includes('elders')
+  roll: (game, bot) =>
+    canAskElders(game, bot) && bot.points < game.values.pointsToEndure
       ? { type: 'useCard', card: 'elders' }
       : { type: 'roll' },
   question: (game, bot, step) =>

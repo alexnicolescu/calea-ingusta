@@ -23,7 +23,7 @@ function randomCommand(state: GameState, playerId: string, random: Random): Comm
   }
   switch (step.kind) {
     case 'roll':
-      return player.graveSin && player.cards.includes('elders')
+      return (player.graveSin || random.next() < 0.3) && player.cards.includes('elders')
         ? { type: 'useCard', card: 'elders' }
         : { type: 'roll' };
     case 'question':

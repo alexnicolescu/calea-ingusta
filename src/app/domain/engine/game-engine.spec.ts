@@ -221,6 +221,28 @@ describe('trials', () => {
   });
 });
 
+describe('the help of the elders', () => {
+  const ask = (points: number) => {
+    const game = { ...gameAt({ kind: 'roll' }), queue: [] };
+    Object.assign(activePlayer(game), { points, cards: ['elders'] });
+    return { game, after: play(engine, game, { type: 'useCard', card: 'elders' }) };
+  };
+
+  it('strengthens a weak player, instead of a move', () => {
+    const { after } = ask(5);
+    expect(activePlayer(after).points).toBe(7);
+    expect(activePlayer(after).cards).toEqual([]);
+    expect(after.lastMove).toBeNull();
+    expect(play(engine, after, { type: 'continue' }).activeIndex).toBe(1);
+  });
+
+  it('is kept for later by those who are strong', () => {
+    const { game, after } = ask(6);
+    expect(after).toEqual(game);
+    expect(privateViewOf(game, activePlayer(game).id, SAMPLE_BANK).canAskElders).toBe(false);
+  });
+});
+
 describe('the end of a turn', () => {
   const encourage = (state: GameState): Command => ({
     type: 'encourage',

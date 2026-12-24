@@ -1,5 +1,12 @@
 import { maybeTurnRound, movePlayer } from '../movement';
-import { hasStatus, mustDiscard, takeCard } from '../player-rules';
+import {
+  canAskElders,
+  gainPoints,
+  hasStatus,
+  mustDiscard,
+  removeStatus,
+  takeCard,
+} from '../player-rules';
 import { rollDie } from '../random';
 import { resolveSquare } from '../squares';
 import { continueTurn, endTurn } from '../turn-flow';
@@ -27,18 +34,23 @@ function rollAndMove(game: GameContext): void {
   continueTurn(game);
 }
 
-/** Restores the player after a grave sin, and takes the whole turn. */
+/** Takes the whole turn. */
 function acceptEldersHelp(game: GameContext): void {
   const player = game.active;
-  if (!player.graveSin || !takeCard(player, 'elders')) return;
+  if (!canAskElders(game, player)) return;
+  takeCard(player, 'elders');
+  const hadGraveSin = player.graveSin;
   player.graveSin = false;
-  player.points = game.values.pointsAfterRestoration;
+  removeStatus(player, 'discouraged');
+  const gained = gainPoints(game, player, game.values.eldersPoints);
   game.goTo({
     kind: 'notice',
     notice: {
       tone: 'good',
       title: 'Ajutorul bătrânilor',
-      text: `Bătrânii te-au ajutat cu blândețe să-ți refaci prietenia cu Iehova. Reiei drumul de la ${player.points} puncte.`,
+      text: hadGraveSin
+        ? `Bătrânii te-au ajutat cu blândețe să-ți refaci prietenia cu Iehova. Reiei drumul de la ${player.points} puncte.`
+        : `Bătrânii te-au ascultat și te-au întărit cu gânduri din Biblie (+${gained}).`,
     },
   });
 }

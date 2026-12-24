@@ -13,6 +13,12 @@ export function gainPoints(game: GameContext, player: Player, amount: number): n
   return player.points - before;
 }
 
+/** After a grave sin, but also before it comes to that. */
+export function canAskElders(game: GameContext, player: Player): boolean {
+  const needsHelp = player.graveSin || player.points < game.values.weakBelow;
+  return needsHelp && player.cards.includes('elders');
+}
+
 export function losePoints(player: Player, amount: number): void {
   player.points = Math.max(0, player.points - amount);
 }

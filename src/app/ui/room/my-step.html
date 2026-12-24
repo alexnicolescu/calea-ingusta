@@ -5,7 +5,7 @@
   }
   @switch (step.kind) {
     @case ('roll') {
-      @if (me().graveSin && me().cards.includes('elders')) {
+      @if (me().graveSin && me().canAskElders) {
         <h2>Bătrânii te pot ajuta</h2>
         <p>Folosești cartea Ajutorul bătrânilor în loc să muți și reiei drumul.</p>
         <button
@@ -22,6 +22,15 @@
         <button type="button" class="button primary" (click)="done.emit({ type: 'roll' })">
           E rândul tău: dă cu zarul
         </button>
+        @if (me().canAskElders) {
+          <button
+            type="button"
+            class="button"
+            (click)="done.emit({ type: 'useCard', card: 'elders' })"
+          >
+            Cer ajutorul bătrânilor, în loc să mut
+          </button>
+        }
       }
     }
     @case ('question') {

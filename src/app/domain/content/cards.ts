@@ -8,7 +8,8 @@ export interface CardInfo {
 export const CARDS: Record<CardType, CardInfo> = {
   elders: {
     name: 'Ajutorul bătrânilor',
-    description: 'Rezolvă un păcat grav. O folosești în loc să muți.',
+    description:
+      'Te întărește când ești slab și rezolvă un păcat grav. O folosești în loc să muți.',
   },
   prayer: {
     name: 'Rugăciune',
