@@ -74,16 +74,16 @@ describe('whole games with the real questions', () => {
     bank = new QuestionBank(questions);
   });
 
-  it('has 100 questions for every category and level', () => {
-    expect(questions).toHaveLength(800);
+  it('has 125 questions for every category and level', () => {
+    expect(questions).toHaveLength(1000);
     expect(new Set(questions.map(({ id }) => id)).size).toBe(800);
     for (const category of ['bible', 'history'] as const) {
       for (const level of ['easy', 'medium', 'hard'] as const) {
-        expect(bank.find({ category, level })).toHaveLength(100);
+        expect(bank.find({ category, level })).toHaveLength(125);
       }
     }
-    expect(bank.find({ category: 'meeting', level: 'easy' })).toHaveLength(100);
-    expect(bank.find({ category: 'preaching', level: 'easy' })).toHaveLength(100);
+    expect(bank.find({ category: 'meeting', level: 'easy' })).toHaveLength(125);
+    expect(bank.find({ category: 'preaching', level: 'easy' })).toHaveLength(125);
   });
 
   it('accepts the right answer of every question', () => {
