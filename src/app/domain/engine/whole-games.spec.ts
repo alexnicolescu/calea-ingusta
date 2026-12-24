@@ -76,7 +76,7 @@ describe('whole games with the real questions', () => {
 
   it('has 125 questions for every category and level', () => {
     expect(questions).toHaveLength(1000);
-    expect(new Set(questions.map(({ id }) => id)).size).toBe(800);
+    expect(new Set(questions.map(({ id }) => id)).size).toBe(1000);
     for (const category of ['bible', 'history'] as const) {
       for (const level of ['easy', 'medium', 'hard'] as const) {
         expect(bank.find({ category, level })).toHaveLength(125);
