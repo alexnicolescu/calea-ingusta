@@ -37,4 +37,13 @@ describe('isCorrect', () => {
     expect(isCorrect(textQuestion('12.000'), '12000')).toBe(true);
     expect(isCorrect(textQuestion('1931'), '1932')).toBe(false);
   });
+
+  it.each(['7', '7 ani', 'șapte', 'Sapte ani'])('finds the number in: %s', (answer) =>
+    expect(isCorrect(textQuestion('7'), answer)).toBe(true),
+  );
+
+  it.each(['17', 'șapte sute', '7 mii', 'treizeci și șapte', '7 sau 8', 'multe', 'toString'])(
+    'does not take it for a 7: %s',
+    (answer) => expect(isCorrect(textQuestion('7'), answer)).toBe(false),
+  );
 });

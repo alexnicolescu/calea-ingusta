@@ -6,6 +6,36 @@ export const FALSE = 'Fals';
 const MIN_LENGTH_FOR_ONE_TYPO = 4;
 const MIN_LENGTH_FOR_TWO_TYPOS = 8;
 
+const NUMBER_WORDS: Readonly<Record<string, string>> = {
+  unu: '1',
+  una: '1',
+  un: '1',
+  o: '1',
+  doi: '2',
+  doua: '2',
+  trei: '3',
+  patru: '4',
+  cinci: '5',
+  sase: '6',
+  sapte: '7',
+  opt: '8',
+  noua: '9',
+  zece: '10',
+  unsprezece: '11',
+  doisprezece: '12',
+  douasprezece: '12',
+  paisprezece: '14',
+  saptesprezece: '17',
+  optsprezece: '18',
+  douazeci: '20',
+  treizeci: '30',
+  patruzeci: '40',
+  saizeci: '60',
+  saptezeci: '70',
+};
+
+const MULTIPLIERS = ['suta', 'sute', 'mie', 'mii', 'milion', 'milioane'];
+
 export function isCorrect(question: Question, answer: Answer): boolean {
   switch (question.format) {
     case 'order':
@@ -65,8 +95,20 @@ function sameList(expected: Answer, answer: Answer): boolean {
 function isSameText(expected: string, given: string): boolean {
   const right = normalize(expected);
   const text = normalize(given);
+  if (/^\d+$/.test(right)) return right === onlyNumberIn(text);
   if (/\d/.test(right)) return right === text;
   return editDistance(right, text) <= allowedTypos(right);
+}
+
+/** Finds the number in "7", "7 ani" or "șapte ani"; anything less clear gives nothing. */
+function onlyNumberIn(text: string): string | undefined {
+  const words = text.split(' ');
+  if (words.some((word) => MULTIPLIERS.includes(word))) return undefined;
+  const digits = words.filter((word) => /^\d+$/.test(word));
+  const numbers = digits.length
+    ? digits
+    : words.filter((word) => word in NUMBER_WORDS).map((word) => NUMBER_WORDS[word]);
+  return numbers.length === 1 ? numbers[0] : undefined;
 }
 
 function allowedTypos(text: string): number {
