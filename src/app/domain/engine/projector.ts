@@ -67,6 +67,7 @@ function publicStepOf({ step, stepId }: GameState): PublicStep {
   const base = { id: stepId, kind: step.kind, seconds: secondsFor(step) };
   switch (step.kind) {
     case 'question':
+      return { ...base, question: step.view, partnerId: step.partnerId };
     case 'groupQuestion':
       return { ...base, question: step.view };
     case 'trade':

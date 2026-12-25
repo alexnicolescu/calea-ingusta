@@ -26,7 +26,15 @@ export interface StepOption {
 /** What the game is waiting for. Each kind has its own handler in engine/steps. */
 export type Step =
   | { kind: 'roll' }
-  | { kind: 'question'; questionId: string; view: QuestionView; reward: Reward; seconds: number }
+  | {
+      kind: 'question';
+      questionId: string;
+      view: QuestionView;
+      reward: Reward;
+      seconds: number;
+      /** Who thinks along and wins along, chosen with the family worship card. */
+      partnerId?: string;
+    }
   | {
       kind: 'groupQuestion';
       questionId: string;

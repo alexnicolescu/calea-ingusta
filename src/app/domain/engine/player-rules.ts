@@ -95,15 +95,20 @@ export function costToEncourage(game: GameContext, player: Player): number {
 }
 
 /** The encouraged player gets over discouragement and gains a point. */
-export function encourage(game: GameContext, helper: Player, target: Player): void {
+export function encourage(
+  game: GameContext,
+  helper: Player,
+  target: Player,
+  { title, deed } = { title: 'Încurajare', deed: 'te-a încurajat' },
+): void {
   helper.turnsWithoutHelping = 0;
   removeStatus(target, 'discouraged');
   const gained = gainPoints(game, target, 1);
   target.asksForHelp = false;
   game.notify(target, {
     tone: 'good',
-    title: 'Încurajare',
-    text: `${helper.name} te-a încurajat${gained ? ' (+1)' : ''}.`,
+    title,
+    text: `${helper.name} ${deed}${gained ? ' (+1)' : ''}.`,
   });
 }
 

@@ -6,7 +6,7 @@ import { Duty, PublicPlayer } from '../../domain/model/views';
 import { CardList } from './card-list';
 import { PlayerPicker } from './player-picker';
 
-type Plan = 'encourage' | 'gift' | 'trade';
+type Plan = 'encourage' | 'invite' | 'gift' | 'trade';
 
 const WARNINGS: Record<Duty, string> = {
   care: 'Nu te-ai mai îngrijit de tine de câteva mutări. Dacă amâni din nou, spiritualitatea ta scade.',
@@ -39,6 +39,11 @@ const WARNINGS: Record<Duty, string> = {
       >
         Încurajez pe cineva ({{ cost() ? 'mă costă ' + cost() : 'nu mă costă nimic' }})
       </button>
+      @if (cards().includes('hospitality')) {
+        <button type="button" class="button" (click)="plan.set('invite')">
+          Invit pe cineva în vizită (Ospitalitate)
+        </button>
+      }
       <button
         type="button"
         class="button"
@@ -90,16 +95,19 @@ export class EndAction {
   protected readonly plan = signal<Plan | null>(null);
   protected readonly card = signal<CardType | null>(null);
   protected readonly transferable = computed(() => this.cards().filter(isTransferable));
-  protected readonly needsCard = computed(() => this.plan() !== 'encourage' && !this.card());
+  protected readonly needsCard = computed(() =>
+    this.plan() === 'gift' || this.plan() === 'trade' ? !this.card() : false,
+  );
   protected readonly question = computed(() => {
     const card = this.card();
-    if (!card) return 'Pe cine încurajezi?';
+    if (!card) return this.plan() === 'invite' ? 'Pe cine inviți?' : 'Pe cine încurajezi?';
     return `Cui ${this.plan() === 'gift' ? 'dăruiești' : 'propui schimbul pentru'} cartea ${CARDS[card].name}?`;
   });
 
   protected finish(playerId: string): void {
     const card = this.card();
-    if (this.plan() === 'encourage') this.done.emit({ type: 'encourage', playerId });
+    const plan = this.plan();
+    if (plan === 'encourage' || plan === 'invite') this.done.emit({ type: plan, playerId });
     else if (card) {
       this.done.emit({ type: this.plan() === 'gift' ? 'gift' : 'offerTrade', playerId, card });
     }

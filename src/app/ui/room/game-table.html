@@ -28,7 +28,7 @@
           <app-my-step [game]="game()" [me]="me()" [myId]="myId()" (done)="command.emit($event)" />
         }
       } @else {
-        <app-turn-caption [game]="game()" [canAnswer]="true" />
+        <app-turn-caption [game]="game()" [myId]="myId()" [canAnswer]="true" />
       }
     </section>
   }

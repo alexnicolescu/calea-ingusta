@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { Command } from '../../domain/model/command';
 import { GameView, PrivateView } from '../../domain/model/views';
 import { Countdown } from '../shared/countdown';
@@ -38,5 +38,11 @@ export class MyStep {
   protected readonly canUseStudyCard = computed(() => {
     const step = this.me().step;
     return step?.kind === 'question' && !step.view.hint && this.me().cards.includes('study');
+  });
+
+  protected readonly isChoosingPartner = signal(false);
+  protected readonly partnerName = computed(() => {
+    const { partnerId } = this.game().step;
+    return this.others().find(({ id }) => id === partnerId)?.name;
   });
 }

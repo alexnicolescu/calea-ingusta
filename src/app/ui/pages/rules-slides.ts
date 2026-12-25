@@ -83,17 +83,28 @@ export const RULES_SLIDES: RulesSlide[] = [
   {
     presenter: 'brother',
     mood: 'calm',
-    title: `Cărțile (cel mult ${VALUES.maxCards})`,
+    title: 'Cărțile care te ajută',
     text: '',
     points: [
       ['Ajutorul bătrânilor:', `când ai sub ${VALUES.weakBelow} puncte sau un păcat grav`],
       ['Rugăciune:', 'mai dai o dată la o încercare'],
-      ['Prieten:', '+1 la zar la o încercare'],
       ['Studiu personal:', 'te ajută la o întrebare'],
     ],
   },
   {
     presenter: 'sister',
+    mood: 'happy',
+    title: 'Cărțile împreună cu alții',
+    text: '',
+    points: [
+      ['Prieten:', '+1 la zar, după ce ai încurajat'],
+      ['Închinare în familie:', 'răspunzi cu cineva și câștigați amândoi'],
+      ['Ospitalitate:', 'inviți pe cineva și primiți amândoi +1'],
+      ['În mână:', `cel mult ${VALUES.maxCards} cărți`],
+    ],
+  },
+  {
+    presenter: 'brother',
     mood: 'happy',
     title: 'Ai grijă de tine și de ceilalți',
     text: '',
@@ -107,7 +118,7 @@ export const RULES_SLIDES: RulesSlide[] = [
     ],
   },
   {
-    presenter: 'brother',
+    presenter: 'sister',
     mood: 'happy',
     title: 'Încă ceva',
     text: 'Uneori o tură aduce un eveniment: îl vezi sus. Dacă ești slab, apasă „Cer ajutor”, ca să știe și ceilalți. Mult succes!',

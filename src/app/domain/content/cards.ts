@@ -23,6 +23,14 @@ export const CARDS: Record<CardType, CardInfo> = {
     name: 'Prieten',
     description: '+1 la zar la următoarea încercare. Se folosește singură.',
   },
+  hospitality: {
+    name: 'Ospitalitate',
+    description: 'La sfârșitul mutării inviți pe cineva și primiți amândoi câte 1 punct.',
+  },
+  familyWorship: {
+    name: 'Închinare în familie',
+    description: 'Răspunzi la o întrebare împreună cu cineva și câștigați amândoi.',
+  },
 };
 
 export const CARD_TYPES = Object.keys(CARDS) as CardType[];

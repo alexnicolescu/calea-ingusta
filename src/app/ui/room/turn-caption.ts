@@ -31,7 +31,12 @@ const DOING: Record<StepKind, string> = {
         <app-die [side]="side" />
       }
       <p>
-        <strong>{{ activeName() }}</strong> {{ doing() }}
+        <strong>{{ activeName() }}</strong>
+        @if (partnerName(); as partner) {
+          și <strong>{{ partner }}</strong> răspund împreună
+        } @else {
+          {{ doing() }}
+        }
       </p>
     </div>
     @if (game().step.question; as question) {
@@ -40,7 +45,12 @@ const DOING: Record<StepKind, string> = {
         [stepId]="game().step.id"
         [isPaused]="game().isPaused"
       />
-      @if (!canAnswer()) {
+      @if (isPartner()) {
+        <p>
+          Sfătuiți-vă cu voce tare. <strong>{{ activeName() }}</strong> răspunde pentru amândoi.
+        </p>
+        <app-question-form [question]="question" [readOnly]="true" />
+      } @else if (!canAnswer()) {
         <app-question-form [question]="question" [readOnly]="true" />
       } @else if (isWaiting()) {
         <p class="soft">Ai răspuns pentru tine. Afli îndată dacă ai știut.</p>
@@ -71,6 +81,11 @@ export class TurnCaption {
 
   /** Lets this player answer too, only to learn: nothing is sent and nothing is gained. */
   readonly canAnswer = input(false);
+  readonly myId = input('');
+
+  protected readonly isPartner = computed(
+    () => !!this.myId() && this.game().step.partnerId === this.myId(),
+  );
 
   protected readonly myAnswer = signal<{ stepId: number; answer: Answer } | null>(null);
   protected readonly isWaiting = computed(() => this.myAnswer()?.stepId === this.game().step.id);
@@ -89,6 +104,12 @@ export class TurnCaption {
   protected readonly activeName = computed(
     () => this.game().players.find(({ id }) => id === this.game().activeId)?.name ?? '',
   );
+  /** Only while two players answer together. */
+  protected readonly partnerName = computed(() => {
+    const { kind, partnerId } = this.game().step;
+    if (kind !== 'question') return undefined;
+    return this.game().players.find(({ id }) => id === partnerId)?.name;
+  });
   protected readonly die = computed(() => {
     const { lastMove, activeId } = this.game();
     return lastMove?.playerId === activeId && this.game().step.kind !== 'roll'

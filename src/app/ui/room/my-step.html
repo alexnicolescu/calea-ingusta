@@ -38,19 +38,38 @@
       }
     }
     @case ('question') {
-      @if (canUseStudyCard()) {
-        <button
-          type="button"
-          class="button"
-          (click)="done.emit({ type: 'useCard', card: 'study' })"
-        >
-          Folosesc cartea Studiu personal
-        </button>
+      @if (isChoosingPartner()) {
+        <h2>Cu cine răspunzi împreună?</h2>
+        <app-player-picker
+          [players]="others()"
+          (picked)="done.emit({ type: 'answerTogether', playerId: $event })"
+        />
+        <button type="button" class="button" (click)="isChoosingPartner.set(false)">Înapoi</button>
+      } @else {
+        @if (partnerName(); as partner) {
+          <p>
+            Sfătuiește-te cu voce tare cu <strong>{{ partner }}</strong>, apoi răspunde tu pentru
+            amândoi.
+          </p>
+        } @else if (me().cards.includes('familyWorship')) {
+          <button type="button" class="button" (click)="isChoosingPartner.set(true)">
+            Răspund cu cineva (Închinare în familie)
+          </button>
+        }
+        @if (canUseStudyCard()) {
+          <button
+            type="button"
+            class="button"
+            (click)="done.emit({ type: 'useCard', card: 'study' })"
+          >
+            Folosesc cartea Studiu personal
+          </button>
+        }
+        <app-question-form
+          [question]="step.view"
+          (answered)="done.emit({ type: 'answer', answer: $event })"
+        />
       }
-      <app-question-form
-        [question]="step.view"
-        (answered)="done.emit({ type: 'answer', answer: $event })"
-      />
     }
     @case ('groupQuestion') {
       @if (me().hasAnswered) {

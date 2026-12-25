@@ -15,6 +15,21 @@ import { privateViewOf, publicViewOf } from './projector';
 
 const engine = new GameEngine(SAMPLE_BANK, seededRandom(7));
 
+const question: StepOf<'question'> = {
+  kind: 'question',
+  questionId: 'bible-choice',
+  view: {
+    category: 'bible',
+    level: 'easy',
+    format: 'choice',
+    prompt: '',
+    options: ['Noe', 'Moise', 'David', 'Pavel'],
+    left: [],
+  },
+  reward: { points: 1 },
+  seconds: 20,
+};
+
 /** A game that waits on the given step, as if the round event changed nothing. */
 function gameAt<K extends StepKind>(step: StepOf<K>, engineInUse = engine): GameState {
   const state = newGame(engineInUse);
@@ -74,21 +89,6 @@ describe('turns', () => {
 });
 
 describe('questions', () => {
-  const question: StepOf<'question'> = {
-    kind: 'question',
-    questionId: 'bible-choice',
-    view: {
-      category: 'bible',
-      level: 'easy',
-      format: 'choice',
-      prompt: '',
-      options: ['Noe', 'Moise', 'David', 'Pavel'],
-      left: [],
-    },
-    reward: { points: 1 },
-    seconds: 20,
-  };
-
   it('rewards a right answer', () => {
     const state = play(engine, gameAt(question), { type: 'answer', answer: 'Noe' });
     expect(activePlayer(state).points).toBe(7);
@@ -153,6 +153,42 @@ describe('questions', () => {
     expect(activePlayer(accepted).points).toBe(9);
     expect(activePlayer(accepted).missedQuestionIds).toEqual([]);
     expect(accepted.retries).toEqual([]);
+  });
+});
+
+describe('family worship', () => {
+  const askWith = (values: Partial<Player> = {}) => {
+    const game = gameAt(question);
+    Object.assign(activePlayer(game), { cards: ['familyWorship'], ...values });
+    const partnerId = game.players[1].id;
+    return {
+      game,
+      partnerId,
+      together: play(engine, game, { type: 'answerTogether', playerId: partnerId }),
+    };
+  };
+
+  it('gives both players the whole time and the same points', () => {
+    const { game, partnerId, together } = askWith();
+    expect(together.stepId).not.toBe(game.stepId);
+    expect(activePlayer(together).cards).toEqual([]);
+    expect(publicViewOf(together).step.partnerId).toBe(partnerId);
+    const [first, second] = play(engine, together, { type: 'answer', answer: 'Noe' }).players;
+    expect(first.points).toBeGreaterThan(6);
+    expect(second.points).toBe(first.points);
+    expect(second.inbox.at(-1)?.title).toBe('Închinare în familie');
+  });
+
+  it('lets only the active player answer', () => {
+    const { partnerId, together } = askWith();
+    expect(play(engine, together, { type: 'answer', answer: 'Noe' }, partnerId)).toEqual(together);
+  });
+
+  it('needs the card and somebody else', () => {
+    expect(askWith({ cards: [] }).together.stepId).toBe(askWith({ cards: [] }).game.stepId);
+    const { game } = askWith();
+    const alone = play(engine, game, { type: 'answerTogether', playerId: activePlayer(game).id });
+    expect(alone).toEqual(game);
   });
 });
 
@@ -397,6 +433,19 @@ describe('the end of a turn', () => {
       game.players[0].turnsWithoutHelping = 3;
       expect(play(engine, game, encourage(game)).players[0].turnsWithoutHelping).toBe(0);
     });
+  });
+
+  it('strengthens both with hospitality', () => {
+    const game = { ...gameAt({ kind: 'endAction' }), queue: [] };
+    Object.assign(game.players[0], { cards: ['hospitality'], turnsWithoutHelping: 3 });
+    const [host, guest] = play(engine, game, {
+      type: 'invite',
+      playerId: game.players[1].id,
+    }).players;
+    expect(host).toMatchObject({ points: 7, cards: [], turnsWithoutHelping: 0 });
+    expect(guest.points).toBe(7);
+    game.players[0].cards = [];
+    expect(play(engine, game, { type: 'invite', playerId: game.players[1].id })).toEqual(game);
   });
 
   it('trades a card for a card only when the partner agrees', () => {

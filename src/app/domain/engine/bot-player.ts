@@ -13,6 +13,7 @@ import { isStepFor } from './steps/step-registry';
 
 const CHANCE_TO_KNOW: Record<QuestionLevel, number> = { easy: 0.85, medium: 0.6, hard: 0.4 };
 const HELP_FROM_STUDY = 0.25;
+const HELP_FROM_PARTNER = 0.2;
 const CHANCE_TO_ENCOURAGE = 0.25;
 const CHANCE_TO_ENCOURAGE_WHO_ASKS = 0.75;
 
@@ -23,10 +24,14 @@ const DECISIONS: { [K in StepKind]: Decision<K> } = {
     canAskElders(game, bot) && bot.points < game.values.pointsToEndure
       ? { type: 'useCard', card: 'elders' }
       : { type: 'roll' },
-  question: (game, bot, step) =>
-    bot.cards.includes('study') && !step.view.hint
+  question: (game, bot, step) => {
+    if (bot.cards.includes('familyWorship') && !step.partnerId) {
+      return { type: 'answerTogether', playerId: whomToHelp(game, bot).id };
+    }
+    return bot.cards.includes('study') && !step.view.hint
       ? { type: 'useCard', card: 'study' }
-      : answer(game, step),
+      : answer(game, step);
+  },
   groupQuestion: (game, _bot, step) => answer(game, step),
   trial: (_game, bot, step) => {
     if (!step.failedAttempt) return { type: 'roll' };
@@ -44,6 +49,7 @@ const DECISIONS: { [K in StepKind]: Decision<K> } = {
     const duty = dutyOf(game, bot);
     if (duty === 'care') return { type: 'care' };
     const friend = whomToHelp(game, bot);
+    if (bot.cards.includes('hospitality')) return { type: 'invite', playerId: friend.id };
     return duty === 'help' ||
       costToEncourage(game, bot) === 0 ||
       (canAffordToEncourage(game, bot) && wantsToEncourage(game, friend))
@@ -85,7 +91,11 @@ function hasAnswered(step: Step, bot: Player): boolean {
 /** A bot that does not know says nothing, so the host has no answer to judge. */
 function answer(game: GameContext, step: StepOf<'question' | 'groupQuestion'>): Command {
   const question = game.questions.get(step.questionId);
-  const chance = CHANCE_TO_KNOW[question.level] + (step.view.hint ? HELP_FROM_STUDY : 0);
+  const hasPartner = step.kind === 'question' && step.partnerId;
+  const chance =
+    CHANCE_TO_KNOW[question.level] +
+    (step.view.hint ? HELP_FROM_STUDY : 0) +
+    (hasPartner ? HELP_FROM_PARTNER : 0);
   return { type: 'answer', answer: game.random.next() < chance ? solutionOf(question) : '' };
 }
 

@@ -12,7 +12,7 @@ const ANSWERS_FOR_STUDY_CARD = 2;
 export function gradeRight(
   game: GameContext,
   player: Player,
-  { questionId, reward }: { questionId: string; reward: Reward },
+  { questionId, reward, partnerId }: { questionId: string; reward: Reward; partnerId?: string },
 ): StepOf<'notice'> {
   const hasPlenty = player === game.active && player.points >= game.values.maxPoints;
   const points = gainPoints(game, player, reward.points);
@@ -30,6 +30,16 @@ export function gradeRight(
     player.hasPlenty = true;
     gains.push('La sfârșitul mutării poți încuraja pe cineva fără să te coste nimic');
   }
+  const partner = partnerId && game.player(partnerId);
+  if (partner) {
+    const gained = gainPoints(game, partner, reward.points);
+    game.notify(partner, {
+      tone: 'good',
+      title: CARDS.familyWorship.name,
+      text: `Ați răspuns corect împreună (+${gained}).`,
+      lesson: lessonOf(game.questions, questionId),
+    });
+  }
   game.state.cheer = { id: game.nextId(), playerId: player.id };
   return {
     kind: 'notice',
@@ -46,9 +56,19 @@ export function gradeWrong(
   game: GameContext,
   player: Player,
   question: Question,
+  partnerId?: string,
 ): StepOf<'notice'> {
   if (isAboutStudy(question.category)) player.studyStreak = 0;
   rememberMissed(game, player, question.id);
+  const partner = partnerId && game.player(partnerId);
+  if (partner) {
+    game.notify(partner, {
+      tone: 'info',
+      title: CARDS.familyWorship.name,
+      text: 'De data aceasta nu ați știut. Iată ce învățăm:',
+      lesson: lessonOf(game.questions, question.id),
+    });
+  }
   return {
     kind: 'notice',
     notice: {

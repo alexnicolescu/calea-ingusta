@@ -58,6 +58,12 @@ import { CardType } from '../../domain/model/card';
     .friend {
       background: #b8406b;
     }
+    .hospitality {
+      background: #a04f1d;
+    }
+    .familyWorship {
+      background: #4b7030;
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

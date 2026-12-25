@@ -11,6 +11,10 @@ export type Command =
   | { type: 'pickPlayer'; playerId: string }
   | { type: 'care' }
   | { type: 'encourage'; playerId: string }
+  /** With the hospitality card. */
+  | { type: 'invite'; playerId: string }
+  /** With the family worship card. */
+  | { type: 'answerTogether'; playerId: string }
   | { type: 'gift'; playerId: string; card: CardType }
   | { type: 'offerTrade'; playerId: string; card: CardType }
   | { type: 'respondTrade'; card: CardType | null }

@@ -12,6 +12,7 @@ export const questionStep: StepHandler<'question'> = {
   seconds: (step) => step.seconds,
   handle(game, step, _player, command) {
     if (command.type === 'answer') grade(game, step, command.answer);
+    if (command.type === 'answerTogether') answerTogether(game, step, command.playerId);
     if (command.type === 'useCard' && command.card === 'study') useStudyCard(game, step);
   },
   onTimeout: (game, step) => grade(game, step, ''),
@@ -25,11 +26,11 @@ function grade(game: GameContext, step: StepOf<'question'>, answer: Answer): voi
     continueTurn(game);
     return;
   }
-  game.doFirst(gradeWrong(game, game.active, question));
+  game.doFirst(gradeWrong(game, game.active, question, step.partnerId));
   continueTurn(game);
   if (question.format === 'text' && typeof answer === 'string' && answer.trim()) {
-    const { questionId, reward } = step;
-    game.state.dispute = { playerId: game.active.id, questionId, reward, answer };
+    const { questionId, reward, partnerId } = step;
+    game.state.dispute = { playerId: game.active.id, questionId, reward, partnerId, answer };
   }
 }
 
@@ -38,4 +39,12 @@ function useStudyCard(game: GameContext, step: StepOf<'question'>): void {
   const question = game.questions.get(step.questionId);
   // The same step goes on, so the clock does not start again.
   game.state.step = { ...step, view: withHint(step.view, question, game.random) };
+}
+
+/** A new step, so that the two have the whole time to talk it over. */
+function answerTogether(game: GameContext, step: StepOf<'question'>, partnerId: string): void {
+  if (step.partnerId || !game.otherPlayer(partnerId)) return;
+  if (!takeCard(game.active, 'familyWorship')) return;
+  game.active.turnsWithoutHelping = 0;
+  game.goTo({ ...step, partnerId });
 }

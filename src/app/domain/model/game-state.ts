@@ -36,6 +36,7 @@ export interface Dispute {
   questionId: string;
   answer: string;
   reward: Reward;
+  partnerId?: string;
 }
 
 /** A question whose time has passed, so that everybody may know its answer. */

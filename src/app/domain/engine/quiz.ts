@@ -1,6 +1,7 @@
 import { Answer, Lesson, Question, QuestionCategory, QuestionLevel } from '../model/question';
 import { DIFFICULTIES } from '../content/difficulties';
 import { pointsForLevel, secondsForLevel } from '../model/game-values';
+import { CardType } from '../model/card';
 import { Player } from '../model/player';
 import { Reward } from '../model/step';
 import { rightAnswer } from './answer-checker';
@@ -12,6 +13,9 @@ import { pick } from './random';
 
 const CATEGORIES: QuestionCategory[] = ['bible', 'history', 'meeting', 'preaching'];
 const AUXILIARY_PIONEER_POINTS = 2;
+/** The help of the elders twice, because everybody may come to need it. */
+const MEETING_CARDS: CardType[] = ['elders', 'elders', 'familyWorship', 'hospitality'];
+const PREACHING_CARDS: CardType[] = ['prayer', 'prayer', 'hospitality'];
 
 /** Personal study is rewarded for Bible and history questions only. */
 export function isAboutStudy(category: QuestionCategory): boolean {
@@ -85,12 +89,15 @@ function rewardFor(
     case 'meeting':
       return hasStatus(player, 'missesMeetings')
         ? { points: 0 }
-        : { points: Math.max(activityPoints, meetingPoints ?? 0), card: 'elders' };
+        : {
+            points: Math.max(activityPoints, meetingPoints ?? 0),
+            card: pick(game.random, MEETING_CARDS),
+          };
     case 'preaching': {
       const pioneerPoints = hasStatus(player, 'auxiliaryPioneer') ? AUXILIARY_PIONEER_POINTS : 0;
       return {
         points: Math.max(activityPoints, preachingPoints ?? 0, pioneerPoints),
-        card: 'prayer',
+        card: pick(game.random, PREACHING_CARDS),
       };
     }
     default:
