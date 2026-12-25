@@ -72,7 +72,7 @@ export const RULES_SLIDES: RulesSlide[] = [
     presenter: 'brother',
     mood: 'happy',
     title: 'Întrebările',
-    text: 'Un răspuns corect te întărește. Dacă nu știi, nu pierzi nimic și afli ceva nou. La „Cine sunt?”, cu cât ceri mai puține indicii, cu atât primești mai mult. Când numești trei lucruri sau alegi un număr, primești ceva și pentru o parte din răspuns. Când e rândul altcuiva, poți răspunde și tu, doar pentru tine.',
+    text: 'Un răspuns corect te întărește. Dacă nu știi, nu pierzi nimic și afli ceva nou. La „Cine sunt?”, cu cât ceri mai puține indicii, cu atât primești mai mult. Când numești trei lucruri sau alegi un număr, primești ceva și pentru o parte din răspuns. Când e rândul altcuiva, poți răspunde și tu, doar pentru tine. Spre final, întrebările devin mai grele.',
   },
   {
     presenter: 'sister',

@@ -45,13 +45,22 @@ describe('the content of the game', () => {
     expect(Object.values(BOARD_MIX[size]).reduce((sum, count) => sum + count)).toBe(size);
   });
 
-  it('asks harder questions as the difficulty grows', () => {
-    const weight = { easy: 1, medium: 2, hard: 3 };
-    const [easy, medium, hard] = (['easy', 'medium', 'hard'] as const).map((difficulty) => {
-      const { levels } = DIFFICULTIES[difficulty];
-      return levels.reduce((sum, level) => sum + weight[level], 0) / levels.length;
+  describe('the levels of the questions', () => {
+    const LEVEL_WEIGHT = { easy: 1, medium: 2, hard: 3 };
+    const [easy, medium, hard] = (['easy', 'medium', 'hard'] as const).map((difficulty) =>
+      DIFFICULTIES[difficulty].stages.map(
+        (levels) => levels.reduce((sum, level) => sum + LEVEL_WEIGHT[level], 0) / levels.length,
+      ),
+    );
+
+    it.each([0, 1, 2])('grow with the difficulty in stage %i', (stage) => {
+      expect(easy[stage]).toBeLessThan(medium[stage]);
+      expect(medium[stage]).toBeLessThan(hard[stage]);
     });
-    expect(easy).toBeLessThan(medium);
-    expect(medium).toBeLessThan(hard);
+
+    it.each([easy, medium, hard])('grow from one stage to the next', (first, second, third) => {
+      expect(first).toBeLessThan(second);
+      expect(second).toBeLessThan(third);
+    });
   });
 });

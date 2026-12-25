@@ -1,5 +1,6 @@
 import { Answer, Lesson, Question, QuestionCategory, QuestionLevel } from '../model/question';
 import { DIFFICULTIES } from '../content/difficulties';
+import { stageOf } from '../content/game-lengths';
 import { pointsForLevel, secondsForLevel } from '../model/game-values';
 import { CardType } from '../model/card';
 import { Player } from '../model/player';
@@ -29,7 +30,8 @@ export function isAboutStudy(category: QuestionCategory): boolean {
 }
 
 export function askQuestion(game: GameContext, player: Player, category: QuestionCategory): void {
-  const level = pick(game.random, DIFFICULTIES[game.state.setup.difficulty].levels);
+  const { stages } = DIFFICULTIES[game.state.setup.difficulty];
+  const level = pick(game.random, stages[stageOf(game.state, stages.length)]);
   const question = drawQuestion(game, { category, level }, player.id);
   const reward = rewardFor(game, player, category, level);
   game.doFirst({

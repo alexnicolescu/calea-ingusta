@@ -1,4 +1,4 @@
-import { roundRange } from '../content/game-lengths';
+import { stageOf } from '../content/game-lengths';
 import { TRIAL_SITUATIONS } from '../content/trial-situations';
 import { textFor } from '../model/pawn';
 import { Player } from '../model/player';
@@ -20,10 +20,9 @@ export function startTrial(game: GameContext, player: Player, level = randomLeve
   });
 }
 
-/** Grows in equal steps towards the longest possible end, so that it does not betray the real one. */
+/** How much harder the trials are by now than in the beginning. */
 export function trialRise({ state, values }: GameContext, round = state.round): number {
-  const [, longest] = roundRange(state.setup.length, state.players.length);
-  return Math.floor(((values.trialRise + 1) * (round - 1)) / longest);
+  return stageOf({ ...state, round }, values.trialRise + 1);
 }
 
 function randomLevel(game: GameContext): TrialLevel {

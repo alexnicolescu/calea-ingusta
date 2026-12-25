@@ -1,4 +1,4 @@
-import { GameLength } from '../model/game-state';
+import { GameLength, GameSetup } from '../model/game-state';
 
 export type RoundRange = [min: number, max: number];
 
@@ -21,4 +21,19 @@ const RANGES: { upTo: number; rounds: Record<GameLength, RoundRange> }[] = [
 export function roundRange(length: GameLength, playerCount: number): RoundRange {
   const range = RANGES.find(({ upTo }) => playerCount <= upTo) ?? RANGES[RANGES.length - 1];
   return range.rounds[length];
+}
+
+interface GameTime {
+  round: number;
+  setup: Pick<GameSetup, 'length'>;
+  players: unknown[];
+}
+
+/**
+ * Splits the longest possible game in equal stages, so that they do not betray the real end.
+ * @returns the index of the current stage
+ */
+export function stageOf({ round, setup, players }: GameTime, stages: number): number {
+  const [, longest] = roundRange(setup.length, players.length);
+  return Math.min(Math.floor((stages * (round - 1)) / longest), stages - 1);
 }

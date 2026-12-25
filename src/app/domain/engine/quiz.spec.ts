@@ -9,9 +9,18 @@ import { askQuestion } from './quiz';
 const CATEGORIES: QuestionCategory[] = ['bible', 'history', 'meeting', 'preaching'];
 const PLACES = [1, 2, 3, 4, 5, 6];
 
-function askedLevel(difficulty: Difficulty, place: number, category: QuestionCategory) {
+/** The longest short game of three players has 12 rounds. */
+const FIRST_ROUND_OF_STAGES = [1, 5, 9];
+
+function askedLevel(
+  difficulty: Difficulty,
+  round: number,
+  place: number,
+  category: QuestionCategory,
+) {
   const random = alwaysRolling(place);
   const state = newGame(new GameEngine(SAMPLE_BANK, random), 3, difficulty);
+  state.round = round;
   const game = new GameContext(state, random, SAMPLE_BANK);
   askQuestion(game, state.players[0], category);
   const [step] = game.state.queue;
@@ -25,8 +34,10 @@ describe('the difficulty of a game', () => {
 
   describe.each(['easy', 'medium', 'hard'] as const)('%s', (name) => {
     it.each(CATEGORIES)('decides the levels of the questions about %s', (category) => {
-      const asked = PLACES.map((place) => askedLevel(name, place, category));
-      expect(asked).toEqual(DIFFICULTIES[name].levels);
+      const asked = FIRST_ROUND_OF_STAGES.map((round) =>
+        PLACES.map((place) => askedLevel(name, round, place, category)),
+      );
+      expect(asked).toEqual(DIFFICULTIES[name].stages);
     });
   });
 });
