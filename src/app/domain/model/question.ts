@@ -1,3 +1,5 @@
+import { MapId } from '../content/places';
+
 export type QuestionCategory = 'bible' | 'history' | 'meeting' | 'preaching';
 export type QuestionLevel = 'easy' | 'medium' | 'hard';
 
@@ -40,19 +42,68 @@ export interface TextQuestion extends QuestionBase {
   accepted: string[];
 }
 
-export type Question = ChoiceQuestion | OrderQuestion | MatchQuestion | TextQuestion;
+/** Three belong together; the answer is the one that does not. */
+export interface OddOneOutQuestion extends QuestionBase {
+  format: 'oddOneOut';
+  answer: string;
+  wrong: string[];
+}
+
+/** The prompt is a statement. */
+export interface TrueFalseQuestion extends QuestionBase {
+  format: 'trueFalse';
+  isTrue: boolean;
+}
+
+export interface WhoAmIQuestion extends QuestionBase {
+  format: 'whoAmI';
+  /** From the vaguest to the clearest. */
+  clues: string[];
+  /** The first one is the answer that is shown. */
+  accepted: string[];
+}
+
+export interface MapQuestion extends QuestionBase {
+  format: 'map';
+  map: MapId;
+  /** The name of a place on that map. */
+  answer: string;
+}
+
+export type Question =
+  | ChoiceQuestion
+  | OrderQuestion
+  | MatchQuestion
+  | TextQuestion
+  | OddOneOutQuestion
+  | TrueFalseQuestion
+  | WhoAmIQuestion
+  | MapQuestion;
+
+/** Some written answers are put together from their own letters instead of being typed. */
+export type ViewFormat = Question['format'] | 'letters';
+
+export interface ShownClues {
+  texts: string[];
+  /** How many more may be asked for. */
+  left: number;
+}
 
 /** What a player sees: never contains which answer is right. */
 export interface QuestionView {
   category: QuestionCategory;
   level: QuestionLevel;
-  format: Question['format'];
+  format: ViewFormat;
   prompt: string;
-  /** Choices, items to order, or the right-hand side of the pairs, shuffled. */
+  /** Choices, items to order, letters, places, or the right-hand side of the pairs, shuffled. */
   options: string[];
   /** The left-hand side of the pairs, for matching. */
   left: string[];
   hint?: string;
+  /** Only for "Who am I?". */
+  clues?: ShownClues;
+  /** Only for places on a map. */
+  map?: MapId;
 }
 
 /** A choice or a typed text, or the ordered items / the right-hand side for each left item. */

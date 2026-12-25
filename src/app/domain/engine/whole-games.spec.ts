@@ -27,6 +27,8 @@ function randomCommand(state: GameState, playerId: string, random: Random): Comm
         ? { type: 'useCard', card: 'elders' }
         : { type: 'roll' };
     case 'question':
+      if (random.next() < 0.3) return { type: 'nextClue' };
+      return { type: 'answer', answer: anyAnswer(step.view, random) };
     case 'groupQuestion':
       return { type: 'answer', answer: anyAnswer(step.view, random) };
     case 'trial':
@@ -52,8 +54,8 @@ function randomCommand(state: GameState, playerId: string, random: Random): Comm
 }
 
 function anyAnswer(view: QuestionView, random: Random): Answer {
-  if (view.format === 'choice') return pick(random, view.options);
-  return view.format === 'text' ? 'Moise' : view.options;
+  if (view.format === 'order' || view.format === 'match') return view.options;
+  return view.options.length > 0 ? pick(random, view.options) : 'Moise';
 }
 
 function expectValid(state: GameState): void {
@@ -76,12 +78,11 @@ describe('whole games with the real questions', () => {
     bank = new QuestionBank(questions);
   });
 
-  it('has 125 questions for every category and level', () => {
-    expect(questions).toHaveLength(1500);
-    expect(new Set(questions.map(({ id }) => id)).size).toBe(1500);
+  it('has at least 125 questions for every category and level', () => {
+    expect(new Set(questions.map(({ id }) => id)).size).toBe(questions.length);
     for (const category of ['bible', 'history', 'meeting', 'preaching'] as const) {
       for (const level of ['easy', 'medium', 'hard'] as const) {
-        expect(bank.find({ category, level })).toHaveLength(125);
+        expect(bank.find({ category, level }).length).toBeGreaterThanOrEqual(125);
       }
     }
   });

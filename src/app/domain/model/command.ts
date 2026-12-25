@@ -6,6 +6,8 @@ export type Command =
   | { type: 'roll' }
   | { type: 'answer'; answer: Answer }
   | { type: 'useCard'; card: CardType }
+  /** One more clue, for fewer points. */
+  | { type: 'nextClue' }
   | { type: 'continue' }
   | { type: 'choose'; option: number }
   | { type: 'pickPlayer'; playerId: string }

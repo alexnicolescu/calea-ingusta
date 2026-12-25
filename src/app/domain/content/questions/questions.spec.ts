@@ -1,4 +1,6 @@
+import { viewOf } from '../../engine/question-view';
 import { Question } from '../../model/question';
+import { seededRandom } from '../../testing/game-fixtures';
 import { loadQuestions } from './load-questions';
 
 const MIN_ITEMS_TO_ORDER = 3;
@@ -25,7 +27,7 @@ describe('the question files', () => {
   it('have three different wrong choices', () => {
     check(
       (question) =>
-        question.format !== 'choice' ||
+        (question.format !== 'choice' && question.format !== 'oddOneOut') ||
         (question.wrong.length === 3 && new Set([question.answer, ...question.wrong]).size === 4),
     );
   });
@@ -47,10 +49,29 @@ describe('the question files', () => {
     });
   });
 
+  it('have four clues for who somebody was, which do not give the name away', () => {
+    check(
+      (question) =>
+        question.format !== 'whoAmI' ||
+        (question.clues.length === 4 && !question.clues[0].includes(question.accepted[0])),
+    );
+  });
+
+  it('ask for places that are on the map, with enough others to choose from', () => {
+    check(
+      (question) =>
+        question.format !== 'map' ||
+        [1, 2, 3].every((seed) => {
+          const { options } = viewOf(question, seededRandom(seed));
+          return options.includes(question.answer) && options.length === 5;
+        }),
+    );
+  });
+
   it('have a written answer that is not empty', () => {
     check(
       (question) =>
-        question.format !== 'text' ||
+        (question.format !== 'text' && question.format !== 'whoAmI') ||
         (question.accepted.length > 0 && question.accepted.every((text) => text.trim() !== '')),
     );
   });

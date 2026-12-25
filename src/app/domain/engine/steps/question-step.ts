@@ -1,17 +1,22 @@
-import { Answer } from '../../model/question';
+import { Answer, ViewFormat } from '../../model/question';
 import { StepOf } from '../../model/step';
 import { isCorrect } from '../answer-checker';
 import { GameContext } from '../game-context';
 import { takeCard } from '../player-rules';
-import { withHint } from '../question-view';
+import { pointsForClues } from '../quiz';
+import { withHint, withNextClue } from '../question-view';
 import { continueTurn } from '../turn-flow';
 import { gradeRight, gradeWrong } from './grading';
 import { StepHandler } from './step-handler';
+
+/** Only here may a right answer look wrong. */
+const TYPED: ViewFormat[] = ['text', 'whoAmI'];
 
 export const questionStep: StepHandler<'question'> = {
   seconds: (step) => step.seconds,
   handle(game, step, _player, command) {
     if (command.type === 'answer') grade(game, step, command.answer);
+    if (command.type === 'nextClue') showNextClue(game, step);
     if (command.type === 'answerTogether') answerTogether(game, step, command.playerId);
     if (command.type === 'useCard' && command.card === 'study') useStudyCard(game, step);
   },
@@ -28,10 +33,19 @@ function grade(game: GameContext, step: StepOf<'question'>, answer: Answer): voi
   }
   game.doFirst(gradeWrong(game, game.active, question, step.partnerId));
   continueTurn(game);
-  if (question.format === 'text' && typeof answer === 'string' && answer.trim()) {
+  if (TYPED.includes(step.view.format) && typeof answer === 'string' && answer.trim()) {
     const { questionId, reward, partnerId } = step;
     game.state.dispute = { playerId: game.active.id, questionId, reward, partnerId, answer };
   }
+}
+
+function showNextClue(game: GameContext, step: StepOf<'question'>): void {
+  const question = game.questions.get(step.questionId);
+  if (question.format !== 'whoAmI' || !step.view.clues?.left) return;
+  const view = withNextClue(step.view, question);
+  const points = pointsForClues(game, view.clues!.texts.length);
+  // The same step goes on, so the clock does not start again.
+  game.state.step = { ...step, view, reward: { ...step.reward, points } };
 }
 
 function useStudyCard(game: GameContext, step: StepOf<'question'>): void {

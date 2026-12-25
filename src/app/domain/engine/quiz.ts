@@ -9,11 +9,14 @@ import { GameContext } from './game-context';
 import { hasStatus } from './player-rules';
 import { QuestionBank, QuestionFilter } from './question-bank';
 import { viewOf } from './question-view';
-import { pick } from './random';
+import { pick, pickWeighted } from './random';
 
 const CATEGORIES: QuestionCategory[] = ['bible', 'history', 'meeting', 'preaching'];
 const AUXILIARY_PIONEER_POINTS = 2;
 const NEW_LANGUAGE_POINTS = 1;
+const PART_OF_TIME_TO_JUDGE = 0.75;
+/** A format with many questions counts as one with so many, so that the others come up too. */
+const MOST_WEIGHT_OF_FORMAT = 40;
 /** The help of the elders twice, because everybody may come to need it. */
 const MEETING_CARDS: CardType[] = ['elders', 'elders', 'familyWorship', 'hospitality'];
 const PREACHING_CARDS: CardType[] = ['prayer', 'prayer', 'hospitality'];
@@ -26,23 +29,24 @@ export function isAboutStudy(category: QuestionCategory): boolean {
 export function askQuestion(game: GameContext, player: Player, category: QuestionCategory): void {
   const level = pick(game.random, DIFFICULTIES[game.state.setup.difficulty].levels);
   const question = drawQuestion(game, { category, level }, player.id);
+  const reward = rewardFor(game, player, category, level);
   game.doFirst({
     kind: 'question',
     questionId: question.id,
     view: viewOf(question, game.random),
-    reward: rewardFor(game, player, category, level),
-    seconds: secondsForLevel(game.values, level),
+    reward: { ...reward, points: pointsFor(game, question) ?? reward.points },
+    seconds: secondsForQuestion(game, question),
   });
 }
 
 export function askEverybody(game: GameContext): void {
   const category = pick(game.random, CATEGORIES);
-  const question = drawQuestion(game, { category, level: 'easy' });
+  const question = drawQuestion(game, { category, level: 'easy', without: 'whoAmI' });
   game.doFirst({
     kind: 'groupQuestion',
     questionId: question.id,
     view: viewOf(question, game.random),
-    seconds: secondsForLevel(game.values, 'easy'),
+    seconds: secondsForQuestion(game, question),
     answers: {},
   });
 }
@@ -53,11 +57,45 @@ export function lessonOf(questions: QuestionBank, questionId: string): Lesson {
 
 export function lessonAbout(question: Question): Lesson {
   return {
-    prompt: question.prompt,
+    prompt: fullPrompt(question),
     answer: rightAnswer(question),
     text: question.learn,
     sources: question.sources,
   };
+}
+
+/** Makes sense also when the question is no longer on the screen. */
+function fullPrompt(question: Question): string {
+  switch (question.format) {
+    case 'whoAmI':
+      return `${question.prompt} ${question.clues.join(' ')}`;
+    case 'trueFalse':
+      return `Adevărat sau fals? ${question.prompt}`;
+    case 'oddOneOut':
+      return `${question.prompt}: ${[...question.wrong, question.answer].sort().join(', ')}`;
+    default:
+      return question.prompt;
+  }
+}
+
+/** The fewer the clues, the more points. */
+export function pointsForClues({ values }: GameContext, clues: number): number {
+  const points = [values.hardPoints, values.mediumPoints, values.easyPoints];
+  return points[Math.min(clues, points.length) - 1];
+}
+
+/** @returns undefined when the level of the question decides */
+function pointsFor(game: GameContext, { format, category }: Question): number | undefined {
+  if (!isAboutStudy(category)) return undefined;
+  if (format === 'whoAmI') return pointsForClues(game, 1);
+  // Half of those who only guess are right.
+  return format === 'trueFalse' ? game.values.easyPoints : undefined;
+}
+
+function secondsForQuestion({ values }: GameContext, { format, level }: Question): number {
+  if (format === 'whoAmI') return values.hardSeconds;
+  if (format === 'trueFalse') return Math.ceil(values.easySeconds * PART_OF_TIME_TO_JUDGE);
+  return secondsForLevel(values, level);
 }
 
 export function rememberMissed(game: GameContext, player: Player, questionId: string): void {
@@ -110,9 +148,17 @@ function drawQuestion(game: GameContext, filter: QuestionFilter, playerId?: stri
   const all = game.questions.find(filter);
   const used = new Set(game.state.usedQuestionIds);
   const fresh = all.filter((question) => !used.has(question.id));
-  const question = pick(game.random, fresh.length > 0 ? fresh : all);
+  const question = pickOfAnyFormat(game, fresh.length > 0 ? fresh : all);
   game.state.usedQuestionIds.push(question.id);
   return question;
+}
+
+function pickOfAnyFormat({ random }: GameContext, questions: Question[]): Question {
+  const formats = [...new Set(questions.map(({ format }) => format))].map((format) => {
+    const ofFormat = questions.filter((question) => question.format === format);
+    return { ofFormat, weight: Math.min(ofFormat.length, MOST_WEIGHT_OF_FORMAT) };
+  });
+  return pick(random, pickWeighted(random, formats).ofFormat);
 }
 
 function takeRetry(

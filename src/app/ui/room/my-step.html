@@ -67,6 +67,8 @@
         }
         <app-question-form
           [question]="step.view"
+          [canAskClues]="true"
+          (clueAsked)="done.emit({ type: 'nextClue' })"
           (answered)="done.emit({ type: 'answer', answer: $event })"
         />
       }

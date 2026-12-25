@@ -1,6 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { Answer, QuestionCategory, QuestionLevel, QuestionView } from '../../domain/model/question';
 import { ChoiceAnswer } from './answers/choice-answer';
+import { Clues } from './answers/clues';
+import { LettersAnswer } from './answers/letters-answer';
+import { MapAnswer } from './answers/map-answer';
 import { MatchAnswer } from './answers/match-answer';
 import { OrderAnswer } from './answers/order-answer';
 import { TextAnswer } from './answers/text-answer';
@@ -17,16 +20,38 @@ const LEVEL_NAMES: Record<QuestionLevel, string> = { easy: 'ușor', medium: 'med
 /** A question and the way to answer it; read-only for those who only watch. */
 @Component({
   selector: 'app-question-form',
-  imports: [ChoiceAnswer, OrderAnswer, MatchAnswer, TextAnswer],
+  imports: [ChoiceAnswer, Clues, LettersAnswer, MapAnswer, MatchAnswer, OrderAnswer, TextAnswer],
   template: `
     <p class="soft">{{ caption() }}</p>
     <h2>{{ view().prompt }}</h2>
     @if (view().hint; as hint) {
       <p class="hint">{{ hint }}</p>
     }
+    @if (view().clues; as clues) {
+      <app-clues [clues]="clues" [canAsk]="canAskClues()" (asked)="clueAsked.emit()" />
+    }
     @switch (view().format) {
-      @case ('choice') {
+      @case ('letters') {
+        <app-letters-answer
+          [letters]="view().options"
+          [readOnly]="readOnly()"
+          (answered)="answered.emit($event)"
+        />
+      }
+      @case ('map') {
+        <app-map-answer
+          [map]="view().map!"
+          [options]="view().options"
+          [hasNames]="view().level !== 'hard'"
+          [readOnly]="readOnly()"
+          (answered)="answered.emit($event)"
+        />
+      }
+      @case ('choice')
+      @case ('oddOneOut')
+      @case ('trueFalse') {
         <app-choice-answer
+          [isGrid]="view().format !== 'choice'"
           [options]="view().options"
           [readOnly]="readOnly()"
           (answered)="answered.emit($event)"
@@ -47,7 +72,8 @@ const LEVEL_NAMES: Record<QuestionLevel, string> = { easy: 'ușor', medium: 'med
           (answered)="answered.emit($event)"
         />
       }
-      @case ('text') {
+      @case ('text')
+      @case ('whoAmI') {
         @if (!readOnly()) {
           <app-text-answer (answered)="answered.emit($event)" />
         }
@@ -71,14 +97,18 @@ const LEVEL_NAMES: Record<QuestionLevel, string> = { easy: 'ușor', medium: 'med
 export class QuestionForm {
   readonly question = input.required<QuestionView>();
   readonly readOnly = input(false);
+  /** Only for the player whose points depend on it. */
+  readonly canAskClues = input(false);
   readonly answered = output<Answer>();
+  readonly clueAsked = output<void>();
 
   /** The same question may arrive again while it is answered; what was tapped has to stay. */
   protected readonly view = computed(() => this.question(), {
     equal: (one, other) => JSON.stringify(one) === JSON.stringify(other),
   });
   protected readonly caption = computed(() => {
-    const { category, level } = this.view();
-    return `${CATEGORY_NAMES[category]}, ${LEVEL_NAMES[level]}`;
+    const { category, level, format } = this.view();
+    const about = `${CATEGORY_NAMES[category]}, ${LEVEL_NAMES[level]}`;
+    return format === 'trueFalse' ? `${about}. Adevărat sau fals?` : about;
   });
 }

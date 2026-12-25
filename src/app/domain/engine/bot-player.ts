@@ -14,6 +14,7 @@ import { isStepFor } from './steps/step-registry';
 const CHANCE_TO_KNOW: Record<QuestionLevel, number> = { easy: 0.85, medium: 0.6, hard: 0.4 };
 const HELP_FROM_STUDY = 0.25;
 const HELP_FROM_PARTNER = 0.2;
+const CHANCE_TO_WANT_A_CLUE = 0.6;
 const CHANCE_TO_ENCOURAGE = 0.25;
 const CHANCE_TO_ENCOURAGE_WHO_ASKS = 0.75;
 
@@ -27,6 +28,9 @@ const DECISIONS: { [K in StepKind]: Decision<K> } = {
   question: (game, bot, step) => {
     if (bot.cards.includes('familyWorship') && !step.partnerId) {
       return { type: 'answerTogether', playerId: whomToHelp(game, bot).id };
+    }
+    if (step.view.clues?.left && game.random.next() < CHANCE_TO_WANT_A_CLUE) {
+      return { type: 'nextClue' };
     }
     return bot.cards.includes('study') && !step.view.hint
       ? { type: 'useCard', card: 'study' }

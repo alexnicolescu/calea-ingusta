@@ -1,23 +1,23 @@
 import { Answer, Question } from '../model/question';
 
+export const TRUE = 'Adevărat';
+export const FALSE = 'Fals';
+
 const MIN_LENGTH_FOR_ONE_TYPO = 4;
 const MIN_LENGTH_FOR_TWO_TYPOS = 8;
 
 export function isCorrect(question: Question, answer: Answer): boolean {
   switch (question.format) {
-    case 'choice':
-      return answer === question.answer;
     case 'order':
-      return sameList(question.items, answer);
     case 'match':
-      return sameList(
-        question.pairs.map(([, right]) => right),
-        answer,
-      );
+      return sameList(solutionOf(question), answer);
     case 'text':
+    case 'whoAmI':
       return (
         typeof answer === 'string' && question.accepted.some((text) => isSameText(text, answer))
       );
+    default:
+      return answer === solutionOf(question);
   }
 }
 
@@ -25,12 +25,17 @@ export function isCorrect(question: Question, answer: Answer): boolean {
 export function solutionOf(question: Question): Answer {
   switch (question.format) {
     case 'choice':
+    case 'oddOneOut':
+    case 'map':
       return question.answer;
+    case 'trueFalse':
+      return question.isTrue ? TRUE : FALSE;
     case 'order':
       return question.items;
     case 'match':
       return question.pairs.map(([, right]) => right);
     case 'text':
+    case 'whoAmI':
       return question.accepted[0];
   }
 }
@@ -38,19 +43,18 @@ export function solutionOf(question: Question): Answer {
 /** The answer as a text to read. */
 export function rightAnswer(question: Question): string {
   switch (question.format) {
-    case 'choice':
-      return question.answer;
     case 'order':
       return question.answerNote ?? question.items.join(' → ');
     case 'match':
       return question.pairs.map(([left, right]) => `${left} – ${right}`).join('; ');
-    case 'text':
-      return question.accepted[0];
+    default:
+      return String(solutionOf(question));
   }
 }
 
-function sameList(expected: string[], answer: Answer): boolean {
+function sameList(expected: Answer, answer: Answer): boolean {
   return (
+    Array.isArray(expected) &&
     Array.isArray(answer) &&
     answer.length === expected.length &&
     expected.every((item, index) => item === answer[index])
