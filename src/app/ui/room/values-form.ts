@@ -31,7 +31,7 @@ const FIELDS: ValueField[] = [
   field('minorThreshold', 'Prag la încercarea minoră', 1, 20),
   field('graveThreshold', 'Prag la încercarea gravă', 1, 20),
   field('trialRise', 'Cu cât cresc pragurile spre final (0 = deloc)', 0, 5),
-  field('weakBelow', 'Bătrânii te ajută când ai sub', 0, 20),
+  field('weakBelow', 'Ești slab când ai sub atâtea puncte', 0, 20),
   field('eldersPoints', 'Puncte primite prin ajutorul bătrânilor', 0, 10),
   field('firstEncouragementCost', 'Costul primei încurajări', 0, 5),
   field('secondEncouragementCost', 'Costul celei de-a doua la rând', 0, 5),

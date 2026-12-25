@@ -296,15 +296,15 @@ describe('the help of the elders', () => {
   };
 
   it('strengthens a weak player, instead of a move', () => {
-    const { after } = ask(5);
-    expect(activePlayer(after).points).toBe(7);
+    const { after } = ask(4);
+    expect(activePlayer(after).points).toBe(6);
     expect(activePlayer(after).cards).toEqual([]);
     expect(after.lastMove).toBeNull();
     expect(play(engine, after, { type: 'continue' }).activeIndex).toBe(1);
   });
 
   it('is kept for later by those who are strong', () => {
-    const { game, after } = ask(6);
+    const { game, after } = ask(5);
     expect(after).toEqual(game);
     expect(privateViewOf(game, activePlayer(game).id, SAMPLE_BANK).canAskElders).toBe(false);
   });
@@ -386,7 +386,7 @@ describe('the end of a turn', () => {
     });
 
     it('is allowed to those who are weak or away', () => {
-      expect(caring({ points: 5, turnsWithoutHelping: 9 }).points).toBe(5);
+      expect(caring({ points: 4, turnsWithoutHelping: 9 }).points).toBe(4);
       const game = { ...gameAt({ kind: 'endAction' }), queue: [] };
       game.players[0].turnsWithoutHelping = 3;
       expect(engine.timeOut(game).players[0].points).toBe(6);

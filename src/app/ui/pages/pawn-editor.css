@@ -25,13 +25,6 @@ app-pawn {
     margin-top: 2px;
   }
 }
-.cheer {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  min-height: 44px;
-  background: #fff;
-}
 .page {
   gap: 12px;
   min-height: 0;

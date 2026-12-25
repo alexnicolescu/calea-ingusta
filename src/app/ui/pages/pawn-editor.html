@@ -1,13 +1,6 @@
 <div class="stage">
   <h1>Fă-ți pionul</h1>
-  <app-pawn [look]="profile.pawn()" [mood]="mood()" label="Pionul tău" />
-  <button
-    type="button"
-    class="button cheer"
-    (click)="mood.set(mood() === 'happy' ? 'calm' : 'happy')"
-  >
-    {{ mood() === 'happy' ? 'Liniștit' : 'Bucuros' }}
-  </button>
+  <app-pawn [look]="profile.pawn()" label="Pionul tău" />
 </div>
 <form class="page" (submit)="finish($event)">
   <label class="visually-hidden" for="name">Numele tău</label>

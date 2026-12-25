@@ -42,6 +42,7 @@ const USUAL_BROW = POSES.calm.brow;
 /** Only a calm pawn wears its own face. */
 const FACES: Record<Face, { brow: string; mouth: string; mouthFill: string }> = {
   smile: { brow: USUAL_BROW, mouth: POSES.calm.mouth, mouthFill: 'none' },
+  joyful: { brow: USUAL_BROW, mouth: POSES.happy.mouth, mouthFill: POSES.happy.mouthFill },
   grin: { brow: USUAL_BROW, mouth: POSES.happy.mouth, mouthFill: POSES.happy.mouthFill },
   wink: {
     brow: 'M74 94 C82 88 92 88 100 92 M140 99 C148 95 158 95 166 100',
@@ -104,6 +105,7 @@ export function appearanceOf(look: PawnLook, mood: Mood) {
 export function visibleParts(look: PawnLook, mood: Mood): ReadonlySet<string> {
   const isSister = look.sex === 'sister';
   const face = mood === 'calm' ? look.face : null;
+  const laughs = mood === 'happy' || face === 'joyful';
   const wearsTie = look.neckwear === 'tie';
   const wearsTrousers = !isSister || look.outfit === 'trousers';
   const parts: Record<string, boolean> = {
@@ -148,11 +150,11 @@ export function visibleParts(look: PawnLook, mood: Mood): ReadonlySet<string> {
     flowers: look.item === 'flowers',
     umbrella: look.item === 'umbrella',
     tea: look.item === 'tea',
-    leftEye: mood !== 'happy' && face !== 'serene',
-    rightEye: mood !== 'happy' && face !== 'serene' && face !== 'wink',
+    leftEye: !laughs && face !== 'serene',
+    rightEye: !laughs && face !== 'serene' && face !== 'wink',
     wink: face === 'wink',
     serene: face === 'serene',
-    happy: mood === 'happy',
+    happy: laughs,
     sad: mood === 'sad',
   };
   return new Set(Object.keys(parts).filter((name) => parts[name]));

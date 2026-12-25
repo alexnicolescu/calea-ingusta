@@ -2,7 +2,7 @@ export type Sex = 'brother' | 'sister';
 export type HairStyle =
   'short' | 'parted' | 'wavy' | 'curly' | 'balding' | 'long' | 'bob' | 'bun' | 'ponytail' | 'braid';
 /** The usual face; joy and sadness come from the game. */
-export type Face = 'smile' | 'grin' | 'wink' | 'serene' | 'curious' | 'shy';
+export type Face = 'smile' | 'joyful' | 'grin' | 'wink' | 'serene' | 'curious' | 'shy';
 export type HairPiece = 'none' | 'band' | 'bow' | 'flower';
 export type Neckwear = 'none' | 'tie' | 'bowtie' | 'beads' | 'scarf';
 export type Outfit = 'suit' | 'shirt' | 'dress' | 'skirt' | 'trousers';

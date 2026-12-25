@@ -76,6 +76,7 @@ const ITEMS: Choice<HandItem>[] = [
 
 const FACES: Choice<Face>[] = [
   ['smile', 'Zâmbet'],
+  ['joyful', 'Bucuros'],
   ['grin', 'Voios'],
   ['wink', 'Jucăuș'],
   ['serene', 'Senin'],

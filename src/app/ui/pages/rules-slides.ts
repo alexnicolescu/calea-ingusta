@@ -86,7 +86,7 @@ export const RULES_SLIDES: RulesSlide[] = [
     title: `Cărțile (cel mult ${VALUES.maxCards})`,
     text: '',
     points: [
-      ['Ajutorul bătrânilor:', 'când ești slab sau ai un păcat grav'],
+      ['Ajutorul bătrânilor:', `când ai sub ${VALUES.weakBelow} puncte sau un păcat grav`],
       ['Rugăciune:', 'mai dai o dată la o încercare'],
       ['Prieten:', '+1 la zar la o încercare'],
       ['Studiu personal:', 'te ajută la o întrebare'],
@@ -102,7 +102,7 @@ export const RULES_SLIDES: RulesSlide[] = [
       [`Uiți de tine ${VALUES.turnsWithoutCare} mutări la rând:`, 'pierzi 1 punct'],
       [
         `Te îngrijești doar de tine ${VALUES.turnsWithoutHelping} mutări la rând:`,
-        'pierzi 1 punct, dacă nu ești slab',
+        `pierzi 1 punct, dacă ai cel puțin ${VALUES.weakBelow}`,
       ],
     ],
   },

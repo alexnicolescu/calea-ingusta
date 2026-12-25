@@ -3,7 +3,6 @@ import { Router } from '@angular/router';
 import { Profile } from '../../application/profile';
 import { PawnLook, Sex } from '../../domain/model/pawn';
 import { Pawn } from '../shared/pawn/pawn';
-import { Mood } from '../shared/pawn/pawn-appearance';
 import { downloadPawn, pawnFromText } from './pawn-file';
 import {
   DEFAULT_CLOTHES,
@@ -31,7 +30,6 @@ export class PawnEditor {
 
   protected readonly tabs = PAWN_TABS;
   protected readonly tab = signal<PawnTab>('face');
-  protected readonly mood = signal<Mood>('calm');
   protected readonly fileMessage = signal('');
   protected readonly maxNameLength = MAX_NAME_LENGTH;
   protected readonly rows = computed(() => optionRowsFor(this.tab(), this.profile.pawn()));
