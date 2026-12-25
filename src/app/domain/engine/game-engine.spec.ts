@@ -187,7 +187,8 @@ describe('family worship', () => {
   });
 
   it('needs the card and somebody else', () => {
-    expect(askWith({ cards: [] }).together.stepId).toBe(askWith({ cards: [] }).game.stepId);
+    const withoutCard = askWith({ cards: [] });
+    expect(withoutCard.together).toEqual(withoutCard.game);
     const { game } = askWith();
     const alone = play(engine, game, { type: 'answerTogether', playerId: activePlayer(game).id });
     expect(alone).toEqual(game);

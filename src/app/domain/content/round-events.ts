@@ -22,7 +22,7 @@ export interface RoundEvent {
 }
 
 /** As much as all the other events together, so that about every second round is quiet. */
-const HALF_THE_TIME = 22;
+const HALF_THE_TIME = 28;
 const SOMETIMES = 3;
 const RARELY = 1;
 
@@ -109,6 +109,24 @@ export const ROUND_EVENTS: RoundEvent[] = [
     name: 'Vizită la Betel',
     description: 'Toți primesc cartea Studiu personal.',
     weight: RARELY,
+    scenery: 'feast',
+    effects: [{ type: 'card', card: 'study' }],
+    rules: {},
+  },
+  {
+    id: 'hall-cleaning',
+    name: 'Curățenie la Sala Regatului',
+    description: 'Lucrați cu toții umăr la umăr: toți primesc +1.',
+    weight: SOMETIMES,
+    scenery: 'day',
+    effects: [{ type: 'points', amount: 1 }],
+    rules: {},
+  },
+  {
+    id: 'new-publication',
+    name: 'O nouă publicație',
+    description: 'Toți primesc cartea Studiu personal.',
+    weight: SOMETIMES,
     scenery: 'feast',
     effects: [{ type: 'card', card: 'study' }],
     rules: {},

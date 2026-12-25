@@ -106,6 +106,39 @@ const CROWD: [number, number, string][] = [
           <circle cx="180" cy="112" r="14" fill="#4fa868" />
           <path d="M18 132 V116 H22 V132Z M178 132 V116 H182 V132Z" fill="#8a5a3c" />
         }
+        @case ('hall-cleaning') {
+          <path d="M26 112 V62 L92 32 L158 62 V112Z" fill="#fff3d9" />
+          <path d="M16 66 L92 28 L168 66 L160 72 L92 40 L24 72Z" fill="#c9674a" />
+          <path d="M40 74 H68 V94 H40Z M116 74 H144 V94 H116Z" fill="#9ed3e6" />
+          <path d="M44 90 L60 77 M120 90 L136 77" stroke="#fff" stroke-width="3" />
+          <path d="M80 112 V78 H104 V112Z" fill="#8a5a3c" />
+          <path d="M172 34 L146 112" stroke="#b98a55" stroke-width="5" stroke-linecap="round" />
+          <path d="M138 108 L156 114 L152 134 L124 126Z" fill="#f0b429" />
+          <path d="M50 102 H92 L86 134 H56Z" fill="#2f79c4" />
+          <path d="M52 104 C54 82 88 82 90 104" fill="none" stroke="#26476b" stroke-width="3" />
+          <g fill="#fff">
+            <circle cx="58" cy="101" r="7" />
+            <circle cx="70" cy="98" r="9" />
+            <circle cx="83" cy="101" r="7" />
+            <circle cx="102" cy="92" r="4" />
+            <circle cx="108" cy="80" r="3" />
+          </g>
+        }
+        @case ('new-publication') {
+          <circle cx="100" cy="68" r="60" fill="#fffbe6" />
+          <path
+            d="M100 6 V18 M44 24 L53 33 M156 24 L147 33 M26 72 H38 M174 72 H162"
+            stroke="#f0b429"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+          <path d="M66 32 H132 C136 32 138 34 138 38 V112 H66Z" fill="#178580" />
+          <path d="M66 32 H76 V112 H66Z" fill="#0f625e" />
+          <path d="M66 112 H138 V122 H72 C64 122 64 112 66 112Z" fill="#fffdf6" />
+          <path d="M88 48 H126 M88 58 H114" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+          <circle cx="107" cy="86" r="15" fill="#ffd866" />
+          <path d="M92 101 C98 88 116 88 122 101Z" fill="#8bcb8f" />
+        }
         @case ('disaster') {
           <g fill="#8ea3b0">
             <circle cx="62" cy="34" r="18" />
