@@ -11,9 +11,9 @@
   <app-player-strip [players]="game().players" [activeId]="game().activeId" [myId]="myId()" />
 </header>
 
-<app-board [game]="game()" (walking)="isWalking.set($event)" />
+<app-board [game]="game()" [sheetTop]="sheetTop()" (walking)="isWalking.set($event)" />
 
-<footer [inert]="game().isPaused">
+<footer #footer [inert]="game().isPaused">
   @if (!isWalking()) {
     <section class="panel sheet">
       @if (me().mustDiscard) {

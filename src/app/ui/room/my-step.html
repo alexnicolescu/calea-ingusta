@@ -86,6 +86,7 @@
       <app-trial-form [step]="step" (done)="done.emit($event)" />
     }
     @case ('choice') {
+      <app-life-card [eventId]="step.eventId" />
       <h2>{{ step.text }}</h2>
       @for (option of step.options; track $index) {
         <button

@@ -3,10 +3,12 @@ import {
   Component,
   computed,
   effect,
+  ElementRef,
   inject,
   input,
   output,
   signal,
+  viewChild,
 } from '@angular/core';
 import { TurnSignal } from '../../application/turn-signal';
 import { Command } from '../../domain/model/command';
@@ -75,7 +77,18 @@ export class GameTable {
     return hasEndured ? this.game().step.id : null;
   });
 
+  private readonly footer = viewChild.required<ElementRef<HTMLElement>>('footer');
+  protected readonly sheetTop = signal<number | null>(null);
+
   constructor() {
+    effect((onCleanup) => {
+      const footer = this.footer().nativeElement;
+      const observer = new ResizeObserver(() =>
+        this.sheetTop.set(footer.getBoundingClientRect().top),
+      );
+      observer.observe(footer);
+      onCleanup(() => observer.disconnect());
+    });
     const turnSignal = inject(TurnSignal);
     const turnKey = computed(() => this.me().step?.kind === 'roll' && this.game().step.id);
     effect(() => {

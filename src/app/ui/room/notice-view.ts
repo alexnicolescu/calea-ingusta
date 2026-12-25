@@ -1,15 +1,19 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { NoticeContent } from '../../domain/model/notice';
 import { LessonView } from '../shared/lesson-view';
+import { LifeCard } from './life/life-card';
 import { RollingDie } from '../shared/rolling-die';
 
 @Component({
   selector: 'app-notice',
-  imports: [LessonView, RollingDie],
+  imports: [LessonView, LifeCard, RollingDie],
   host: { '[class.after-die]': '!!notice().die' },
   template: `
     @if (notice().die; as die) {
       <app-rolling-die [side]="die" />
+    }
+    @if (notice().lifeEventId; as id) {
+      <app-life-card [eventId]="id" />
     }
     <h2 [class]="notice().tone">{{ notice().title }}</h2>
     <p>{{ notice().text }}</p>

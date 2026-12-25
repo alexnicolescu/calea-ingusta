@@ -10,6 +10,8 @@ export interface Notice {
   lesson?: Lesson;
   /** What the die showed, when it decided. */
   die?: number;
+  /** The life event it tells about. */
+  lifeEventId?: string;
 }
 
 export type NoticeContent = Omit<Notice, 'id'>;

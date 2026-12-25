@@ -3,6 +3,7 @@ import {
   Component,
   computed,
   effect,
+  ElementRef,
   inject,
   input,
   output,
@@ -23,6 +24,9 @@ import { layoutFor } from './board-layout';
 
 const ROLL_MILLISECONDS = 1500;
 const HOP_MILLISECONDS = 300;
+/** In pixels: its name below, and the pawn itself above the place where it stands. */
+const BELOW_PAWN = 30;
+const PAWN_HEIGHT = 62;
 const CHEER_MILLISECONDS = 2600;
 
 /** Pawns on the same square stand a little apart, in rows of this many. */
@@ -32,15 +36,19 @@ const PAWNS_IN_ROW = 4;
   selector: 'app-board',
   imports: [Decor, Pawn, RollingDie, SquareIcon],
   templateUrl: './board.html',
+  host: { '[class.lifted]': 'lift() > 0' },
   styleUrl: './board.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Board {
   readonly game = input.required<GameView>();
+  /** Where the sheet over the board begins, from the top of the window. */
+  readonly sheetTop = input<number | null>(null);
   /** Tells when a pawn starts and stops walking. */
   readonly walking = output<boolean>();
 
   private readonly preferences = inject(Preferences);
+  private readonly place: HTMLElement = inject(ElementRef).nativeElement;
   private readonly sounds = inject(Sounds);
 
   protected readonly colors = SQUARE_COLORS;
@@ -82,6 +90,21 @@ export class Board {
         order: Math.round(points[position].y + dy) + (isActive ? 1000 : 0),
       };
     });
+  });
+
+  /** How far the board moves up, so that the sheet does not cover the pawn on turn. */
+  protected readonly lift = computed(() => {
+    const sheetTop = this.sheetTop();
+    const active = this.pawns().find(({ isActive }) => isActive);
+    if (sheetTop === null || !active) return 0;
+    const place = this.place.getBoundingClientRect();
+    const { width, height } = this.layout();
+    const landHeight = Math.min(place.height, (place.width * height) / width);
+    const landTop = place.top + (place.height - landHeight) / 2;
+    const pawnAt = landTop + (active.top / 100) * landHeight;
+    const hidden = pawnAt + BELOW_PAWN - sheetTop;
+    const roomAbove = pawnAt - PAWN_HEIGHT - place.top;
+    return Math.max(0, Math.min(hidden, roomAbove));
   });
 
   constructor() {

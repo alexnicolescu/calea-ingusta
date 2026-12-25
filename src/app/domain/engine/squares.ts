@@ -49,6 +49,7 @@ export function startLifeEvent(game: GameContext, player: Player, event: LifeEve
     kind: 'notice',
     notice: {
       tone: summary.startsWith('−') ? 'bad' : 'info',
+      lifeEventId: event.id,
       title: event.title,
       text: summary ? `${text} (${summary})` : text,
     },

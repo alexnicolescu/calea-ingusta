@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { PrivateView } from '../../domain/model/views';
 import { StatusKind } from '../../domain/model/player';
+import { PointChange } from '../shared/point-change';
 import { CardList } from './card-list';
 
 const STATUS_NAMES: Record<StatusKind, string> = {
@@ -15,8 +16,9 @@ const STATUS_NAMES: Record<StatusKind, string> = {
 /** Points and cards stay covered: they are visible only while the finger holds the button. */
 @Component({
   selector: 'app-my-status',
-  imports: [CardList],
+  imports: [CardList, PointChange],
   template: `
+    <app-point-change [points]="me().points" [delay]="hasRolled() ? 1100 : 0" />
     @if (isOpen()) {
       <section class="panel" aria-label="Punctele și cărțile mele">
         <p class="points">
@@ -24,7 +26,7 @@ const STATUS_NAMES: Record<StatusKind, string> = {
         </p>
         <div class="meter" aria-hidden="true">
           @for (point of meter(); track $index) {
-            <span [class.full]="point"></span>
+            <span [class.full]="point.isFull" [class.new]="point.isNew"></span>
           }
         </div>
         @if (me().graveSin) {
@@ -44,11 +46,11 @@ const STATUS_NAMES: Record<StatusKind, string> = {
         type="button"
         class="button grow hold"
         (pointerdown)="open($event)"
-        (pointerup)="isOpen.set(false)"
-        (pointercancel)="isOpen.set(false)"
-        (lostpointercapture)="isOpen.set(false)"
+        (pointerup)="close()"
+        (pointercancel)="close()"
+        (lostpointercapture)="close()"
         (keydown.space)="isOpen.set(true)"
-        (keyup.space)="isOpen.set(false)"
+        (keyup.space)="close()"
         (contextmenu)="$event.preventDefault()"
       >
         Punctele și cărțile mele ({{ me().cards.length }})
@@ -94,6 +96,15 @@ const STATUS_NAMES: Record<StatusKind, string> = {
     .meter .full {
       background: #f0b429;
     }
+    .meter .new {
+      transform-origin: left;
+      animation: fill 0.5s 0.15s ease-out backwards;
+    }
+    @keyframes fill {
+      from {
+        transform: scaleX(0);
+      }
+    }
     .grave {
       color: var(--bad);
     }
@@ -122,9 +133,24 @@ export class MyStatus {
 
   protected readonly statusNames = STATUS_NAMES;
   protected readonly isOpen = signal(false);
+  /** What the die decided is told only after it has stopped. */
+  protected readonly hasRolled = computed(() => {
+    const step = this.me().step;
+    return step?.kind === 'notice' && !!step.notice.die;
+  });
+  /** When the player last looked; what came since then fills up before their eyes. */
+  private readonly pointsSeen = signal(0);
   protected readonly meter = computed(() =>
-    Array.from({ length: this.maxPoints() }, (_, index) => index < this.me().points),
+    Array.from({ length: this.maxPoints() }, (_, index) => ({
+      isFull: index < this.me().points,
+      isNew: index >= this.pointsSeen() && index < this.me().points,
+    })),
   );
+
+  protected close(): void {
+    if (this.isOpen()) this.pointsSeen.set(this.me().points);
+    this.isOpen.set(false);
+  }
 
   protected open(event: PointerEvent): void {
     (event.target as HTMLElement).setPointerCapture(event.pointerId);

@@ -3,6 +3,7 @@ import { Command } from '../../domain/model/command';
 import { GameView, PrivateView } from '../../domain/model/views';
 import { Countdown } from '../shared/countdown';
 import { EndAction } from './end-action';
+import { LifeCard } from './life/life-card';
 import { NoticeView } from './notice-view';
 import { PlayerPicker } from './player-picker';
 import { QuestionForm } from './question-form';
@@ -12,7 +13,16 @@ import { TrialForm } from './trial-form';
 /** What this player has to do now. Each kind of step has its own form. */
 @Component({
   selector: 'app-my-step',
-  imports: [Countdown, EndAction, NoticeView, PlayerPicker, QuestionForm, TradeForm, TrialForm],
+  imports: [
+    Countdown,
+    EndAction,
+    LifeCard,
+    NoticeView,
+    PlayerPicker,
+    QuestionForm,
+    TradeForm,
+    TrialForm,
+  ],
   templateUrl: './my-step.html',
   styles: `
     :host {
