@@ -34,7 +34,7 @@ export interface GameValues {
 }
 
 export const DEFAULT_VALUES: Readonly<GameValues> = {
-  startPoints: 6,
+  startPoints: 5,
   maxPoints: 10,
   pointsToEndure: 5,
   easyPoints: 1,

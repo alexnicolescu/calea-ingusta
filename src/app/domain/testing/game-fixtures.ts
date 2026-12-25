@@ -73,6 +73,7 @@ export function identities(count: number): PlayerIdentity[] {
   }));
 }
 
+/** Starts with a point more than needed at the end, whatever the default is. */
 export function newGame(
   engine: GameEngine,
   players = 3,
@@ -80,7 +81,12 @@ export function newGame(
 ): GameState {
   return engine.create({
     hostId: 'p1',
-    setup: { length: 'short', difficulty, boardSize: 24, values: { ...DEFAULT_VALUES } },
+    setup: {
+      length: 'short',
+      difficulty,
+      boardSize: 24,
+      values: { ...DEFAULT_VALUES, startPoints: 6 },
+    },
     players: identities(players),
   });
 }
