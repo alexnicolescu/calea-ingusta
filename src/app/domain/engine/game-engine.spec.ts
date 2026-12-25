@@ -446,6 +446,18 @@ describe('the end of a turn', () => {
     });
   });
 
+  it('is remembered in the journeys, which stay secret until the end', () => {
+    const game = { ...gameAt({ kind: 'endAction' }), queue: [] };
+    const after = play(engine, game, encourage(game));
+    const [helper, friend] = after.players;
+    expect(helper.journey.encouraged).toEqual([friend.id]);
+    expect(friend.journey.encouragedBy).toEqual([helper.id]);
+    expect(helper.journey.points).toEqual([6, 5]);
+    expect(privateViewOf(after, helper.id, SAMPLE_BANK).journey).toBeNull();
+    expect(privateViewOf(engine.finish(after), helper.id, SAMPLE_BANK).journey).not.toBeNull();
+    expect(JSON.stringify(publicViewOf(engine.finish(after)))).not.toContain('journey');
+  });
+
   describe('for somebody who is upset', () => {
     const upset = (values: Partial<Player> = {}) => {
       const game = { ...gameAt({ kind: 'endAction' }), queue: [] };

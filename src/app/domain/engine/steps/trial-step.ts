@@ -49,6 +49,7 @@ function endure(
   result: TrialAttempt,
 ): void {
   const gained = gainPoints(game, player, game.values.trialPoints);
+  player.journey.trialsEndured++;
   game.goTo({
     kind: 'notice',
     notice: {
@@ -69,6 +70,7 @@ function yieldToTrial(
 ): void {
   const roll = step.failedAttempt ? `${describe(step.failedAttempt, step.threshold)}. ` : '';
   const isGrave = step.level === 'grave';
+  player.journey.trialsYielded++;
   if (isGrave) {
     player.points = 0;
     player.graveSin = true;

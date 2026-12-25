@@ -57,6 +57,7 @@ function careForYourself(game: GameContext): void {
 function makePeace(game: GameContext, player: Player): void {
   if (!player.isUpset) return;
   player.isUpset = false;
+  player.journey.timesReconciled++;
   const gained = gainPoints(game, player, 1);
   game.notify(player, {
     tone: 'good',
@@ -117,6 +118,7 @@ function invite(game: GameContext, player: Player, target: Player): void {
 
 function giveAway(game: GameContext, player: Player, target: Player, card: CardType): void {
   if (!giveCard(game, player, target, card)) return;
+  player.journey.cardsGiven++;
   postponeCare(game, player);
   const giftPoints = game.roundEvent.rules.giftPoints ?? 0;
   if (giftPoints > 0) {

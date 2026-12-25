@@ -16,6 +16,7 @@ export function gradeRight(
 ): StepOf<'notice'> {
   const hasPlenty = player === game.active && player.points >= game.values.maxPoints;
   const points = gainPoints(game, player, reward.points);
+  player.journey.rightAnswers++;
   const gains: string[] = hasPlenty ? [] : [`+${points}`];
   if (reward.card && addCard(player, reward.card)) gains.push(CARDS[reward.card].name);
   if (
@@ -33,6 +34,7 @@ export function gradeRight(
   const partner = partnerId && game.player(partnerId);
   if (partner) {
     const gained = gainPoints(game, partner, reward.points);
+    partner.journey.rightAnswers++;
     game.notify(partner, {
       tone: 'good',
       title: CARDS.familyWorship.name,

@@ -33,6 +33,7 @@ export function resolveSquare(game: GameContext, player: Player): void {
 }
 
 export function startLifeEvent(game: GameContext, player: Player, event: LifeEvent): void {
+  player.journey.lifeEventIds.push(event.id);
   const text = textFor(event.text, player.pawn.sex);
   if (event.options) {
     const options = event.options.map(({ label, requiredCard }) => ({

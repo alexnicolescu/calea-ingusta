@@ -56,6 +56,7 @@ export function continueTurn(game: GameContext): void {
 export function endTurn(game: GameContext): void {
   const { state } = game;
   ageStatuses(game.active);
+  game.active.journey.points.push(game.active.points);
   game.active.hasPlenty = false;
   if (state.activeIndex < state.players.length - 1) {
     state.activeIndex++;
@@ -70,6 +71,7 @@ export function endTurn(game: GameContext): void {
 export function finishGame(game: GameContext): void {
   for (const player of game.state.players) {
     if (player.isUpset) losePoints(player, game.values.upsetPoints);
+    if (player.points !== player.journey.points.at(-1)) player.journey.points.push(player.points);
   }
   game.state.phase = 'finished';
   game.state.isPaused = false;

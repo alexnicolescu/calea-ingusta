@@ -43,6 +43,10 @@
       }
     </section>
 
+    @if (me.journey; as journey) {
+      <app-story class="panel" [journey]="journey" [game]="game()" />
+    }
+
     @if (me.missed.length) {
       <section class="stack">
         <h2>Ce mai am de învățat</h2>

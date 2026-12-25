@@ -1,3 +1,4 @@
+import { Journey } from './journey';
 import { CardType } from './card';
 import { ClosedQuestion, Dispute, GameSetup, GameState, RoomSetup } from './game-state';
 import { Notice } from './notice';
@@ -55,10 +56,10 @@ export interface GameView {
 
 export type PublicView = LobbyView | GameView;
 
-/** What only one player sees. */
 /** Care for oneself, or help for somebody else. */
 export type Duty = 'care' | 'help';
 
+/** What only one player sees. */
 export interface PrivateView {
   points: number;
   graveSin: boolean;
@@ -76,6 +77,8 @@ export interface PrivateView {
   hasAnswered: boolean;
   /** Only at the end: the questions to learn from. */
   missed: Lesson[];
+  /** Only at the end. */
+  journey: Journey | null;
   /** Only for the host. */
   dispute: (Dispute & { playerName: string; rightAnswer: string }) | null;
 }

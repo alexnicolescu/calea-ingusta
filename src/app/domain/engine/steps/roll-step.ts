@@ -41,6 +41,7 @@ function acceptEldersHelp(game: GameContext): void {
   takeCard(player, 'elders');
   const hadGraveSin = player.graveSin;
   player.graveSin = false;
+  player.journey.helpFromElders++;
   player.turnsWithoutCare = 0;
   removeStatus(player, 'discouraged');
   const gained = gainPoints(game, player, game.values.eldersPoints);

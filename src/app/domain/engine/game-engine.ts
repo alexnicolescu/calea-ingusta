@@ -1,3 +1,4 @@
+import { newJourney } from '../model/journey';
 import { roundRange } from '../content/game-lengths';
 import { PlayerCommand } from '../model/command';
 import { GameState, NewGame } from '../model/game-state';
@@ -108,6 +109,7 @@ export class GameEngine {
       studyStreak: 0,
       asksForHelp: false,
       missedQuestionIds: [],
+      journey: newJourney(values.startPoints),
       inbox: [],
       pointsRevealed: false,
     };

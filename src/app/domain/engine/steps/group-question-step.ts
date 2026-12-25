@@ -29,7 +29,8 @@ function finish(game: GameContext, step: StepOf<'groupQuestion'>): void {
   for (const player of game.state.players) {
     const answer = step.answers[player.id];
     const isRight = answer !== undefined && isCorrect(question, answer);
-    if (!isRight) rememberMissed(game, player, question.id);
+    if (isRight) player.journey.rightAnswers++;
+    else rememberMissed(game, player, question.id);
     game.notify(player, {
       tone: isRight ? 'good' : 'info',
       title: isRight ? 'Corect!' : 'Nu este corect',

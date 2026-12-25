@@ -11,11 +11,12 @@ import { Sounds } from '../../application/sounds';
 import { GameView, PrivateView } from '../../domain/model/views';
 import { LessonView } from '../shared/lesson-view';
 import { Pawn } from '../shared/pawn/pawn';
+import { Story } from './story/story';
 import { Throne } from './throne';
 
 @Component({
   selector: 'app-finale',
-  imports: [LessonView, Pawn, Throne],
+  imports: [LessonView, Pawn, Story, Throne],
   templateUrl: './finale.html',
   styleUrl: './finale.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

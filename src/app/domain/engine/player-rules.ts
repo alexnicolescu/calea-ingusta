@@ -102,6 +102,8 @@ export function encourage(
   { title, deed } = { title: 'Încurajare', deed: 'te-a încurajat' },
 ): void {
   helper.turnsWithoutHelping = 0;
+  helper.journey.encouraged.push(target.id);
+  target.journey.encouragedBy.push(helper.id);
   removeStatus(target, 'discouraged');
   const gained = gainPoints(game, target, 1);
   target.asksForHelp = false;

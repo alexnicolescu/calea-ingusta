@@ -1,4 +1,5 @@
 import { CardType } from './card';
+import { Journey } from './journey';
 import { Notice } from './notice';
 import { PawnLook } from './pawn';
 
@@ -58,6 +59,7 @@ export interface Player extends PlayerIdentity {
   studyStreak: number;
   asksForHelp: boolean;
   missedQuestionIds: string[];
+  journey: Journey;
   inbox: Notice[];
   pointsRevealed: boolean;
 }
