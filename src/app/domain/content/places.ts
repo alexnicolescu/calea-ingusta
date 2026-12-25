@@ -25,7 +25,7 @@ export const PLACES: Record<MapId, MapPlace[]> = {
     { name: 'Beer-Șeba', x: 99, y: 267 },
     { name: 'Gaza', x: 69, y: 239 },
     { name: 'Marea Moartă', x: 163, y: 239 },
-    { name: 'Marea Galileii', x: 172, y: 98 },
+    { name: 'Marea Galileei', x: 172, y: 98 },
     { name: 'Muntele Nebo', x: 185, y: 210 },
     { name: 'Gat', x: 105, y: 217 },
     { name: 'Nain', x: 150, y: 117 },
