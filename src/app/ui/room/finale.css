@@ -1,6 +1,6 @@
 :host {
   display: block;
-  background: linear-gradient(#e2a74a, var(--paper) 480px);
+  background: linear-gradient(#fff1d2, var(--paper) 480px);
 }
 app-throne {
   max-width: 480px;

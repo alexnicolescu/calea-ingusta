@@ -1,12 +1,6 @@
+import { acceptEldersHelp } from '../card-play';
 import { maybeTurnRound, movePlayer } from '../movement';
-import {
-  canAskElders,
-  gainPoints,
-  hasStatus,
-  mustDiscard,
-  removeStatus,
-  takeCard,
-} from '../player-rules';
+import { hasStatus, mustDiscard } from '../player-rules';
 import { rollDie } from '../random';
 import { resolveSquare } from '../squares';
 import { continueTurn, endTurn } from '../turn-flow';
@@ -17,7 +11,7 @@ const LONGEST_MOVE_WITH_COLD = 3;
 
 export const rollStep: StepHandler<'roll'> = {
   handle(game, _step, player, command) {
-    if (command.type === 'useCard' && command.card === 'elders') acceptEldersHelp(game);
+    if (command.type === 'useCard' && command.card === 'elders') askElders(game);
     if (command.type === 'roll' && !mustDiscard(game, player)) rollAndMove(game);
   },
   onTimeout: endTurn,
@@ -35,24 +29,7 @@ function rollAndMove(game: GameContext): void {
 }
 
 /** Takes the whole turn. */
-function acceptEldersHelp(game: GameContext): void {
-  const player = game.active;
-  if (!canAskElders(game, player)) return;
-  takeCard(player, 'elders');
-  const hadGraveSin = player.graveSin;
-  player.graveSin = false;
-  player.journey.helpFromElders++;
-  player.turnsWithoutCare = 0;
-  removeStatus(player, 'discouraged');
-  const gained = gainPoints(game, player, game.values.eldersPoints);
-  game.goTo({
-    kind: 'notice',
-    notice: {
-      tone: 'good',
-      title: 'Ajutorul bătrânilor',
-      text: hadGraveSin
-        ? `Bătrânii te-au ajutat cu blândețe să-ți refaci prietenia cu Iehova. Reiei drumul de la ${player.points} puncte.`
-        : `Bătrânii te-au ascultat și te-au întărit cu gânduri din Biblie (+${gained}).`,
-    },
-  });
+function askElders(game: GameContext): void {
+  const notice = acceptEldersHelp(game, game.active);
+  if (notice) game.goTo({ kind: 'notice', notice });
 }

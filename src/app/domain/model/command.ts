@@ -1,4 +1,4 @@
-import { CardType } from './card';
+import { CardType, GatheringCard } from './card';
 import { Answer } from './question';
 
 /** Everything a player can ask the game to do. */
@@ -15,8 +15,8 @@ export type Command =
   /** With somebody who hurt the player. */
   | { type: 'makePeace' }
   | { type: 'encourage'; playerId: string }
-  /** With the hospitality card. */
-  | { type: 'invite'; playerId: string }
+  /** To be strengthened together with them. */
+  | { type: 'gather'; card: GatheringCard; playerIds: string[] }
   /** With the family worship card. */
   | { type: 'answerTogether'; playerId: string }
   | { type: 'gift'; playerId: string; card: CardType }

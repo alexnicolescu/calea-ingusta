@@ -1,6 +1,7 @@
 import { GameState } from '../model/game-state';
 import { Player } from '../model/player';
 import { GameView, Outcome, PrivateView, PublicStep } from '../model/views';
+import { cardsUsableNow } from './card-play';
 import { GameContext } from './game-context';
 import { canAskElders, costToEncourage, dutyOf, mustDiscard } from './player-rules';
 import { QuestionBank } from './question-bank';
@@ -57,6 +58,7 @@ export function privateViewOf(
     encouragementCost: costToEncourage(game, player),
     duty: dutyOf(game, player),
     mustDiscard: mustDiscard(game, player),
+    usableNow: cardsUsableNow(game, player),
     inbox: player.inbox,
     step: isPlaying && isStepFor(game, player) ? withoutOtherAnswers(step) : null,
     hasAnswered: step.kind === 'groupQuestion' && playerId in step.answers,

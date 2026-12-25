@@ -1,6 +1,20 @@
 export type Sex = 'brother' | 'sister';
 export type HairStyle =
-  'short' | 'parted' | 'wavy' | 'curly' | 'balding' | 'long' | 'bob' | 'bun' | 'ponytail' | 'braid';
+  | 'short'
+  | 'parted'
+  | 'wavy'
+  | 'curly'
+  | 'balding'
+  | 'long'
+  | 'bob'
+  | 'bun'
+  | 'ponytail'
+  | 'braid'
+  | 'cropped'
+  | 'swept'
+  | 'fringed'
+  | 'waves'
+  | 'pigtails';
 /** The usual face; joy and sadness come from the game. */
 export type Face = 'smile' | 'joyful' | 'grin' | 'wink' | 'serene' | 'curious' | 'shy';
 export type HairPiece = 'none' | 'band' | 'bow' | 'flower';

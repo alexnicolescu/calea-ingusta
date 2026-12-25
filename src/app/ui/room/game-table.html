@@ -17,12 +17,11 @@
   @if (!isWalking()) {
     <section class="panel sheet">
       @if (me().mustDiscard) {
-        <h2>Ai prea multe cărți</h2>
-        <p>Alege la care renunți:</p>
-        <app-card-list
+        <app-extra-card
           [cards]="me().cards"
-          [selectable]="true"
-          (picked)="command.emit({ type: 'discard', card: $event })"
+          [usable]="me().usableNow"
+          [others]="others()"
+          (done)="command.emit($event)"
         />
       } @else if (isMyMove()) {
         @for (stepId of [game().step.id]; track stepId) {

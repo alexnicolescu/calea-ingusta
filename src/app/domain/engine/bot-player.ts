@@ -1,4 +1,5 @@
-import { isTransferable } from '../model/card';
+import { MOST_GUESTS } from '../content/cards';
+import { GatheringCard, isTransferable } from '../model/card';
 import { Command } from '../model/command';
 import { GameState } from '../model/game-state';
 import { Player } from '../model/player';
@@ -8,7 +9,7 @@ import { solutionOf } from './answer-checker';
 import { GameContext } from './game-context';
 import { canAskElders, costToEncourage, dutyOf, mustDiscard } from './player-rules';
 import { QuestionBank } from './question-bank';
-import { pick, Random, systemRandom } from './random';
+import { pick, Random, shuffle, systemRandom } from './random';
 import { isStepFor } from './steps/step-registry';
 
 const CHANCE_TO_KNOW: Record<QuestionLevel, number> = { easy: 0.85, medium: 0.6, hard: 0.4 };
@@ -54,7 +55,10 @@ const DECISIONS: { [K in StepKind]: Decision<K> } = {
     const duty = dutyOf(game, bot);
     if (duty === 'care') return { type: 'care' };
     const friend = whomToHelp(game, bot);
-    if (bot.cards.includes('hospitality')) return { type: 'invite', playerId: friend.id };
+    const card = (['broadcasting', 'hospitality'] as const).find((type) =>
+      bot.cards.includes(type),
+    );
+    if (card) return { type: 'gather', card, playerIds: guestsOf(game, bot, card, friend) };
     return duty === 'help' ||
       costToEncourage(game, bot) === 0 ||
       (canAffordToEncourage(game, bot) && wantsToEncourage(game, friend))
@@ -108,6 +112,11 @@ function whomToHelp(game: GameContext, bot: Player): Player {
   const others = game.state.players.filter(({ id }) => id !== bot.id);
   const asking = others.filter(({ asksForHelp }) => asksForHelp);
   return pick(game.random, asking.length > 0 ? asking : others);
+}
+
+function guestsOf(game: GameContext, bot: Player, card: GatheringCard, friend: Player): string[] {
+  const others = game.state.players.filter((player) => player !== bot && player !== friend);
+  return [friend, ...shuffle(game.random, others)].slice(0, MOST_GUESTS[card]).map(({ id }) => id);
 }
 
 function canAffordToEncourage(game: GameContext, bot: Player): boolean {

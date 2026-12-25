@@ -37,6 +37,9 @@ type Choice<T> = [value: T, label: string];
 const HAIR_STYLES: Record<Sex, Choice<HairStyle>[]> = {
   brother: [
     ['short', 'Scurt'],
+    ['cropped', 'Foarte scurt'],
+    ['swept', 'Pe spate'],
+    ['fringed', 'Breton'],
     ['parted', 'Cărare'],
     ['wavy', 'Ondulat'],
     ['curly', 'Creț'],
@@ -44,9 +47,12 @@ const HAIR_STYLES: Record<Sex, Choice<HairStyle>[]> = {
   ],
   sister: [
     ['long', 'Lung'],
+    ['waves', 'Lung, ondulat'],
+    ['fringed', 'Breton'],
     ['bob', 'Scurt'],
     ['bun', 'Coc'],
     ['ponytail', 'Coadă'],
+    ['pigtails', 'Codițe'],
     ['braid', 'Împletit'],
     ['curly', 'Creț'],
   ],

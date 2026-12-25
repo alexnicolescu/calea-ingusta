@@ -6,6 +6,7 @@ import { CardPicture } from '../shared/card-picture';
 /** Cards to look at or, when "selectable", to choose from. */
 @Component({
   selector: 'app-card-list',
+  host: { '[class.many]': 'cards().length > 3' },
   imports: [CardPicture],
   template: `
     @for (card of cards(); track $index) {
@@ -46,6 +47,18 @@ import { CardPicture } from '../shared/card-picture';
       text-align: center;
       animation: deal 0.35s ease-out backwards;
     }
+    /* Two in a row, lower, because four next to each other are too narrow for their names. */
+    :host(.many) {
+      flex-wrap: wrap;
+    }
+    :host(.many) .card {
+      flex: 0 1 calc(50% - 4px);
+      min-height: 0;
+    }
+    :host(.many) app-card-picture {
+      align-self: center;
+      width: 72px;
+    }
     .card:nth-child(2) {
       animation-delay: 0.07s;
     }
@@ -84,6 +97,9 @@ import { CardPicture } from '../shared/card-picture';
     }
     .hospitality {
       background: #a04f1d;
+    }
+    .broadcasting {
+      background: #34508f;
     }
     .familyWorship {
       background: #4b7030;

@@ -1,12 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { CARDS } from '../../domain/content/cards';
-import { CardType, isTransferable } from '../../domain/model/card';
+import { CardType, GatheringCard, isTransferable } from '../../domain/model/card';
 import { Command } from '../../domain/model/command';
 import { Duty, PublicPlayer } from '../../domain/model/views';
 import { CardList } from './card-list';
+import { GatherForm } from './gather-form';
 import { PlayerPicker } from './player-picker';
 
-type Plan = 'encourage' | 'invite' | 'gift' | 'trade';
+type Plan = 'encourage' | GatheringCard | 'gift' | 'trade';
 
 const WARNINGS: Record<Duty, string> = {
   care: 'Nu te-ai mai îngrijit de tine de câteva mutări. Dacă amâni din nou, spiritualitatea ta scade.',
@@ -16,7 +17,7 @@ const WARNINGS: Record<Duty, string> = {
 /** The one thing a player does at the end of a turn. */
 @Component({
   selector: 'app-end-action',
-  imports: [CardList, PlayerPicker],
+  imports: [CardList, GatherForm, PlayerPicker],
   template: `
     @if (!plan()) {
       <h2>Ce faci la sfârșitul mutării?</h2>
@@ -45,8 +46,13 @@ const WARNINGS: Record<Duty, string> = {
         Încurajez pe cineva ({{ cost() ? 'mă costă ' + cost() : 'nu mă costă nimic' }})
       </button>
       @if (cards().includes('hospitality')) {
-        <button type="button" class="button" (click)="plan.set('invite')">
+        <button type="button" class="button" (click)="plan.set('hospitality')">
           Invit pe cineva în vizită (Ospitalitate)
+        </button>
+      }
+      @if (cards().includes('broadcasting')) {
+        <button type="button" class="button" (click)="plan.set('broadcasting')">
+          Ne uităm împreună (Broadcasting cu grupa)
         </button>
       }
       <button
@@ -66,7 +72,9 @@ const WARNINGS: Record<Duty, string> = {
         Propun un schimb de cărți
       </button>
     } @else {
-      @if (needsCard()) {
+      @if (gathering(); as card) {
+        <app-gather-form [card]="card" [others]="others()" (done)="done.emit($event)" />
+      } @else if (needsCard()) {
         <h2>{{ plan() === 'gift' ? 'Ce carte dăruiești?' : 'Ce carte oferi la schimb?' }}</h2>
         <app-card-list [cards]="transferable()" [selectable]="true" (picked)="card.set($event)" />
       } @else {
@@ -104,18 +112,22 @@ export class EndAction {
   protected readonly needsCard = computed(() =>
     this.plan() === 'gift' || this.plan() === 'trade' ? !this.card() : false,
   );
+  protected readonly gathering = computed(() => {
+    const plan = this.plan();
+    return plan === 'hospitality' || plan === 'broadcasting' ? plan : null;
+  });
   protected readonly question = computed(() => {
     const card = this.card();
-    if (!card) return this.plan() === 'invite' ? 'Pe cine inviți?' : 'Pe cine încurajezi?';
+    if (!card) return 'Pe cine încurajezi?';
     return `Cui ${this.plan() === 'gift' ? 'dăruiești' : 'propui schimbul pentru'} cartea ${CARDS[card].name}?`;
   });
 
   protected finish(playerId: string): void {
     const card = this.card();
     const plan = this.plan();
-    if (plan === 'encourage' || plan === 'invite') this.done.emit({ type: plan, playerId });
+    if (plan === 'encourage') this.done.emit({ type: 'encourage', playerId });
     else if (card) {
-      this.done.emit({ type: this.plan() === 'gift' ? 'gift' : 'offerTrade', playerId, card });
+      this.done.emit({ type: plan === 'gift' ? 'gift' : 'offerTrade', playerId, card });
     }
   }
 

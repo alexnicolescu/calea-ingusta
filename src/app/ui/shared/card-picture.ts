@@ -66,6 +66,21 @@ import { CardType } from '../../domain/model/card';
           <path d="M73 42 l3 -3 M80 41 l3 -3" class="line" stroke="#fff3d9" />
           <path d="M6 50 H94 V56 H6Z" fill="#7a4f35" />
         }
+        @case ('broadcasting') {
+          <path d="M18 4 H82 V40 H18Z" fill="#14324a" />
+          <path d="M22 8 H78 V36 H22Z" fill="#bfe6f2" />
+          <circle cx="50" cy="19" r="6" fill="#f3c9a5" />
+          <path d="M38 36 C38 24 62 24 62 36Z" fill="#c93f23" />
+          <g fill="#6b4630">
+            <circle cx="20" cy="46" r="7" />
+            <circle cx="40" cy="48" r="7" />
+            <circle cx="60" cy="48" r="7" />
+            <circle cx="80" cy="46" r="7" />
+          </g>
+          <path d="M9 62 C9 50 31 50 31 62Z M69 62 C69 50 91 50 91 62Z" fill="#ffd866" />
+          <path d="M29 62 C29 52 51 52 51 62Z" fill="#8bcb8f" />
+          <path d="M49 62 C49 52 71 52 71 62Z" fill="#fffdf6" />
+        }
         @case ('familyWorship') {
           <path d="M8 30 L50 4 L92 30Z" fill="#c9674a" />
           <path d="M16 28 H84 V62 H16Z" fill="#fff3d9" />

@@ -7,7 +7,12 @@ import { Pawn } from '../shared/pawn/pawn';
   imports: [Pawn],
   template: `
     @for (player of players(); track player.id) {
-      <button type="button" class="button" (click)="picked.emit(player.id)">
+      <button
+        type="button"
+        class="button"
+        [attr.aria-pressed]="selected()?.includes(player.id) ?? null"
+        (click)="picked.emit(player.id)"
+      >
         <app-pawn class="still" [look]="player.pawn" label="" />
         {{ player.name }}
         @if (player.asksForHelp) {
@@ -41,5 +46,7 @@ import { Pawn } from '../shared/pawn/pawn';
 })
 export class PlayerPicker {
   readonly players = input.required<PublicPlayer[]>();
+  /** Only when several may be chosen. */
+  readonly selected = input<string[]>();
   readonly picked = output<string>();
 }

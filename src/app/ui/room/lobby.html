@@ -1,5 +1,7 @@
 <header>
-  <p class="soft">Intrați pe {{ address }} cu acest cod</p>
+  <p class="soft">
+    Scanați codul cu camera telefonului sau intrați pe {{ address }} cu codul de mai jos
+  </p>
   <p class="code" aria-label="Codul camerei">{{ code() }}</p>
   <app-qr-code [text]="url()" label="Cod QR pentru intrarea în cameră" />
   @if (canShare) {

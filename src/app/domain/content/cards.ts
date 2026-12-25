@@ -1,4 +1,4 @@
-import { CardType } from '../model/card';
+import { CardType, GatheringCard } from '../model/card';
 
 export interface CardInfo {
   name: string;
@@ -31,6 +31,13 @@ export const CARDS: Record<CardType, CardInfo> = {
     name: 'Închinare în familie',
     description: 'Răspunzi la o întrebare împreună cu cineva și câștigați amândoi.',
   },
+  broadcasting: {
+    name: 'Broadcasting cu grupa',
+    description: 'La sfârșitul mutării te uiți cu până la 3 jucători și primiți toți câte 1 punct.',
+  },
 };
 
 export const CARD_TYPES = Object.keys(CARDS) as CardType[];
+
+/** How many others each of these cards brings together with the player, at most. */
+export const MOST_GUESTS: Record<GatheringCard, number> = { hospitality: 1, broadcasting: 3 };

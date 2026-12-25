@@ -15,7 +15,7 @@ import { Command } from '../../domain/model/command';
 import { GameView, PrivateView } from '../../domain/model/views';
 import { Confetti } from '../shared/confetti';
 import { Board } from './board';
-import { CardList } from './card-list';
+import { ExtraCard } from './extra-card';
 import { Inbox } from './inbox';
 import { MyStatus } from './my-status';
 import { MyStep } from './my-step';
@@ -32,8 +32,8 @@ import { TurnCaption } from './turn-caption';
   selector: 'app-game-table',
   imports: [
     Board,
-    CardList,
     Confetti,
+    ExtraCard,
     Inbox,
     MyStatus,
     MyStep,
@@ -66,6 +66,9 @@ export class GameTable {
   protected readonly season = computed(() => seasonOf(this.game()));
   protected readonly isMyMove = computed(() => this.me().step !== null);
   protected readonly hasQuestion = computed(() => !!this.game().step.question);
+  protected readonly others = computed(() =>
+    this.game().players.filter(({ id }) => id !== this.myId()),
+  );
   protected readonly myself = computed(() =>
     this.game().players.find(({ id }) => id === this.myId()),
   );

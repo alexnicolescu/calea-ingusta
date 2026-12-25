@@ -72,6 +72,8 @@ export interface PrivateView {
   /** What the player has to do at the end of this turn in order not to grow weaker. */
   duty: Duty | null;
   mustDiscard: boolean;
+  /** Cards that may be used at once instead of being thrown away. */
+  usableNow: CardType[];
   inbox: Notice[];
   /** The current step, when it is this player's to handle. */
   step: Step | null;

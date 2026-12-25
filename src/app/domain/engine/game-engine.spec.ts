@@ -1,3 +1,4 @@
+import { CardType } from '../model/card';
 import { Command } from '../model/command';
 import { Player } from '../model/player';
 import { GameState } from '../model/game-state';
@@ -475,14 +476,26 @@ describe('the end of a turn', () => {
   it('strengthens both with hospitality', () => {
     const game = { ...gameAt({ kind: 'endAction' }), queue: [] };
     Object.assign(game.players[0], { cards: ['hospitality'], turnsWithoutHelping: 3 });
-    const [host, guest] = play(engine, game, {
-      type: 'invite',
-      playerId: game.players[1].id,
-    }).players;
+    const invite: Command = {
+      type: 'gather',
+      card: 'hospitality',
+      playerIds: game.players.map(({ id }) => id),
+    };
+    const [host, guest, other] = play(engine, game, invite).players;
     expect(host).toMatchObject({ points: 7, cards: [], turnsWithoutHelping: 0 });
     expect(guest.points).toBe(7);
+    expect(other.points).toBe(6);
     game.players[0].cards = [];
-    expect(play(engine, game, { type: 'invite', playerId: game.players[1].id })).toEqual(game);
+    expect(play(engine, game, invite)).toEqual(game);
+  });
+
+  it('strengthens the whole group with broadcasting', () => {
+    const game = { ...gameAt({ kind: 'endAction' }), queue: [] };
+    game.players[0].cards = ['broadcasting'];
+    const playerIds = game.players.slice(1).map(({ id }) => id);
+    const state = play(engine, game, { type: 'gather', card: 'broadcasting', playerIds });
+    expect(state.players.map(({ points }) => points)).toEqual(game.players.map(() => 7));
+    expect(state.activeIndex).toBe(1);
   });
 
   it('trades a card for a card only when the partner agrees', () => {
@@ -508,5 +521,40 @@ describe('the end of a turn', () => {
     game.players[0].cards = ['friend'];
     const gift: Command = { type: 'gift', playerId: game.players[1].id, card: 'friend' };
     expect(play(engine, game, gift)).toEqual(game);
+  });
+});
+
+describe('one card too many', () => {
+  function withTooMany(...cards: CardType[]) {
+    const game = newGame(engine);
+    for (const player of game.players) player.points = 6;
+    game.players[1].cards = cards;
+    return game;
+  }
+
+  it('may be used at once, even when it is not the turn of its owner', () => {
+    const game = withTooMany('hospitality', 'study', 'prayer', 'prayer');
+    const [guest, owner] = game.players;
+    expect(privateViewOf(game, owner.id, SAMPLE_BANK).usableNow).toEqual(['hospitality']);
+    const invite: Command = { type: 'gather', card: 'hospitality', playerIds: [guest.id] };
+    const state = play(engine, game, invite, owner.id);
+    expect(state.players.map(({ points }) => points)).toEqual([7, 7, 6]);
+    expect(state.players[1].cards).toEqual(['study', 'prayer', 'prayer']);
+    expect(state.stepId).toBe(game.stepId);
+    expect(play(engine, state, invite, owner.id)).toEqual(state);
+  });
+
+  it('brings the help of the elders only to those who need it', () => {
+    const game = withTooMany('elders', 'study', 'prayer', 'prayer');
+    const owner = game.players[1];
+    const askElders: Command = { type: 'useCard', card: 'elders' };
+    expect(play(engine, game, askElders, owner.id).players[1]).toEqual(owner);
+    owner.graveSin = true;
+    owner.points = 0;
+    expect(play(engine, game, askElders, owner.id).players[1]).toMatchObject({
+      graveSin: false,
+      points: 2,
+      cards: ['study', 'prayer', 'prayer'],
+    });
   });
 });

@@ -100,7 +100,8 @@ export const RULES_SLIDES: RulesSlide[] = [
       ['Prieten:', '+1 la zar, după ce ai încurajat'],
       ['Închinare în familie:', 'răspunzi cu cineva și câștigați amândoi'],
       ['Ospitalitate:', 'inviți pe cineva și primiți amândoi +1'],
-      ['În mână:', `cel mult ${VALUES.maxCards} cărți`],
+      ['Broadcasting cu grupa:', 'inviți până la 3 și primiți toți +1'],
+      ['În mână:', `cel mult ${VALUES.maxCards} cărți; una în plus o folosești sau renunți la ea`],
     ],
   },
   {

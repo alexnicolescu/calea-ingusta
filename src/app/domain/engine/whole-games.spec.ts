@@ -19,7 +19,11 @@ function randomCommand(state: GameState, playerId: string, random: Random): Comm
   const others = state.players.filter(({ id }) => id !== playerId);
   const card = pick(random, ['elders', 'prayer', 'study', 'friend'] as const);
   if (player.cards.length > state.setup.values.maxCards) {
-    return { type: 'discard', card: pick(random, player.cards) };
+    return pick<Command>(random, [
+      { type: 'discard', card: pick(random, player.cards) },
+      { type: 'useCard', card: 'elders' },
+      { type: 'gather', card: 'hospitality', playerIds: [pick(random, others).id] },
+    ]);
   }
   switch (step.kind) {
     case 'roll':
@@ -47,6 +51,7 @@ function randomCommand(state: GameState, playerId: string, random: Random): Comm
         { type: 'care' },
         { type: 'makePeace' },
         { type: 'encourage', playerId: pick(random, others).id },
+        { type: 'gather', card: 'broadcasting', playerIds: others.map(({ id }) => id) },
         { type: 'gift', playerId: pick(random, others).id, card },
         { type: 'offerTrade', playerId: pick(random, others).id, card },
       ]);

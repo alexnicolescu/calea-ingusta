@@ -1,5 +1,6 @@
 import { CardType, isTransferable } from '../../model/card';
 import { Player } from '../../model/player';
+import { gather } from '../card-play';
 import { GameContext } from '../game-context';
 import {
   addCard,
@@ -9,7 +10,6 @@ import {
   gainPoints,
   giveCard,
   losePoints,
-  takeCard,
 } from '../player-rules';
 import { continueTurn } from '../turn-flow';
 import { StepHandler } from './step-handler';
@@ -27,8 +27,9 @@ export const endActionStep: StepHandler<'endAction'> = {
         return withTarget(game, command.playerId, (target) =>
           encourageAtOwnCost(game, player, target),
         );
-      case 'invite':
-        return withTarget(game, command.playerId, (target) => invite(game, player, target));
+      case 'gather':
+        if (gather(game, player, command.card, command.playerIds)) continueTurn(game);
+        return;
       case 'gift':
         return withTarget(game, command.playerId, (target) =>
           giveAway(game, player, target, command.card),
@@ -100,19 +101,6 @@ function encourageAtOwnCost(game: GameContext, player: Player, target: Player): 
   postponeCare(game, player, cost);
   encourage(game, player, target);
   addCard(player, 'friend');
-  continueTurn(game);
-}
-
-/** Strengthens both, so it is neither a loss for the host nor time taken from themselves. */
-function invite(game: GameContext, player: Player, target: Player): void {
-  if (!takeCard(player, 'hospitality')) return;
-  const gained = gainPoints(game, player, 1);
-  encourage(game, player, target, { title: 'Ospitalitate', deed: 'te-a invitat în vizită' });
-  game.notify(player, {
-    tone: 'good',
-    title: 'Ospitalitate',
-    text: `Tu și ${target.name} v-ați întărit unul pe altul${gained ? ` (+${gained})` : ''}.`,
-  });
   continueTurn(game);
 }
 
