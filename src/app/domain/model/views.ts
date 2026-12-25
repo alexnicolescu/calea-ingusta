@@ -62,6 +62,7 @@ export type Duty = 'care' | 'help';
 export interface PrivateView {
   points: number;
   graveSin: boolean;
+  isUpset: boolean;
   canAskElders: boolean;
   cards: CardType[];
   statuses: Status[];

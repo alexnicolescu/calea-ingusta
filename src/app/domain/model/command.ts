@@ -10,6 +10,8 @@ export type Command =
   | { type: 'choose'; option: number }
   | { type: 'pickPlayer'; playerId: string }
   | { type: 'care' }
+  /** With somebody who hurt the player. */
+  | { type: 'makePeace' }
   | { type: 'encourage'; playerId: string }
   /** With the hospitality card. */
   | { type: 'invite'; playerId: string }

@@ -38,6 +38,7 @@ const FIELDS: ValueField[] = [
   field('laterEncouragementCost', 'Costul de la a treia încolo', 0, 5),
   field('turnsWithoutCare', '−1 după atâtea mutări în care uiți de tine (0 = niciodată)', 0, 10),
   field('turnsWithoutHelping', '−1 după atâtea mutări doar pentru tine (0 = niciodată)', 0, 10),
+  field('upsetPoints', 'Puncte pierdute la final dacă nu te-ai împăcat', 0, 10),
   field('maxCards', 'Cărți în mână', 1, 6),
 ];
 

@@ -12,6 +12,7 @@ import {
   losePoints,
   takeCard,
 } from './player-rules';
+import { askEverybody } from './quiz';
 import { startTrial } from './trials';
 
 type EffectOf<T extends Effect['type']> = Extract<Effect, { type: T }>;
@@ -37,6 +38,10 @@ const EFFECT_RULES: { [T in Effect['type']]: EffectRule<T> } = {
     takeCard(player, card);
   },
   status: (_game, player, { status, turns }) => addStatus(player, status, turns),
+  upset: (_game, player) => {
+    player.isUpset = true;
+  },
+  questionForAll: (game) => askEverybody(game),
   trial: (game, player, { level }) => startTrial(game, player, level),
   move: (game, player, { steps }) => movePlayer(game, player, steps),
   moveToNearest: (game, player, { square }) =>

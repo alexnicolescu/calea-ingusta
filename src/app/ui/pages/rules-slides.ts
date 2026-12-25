@@ -64,7 +64,7 @@ export const RULES_SLIDES: RulesSlide[] = [
       ['preaching', 'Predicare'],
       ['encouragement', 'Încurajezi gratuit'],
       ['trial', 'Încercare'],
-      ['surprise', 'Surpriză'],
+      ['surprise', 'Din viața ta'],
       ['free', 'Liberă'],
     ],
   },
@@ -121,6 +121,6 @@ export const RULES_SLIDES: RulesSlide[] = [
     presenter: 'sister',
     mood: 'happy',
     title: 'Încă ceva',
-    text: 'Uneori o tură aduce un eveniment: îl vezi sus. Dacă ești slab, apasă „Cer ajutor”, ca să știe și ceilalți. Mult succes!',
+    text: 'Uneori o tură aduce un eveniment: îl vezi sus. Dacă ești slab, apasă „Cer ajutor”, ca să știe și ceilalți. Dacă te supără cineva, împăcați-vă înainte de final. Mult succes!',
   },
 ];

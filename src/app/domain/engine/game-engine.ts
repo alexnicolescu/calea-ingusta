@@ -98,6 +98,7 @@ export class GameEngine {
       movesInDirection: 0,
       points: values.startPoints,
       graveSin: false,
+      isUpset: false,
       cards: ['elders'],
       statuses: [],
       encouragementStreak: 0,

@@ -49,6 +49,7 @@ export function privateViewOf(
   return {
     points: player.points,
     graveSin: player.graveSin,
+    isUpset: player.isUpset,
     canAskElders: canAskElders(game, player),
     cards: player.cards,
     statuses: player.statuses,

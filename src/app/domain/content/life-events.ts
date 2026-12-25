@@ -109,6 +109,75 @@ export const LIFE_EVENTS: LifeEvent[] = [
     text: 'Te muți unde este mai mare nevoie de vestitori. Mergi la cea mai apropiată Predicare.',
     effects: [{ type: 'moveToNearest', square: 'preaching' }],
   },
+  {
+    id: 'first-talk',
+    weight: USUAL,
+    title: 'Prima temă la întrunire',
+    text: 'Ai emoții, dar îți prezinți prima temă la întrunire.',
+    effects: [plus(1)],
+  },
+  {
+    id: 'visiting-the-sick',
+    weight: USUAL,
+    title: 'Vizită la un bolnav',
+    text: 'Cineva din congregație este bolnav și îi faci o vizită.',
+    effects: [
+      {
+        type: 'pickPlayer',
+        prompt: 'Pe cine vizitezi? Primiți amândoi +1.',
+        onTarget: [{ type: 'encourage' }],
+        onSelf: [plus(1)],
+      },
+    ],
+  },
+  {
+    id: 'return-visit',
+    weight: USUAL,
+    title: 'Vizită ulterioară',
+    text: 'Cineva te-a rugat să revii și are multe întrebări. Mergi la cea mai apropiată Predicare.',
+    effects: [{ type: 'moveToNearest', square: 'preaching' }],
+  },
+  {
+    id: 'pioneer-school',
+    weight: RARE,
+    title: 'Școala pentru pionieri',
+    text: 'Mergi la Școala pentru pionieri. Te întorci cu puteri noi, dar pierzi mutarea următoare.',
+    effects: [plus(2), { type: 'status', status: 'missTurn', turns: 1 }],
+  },
+  {
+    id: 'new-language',
+    weight: USUAL,
+    title: 'O limbă nouă',
+    text: 'Înveți o limbă ca să predici mai multor oameni. La următoarele 2 mutări, Predicarea îți aduce încă +1.',
+    effects: [{ type: 'status', status: 'newLanguage', turns: 2 }],
+  },
+  {
+    id: 'evening-with-friends',
+    weight: USUAL,
+    title: 'Seară cu prietenii',
+    text: 'Vă adunați împreună și cineva pune o întrebare pentru toți.',
+    effects: [{ type: 'questionForAll' }],
+  },
+  // Somebody hurt the player. Chance decides which of the two comes.
+  {
+    id: 'hurt-and-forgiving',
+    weight: USUAL,
+    title: 'Un frate te-a supărat',
+    text: 'Ți-a vorbit aspru, dar îl ierți din inimă.',
+    effects: [plus(1)],
+  },
+  {
+    id: 'hurt-and-upset',
+    weight: USUAL,
+    title: 'Un frate te-a supărat',
+    text: {
+      brother:
+        'Ți-a vorbit aspru și rămâi supărat pe el. La sfârșitul unei mutări poți merge să te împaci. Fă-o până la Armaghedon!',
+      sister:
+        'Ți-a vorbit aspru și rămâi supărată pe el. La sfârșitul unei mutări poți merge să te împaci. Fă-o până la Armaghedon!',
+    },
+    effects: [plus(-1), { type: 'upset' }],
+  },
   // Hardships
   {
     id: 'overtime',

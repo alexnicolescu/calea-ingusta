@@ -23,6 +23,11 @@ const WARNINGS: Record<Duty, string> = {
       @if (duty(); as duty) {
         <p class="warning">{{ warnings[duty] }}</p>
       }
+      @if (isUpset()) {
+        <button type="button" class="button" (click)="done.emit({ type: 'makePeace' })">
+          Mă împac cu fratele care m-a supărat
+        </button>
+      }
       <button
         type="button"
         class="button"
@@ -89,6 +94,7 @@ export class EndAction {
   readonly others = input.required<PublicPlayer[]>();
   readonly cost = input.required<number>();
   readonly duty = input<Duty | null>(null);
+  readonly isUpset = input(false);
   readonly done = output<Command>();
 
   protected readonly warnings = WARNINGS;

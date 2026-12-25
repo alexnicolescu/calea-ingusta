@@ -9,7 +9,7 @@ export const SQUARE_NAMES: Record<SquareType, string> = {
   meeting: 'Întrunire',
   preaching: 'Predicare',
   encouragement: 'Încurajare',
-  surprise: 'Căsuța „?”',
+  surprise: 'Din viața ta',
   free: 'Căsuță liberă',
 };
 
@@ -20,7 +20,7 @@ export const SQUARE_DESCRIPTIONS: Record<SquareType, string> = {
   meeting: 'O întrebare legată de întruniri. Câștigi puncte și o carte.',
   preaching: 'O întrebare legată de predicare. Câștigi puncte și o carte.',
   encouragement: 'Încurajezi pe cineva, fără să te coste nimic.',
-  surprise: 'Se poate întâmpla orice: un eveniment, o întrebare sau o încercare.',
+  surprise: 'Ceva din viața ta: o bucurie, o greutate sau o alegere de făcut.',
   free: 'Nu se întâmplă nimic. Îți tragi sufletul.',
 };
 
@@ -31,32 +31,32 @@ export const EVENTS_BEFORE_FREE = 2;
 export const BOARD_MIX: Record<BoardSize, Record<SquareType, number>> = {
   24: {
     trial: 5,
-    bible: 3,
-    history: 2,
+    bible: 2,
+    history: 1,
     meeting: 2,
     preaching: 2,
     encouragement: 1,
-    surprise: 1,
+    surprise: 3,
     free: 8,
   },
   36: {
     trial: 7,
-    bible: 4,
-    history: 3,
+    bible: 3,
+    history: 2,
     meeting: 3,
     preaching: 3,
     encouragement: 2,
-    surprise: 2,
+    surprise: 4,
     free: 12,
   },
   48: {
     trial: 10,
-    bible: 6,
-    history: 4,
+    bible: 4,
+    history: 2,
     meeting: 4,
     preaching: 4,
     encouragement: 2,
-    surprise: 2,
+    surprise: 6,
     free: 16,
   },
 };

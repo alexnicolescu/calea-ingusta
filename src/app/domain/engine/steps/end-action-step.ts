@@ -21,6 +21,8 @@ export const endActionStep: StepHandler<'endAction'> = {
       case 'care':
         neglectOthers(game, player);
         return careForYourself(game);
+      case 'makePeace':
+        return makePeace(game, player);
       case 'encourage':
         return withTarget(game, command.playerId, (target) =>
           encourageAtOwnCost(game, player, target),
@@ -48,6 +50,19 @@ function withTarget(game: GameContext, id: string, action: (target: Player) => v
 function careForYourself(game: GameContext): void {
   game.active.encouragementStreak = 0;
   game.active.turnsWithoutCare = 0;
+  continueTurn(game);
+}
+
+/** Regains what the hurt took. It is neither care for oneself nor time taken from it. */
+function makePeace(game: GameContext, player: Player): void {
+  if (!player.isUpset) return;
+  player.isUpset = false;
+  const gained = gainPoints(game, player, 1);
+  game.notify(player, {
+    tone: 'good',
+    title: 'V-ați împăcat',
+    text: `Ai făcut primul pas și ați lămurit lucrurile${gained ? ` (+${gained})` : ''}.`,
+  });
   continueTurn(game);
 }
 

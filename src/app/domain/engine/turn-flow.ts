@@ -2,7 +2,7 @@ import { QUIET_ROUND, ROUND_EVENTS, RoundEvent } from '../content/round-events';
 import { NoticeContent } from '../model/notice';
 import { applyEffects } from './effects';
 import { GameContext } from './game-context';
-import { ageStatuses, hasStatus } from './player-rules';
+import { ageStatuses, hasStatus, losePoints } from './player-rules';
 import { pickWeighted } from './random';
 import { trialRise } from './trials';
 
@@ -38,7 +38,7 @@ function startTurn(game: GameContext): void {
     game.notify(game.active, {
       tone: 'info',
       title: 'Pierzi mutarea',
-      text: 'Ți-ai folosit timpul ca să ajuți pe altcineva.',
+      text: 'Timpul tău este ocupat cu ceva bun, așa că stai o tură.',
     });
     endTurn(game);
     return;
@@ -68,6 +68,9 @@ export function endTurn(game: GameContext): void {
 }
 
 export function finishGame(game: GameContext): void {
+  for (const player of game.state.players) {
+    if (player.isUpset) losePoints(player, game.values.upsetPoints);
+  }
   game.state.phase = 'finished';
   game.state.isPaused = false;
   game.goTo({ kind: 'notice', notice: { tone: 'info', title: 'Armaghedonul', text: '' } });

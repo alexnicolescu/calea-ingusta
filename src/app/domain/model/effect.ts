@@ -14,6 +14,9 @@ export type Effect =
   | { type: 'encourage' }
   | { type: 'spendCard'; card: CardType }
   | { type: 'status'; status: StatusKind; turns: number }
+  /** Stays so until the player makes peace. */
+  | { type: 'upset' }
+  | { type: 'questionForAll' }
   | { type: 'trial'; level?: TrialLevel }
   | { type: 'move'; steps: number }
   | { type: 'moveToNearest'; square: SquareType }

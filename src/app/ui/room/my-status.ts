@@ -5,6 +5,7 @@ import { CardList } from './card-list';
 
 const STATUS_NAMES: Record<StatusKind, string> = {
   auxiliaryPioneer: 'Pionierat auxiliar: Predicarea aduce +2',
+  newLanguage: 'O limbă nouă: Predicarea aduce încă +1',
   discouraged: 'Descurajare: nu câștigi puncte la mutarea ta',
   cold: 'Răceală: cel mult 3 căsuțe',
   missTurn: 'Pierzi mutarea următoare',
@@ -28,6 +29,9 @@ const STATUS_NAMES: Record<StatusKind, string> = {
         </div>
         @if (me().graveSin) {
           <p class="grave">Ai un păcat grav nerezolvat. Ai nevoie de cartea Ajutorul bătrânilor.</p>
+        }
+        @if (me().isUpset) {
+          <p class="grave">Nu te-ai împăcat încă cu fratele care te-a supărat.</p>
         }
         @for (status of me().statuses; track status.kind) {
           <p class="soft">{{ statusNames[status.kind] }} (mutări: {{ status.turns }})</p>

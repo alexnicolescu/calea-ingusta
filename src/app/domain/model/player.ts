@@ -5,6 +5,8 @@ import { PawnLook } from './pawn';
 export type StatusKind =
   /** Preaching brings more. */
   | 'auxiliaryPioneer'
+  /** Preaching in the new language brings a point more. */
+  | 'newLanguage'
   /** No points can be gained, unless somebody encourages the player first. */
   | 'discouraged'
   /** Moves at most three squares. */
@@ -40,6 +42,8 @@ export interface Player extends PlayerIdentity {
   points: number;
   /** An unresolved grave sin: no points can be gained until the elders help. */
   graveSin: boolean;
+  /** Has not made peace yet with somebody who hurt them. */
+  isUpset: boolean;
   cards: CardType[];
   statuses: Status[];
   /** Turns in a row that ended with encouraging somebody at the player's own cost. */

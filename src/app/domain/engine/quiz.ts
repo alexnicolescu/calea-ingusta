@@ -13,6 +13,7 @@ import { pick } from './random';
 
 const CATEGORIES: QuestionCategory[] = ['bible', 'history', 'meeting', 'preaching'];
 const AUXILIARY_PIONEER_POINTS = 2;
+const NEW_LANGUAGE_POINTS = 1;
 /** The help of the elders twice, because everybody may come to need it. */
 const MEETING_CARDS: CardType[] = ['elders', 'elders', 'familyWorship', 'hospitality'];
 const PREACHING_CARDS: CardType[] = ['prayer', 'prayer', 'hospitality'];
@@ -32,10 +33,6 @@ export function askQuestion(game: GameContext, player: Player, category: Questio
     reward: rewardFor(game, player, category, level),
     seconds: secondsForLevel(game.values, level),
   });
-}
-
-export function askAnyQuestion(game: GameContext, player: Player): void {
-  askQuestion(game, player, pick(game.random, CATEGORIES));
 }
 
 export function askEverybody(game: GameContext): void {
@@ -95,8 +92,9 @@ function rewardFor(
           };
     case 'preaching': {
       const pioneerPoints = hasStatus(player, 'auxiliaryPioneer') ? AUXILIARY_PIONEER_POINTS : 0;
+      const languagePoints = hasStatus(player, 'newLanguage') ? NEW_LANGUAGE_POINTS : 0;
       return {
-        points: Math.max(activityPoints, preachingPoints ?? 0, pioneerPoints),
+        points: Math.max(activityPoints, preachingPoints ?? 0, pioneerPoints) + languagePoints,
         card: pick(game.random, PREACHING_CARDS),
       };
     }

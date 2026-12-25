@@ -46,6 +46,7 @@ const DECISIONS: { [K in StepKind]: Decision<K> } = {
   pickPlayer: (game, bot) => ({ type: 'pickPlayer', playerId: whomToHelp(game, bot).id }),
   notice: () => ({ type: 'continue' }),
   endAction: (game, bot) => {
+    if (bot.isUpset) return { type: 'makePeace' };
     const duty = dutyOf(game, bot);
     if (duty === 'care') return { type: 'care' };
     const friend = whomToHelp(game, bot);

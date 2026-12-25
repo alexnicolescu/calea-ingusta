@@ -25,6 +25,9 @@
         <p>Cine perseverează până la sfârșit va fi salvat (Matei 24:13).</p>
       } @else {
         <h2>De data aceasta nu ai reușit</h2>
+        @if (me.isUpset && !me.graveSin && game().setup.values.upsetPoints; as lost) {
+          <p>Nu te-ai împăcat cu fratele care te-a supărat (−{{ lost }}).</p>
+        }
         <p>
           @if (me.graveSin) {
             Ai rămas cu un păcat grav nerezolvat. Ajutorul bătrânilor se câștigă la Întrunire.

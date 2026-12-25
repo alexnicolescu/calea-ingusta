@@ -446,6 +446,30 @@ describe('the end of a turn', () => {
     });
   });
 
+  describe('for somebody who is upset', () => {
+    const upset = (values: Partial<Player> = {}) => {
+      const game = { ...gameAt({ kind: 'endAction' }), queue: [] };
+      Object.assign(game.players[0], { isUpset: true, points: 5, ...values });
+      return game;
+    };
+
+    it('may bring peace, which gives back a point', () => {
+      const [player] = play(engine, upset(), { type: 'makePeace' }).players;
+      expect(player).toMatchObject({ isUpset: false, points: 6 });
+    });
+
+    it('offers no peace to those who are not upset', () => {
+      const game = upset({ isUpset: false });
+      expect(play(engine, game, { type: 'makePeace' })).toEqual(game);
+    });
+
+    it('costs points when the end comes first', () => {
+      const [player, other] = engine.finish(upset()).players;
+      expect(player.points).toBe(3);
+      expect(other.points).toBe(6);
+    });
+  });
+
   it('strengthens both with hospitality', () => {
     const game = { ...gameAt({ kind: 'endAction' }), queue: [] };
     Object.assign(game.players[0], { cards: ['hospitality'], turnsWithoutHelping: 3 });

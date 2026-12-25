@@ -4,8 +4,8 @@ import { Player } from '../model/player';
 import { SquareType } from '../model/square';
 import { applyEffects } from './effects';
 import { GameContext } from './game-context';
-import { askAnyQuestion, askEverybody, askQuestion } from './quiz';
-import { pickWeighted, rollDie } from './random';
+import { askQuestion } from './quiz';
+import { pickWeighted } from './random';
 import { startTrial } from './trials';
 
 type SquareRule = (game: GameContext, player: Player) => void;
@@ -23,26 +23,13 @@ const SQUARE_RULES: Record<SquareType, SquareRule> = {
       onTarget: [{ type: 'encourage' }],
       onSelf: [{ type: 'card', card: 'friend' }],
     }),
-  surprise: resolveSurprise,
+  surprise: (game, player) => startLifeEvent(game, player, pickWeighted(game.random, LIFE_EVENTS)),
   free: () => undefined,
 };
 
 /** What happens on the square where the player stands. */
 export function resolveSquare(game: GameContext, player: Player): void {
   SQUARE_RULES[game.state.board[player.position]](game, player);
-}
-
-function resolveSurprise(game: GameContext, player: Player): void {
-  switch (rollDie(game.random)) {
-    case 1:
-      return askEverybody(game);
-    case 2:
-      return askAnyQuestion(game, player);
-    case 3:
-      return startTrial(game, player);
-    default:
-      return startLifeEvent(game, player, pickWeighted(game.random, LIFE_EVENTS));
-  }
 }
 
 export function startLifeEvent(game: GameContext, player: Player, event: LifeEvent): void {
