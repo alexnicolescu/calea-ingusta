@@ -1,4 +1,5 @@
 import { Command } from '../model/command';
+import { Player } from '../model/player';
 import { GameState } from '../model/game-state';
 import { StepKind, StepOf } from '../model/step';
 import {
@@ -367,6 +368,34 @@ describe('the end of a turn', () => {
       const game = { ...gameAt({ kind: 'endAction' }), queue: [] };
       game.players[0].turnsWithoutCare = 2;
       expect(play(engine, game, { type: 'care' }).players[0].turnsWithoutCare).toBe(0);
+    });
+  });
+
+  describe('caring only for yourself', () => {
+    const caring = (values: Partial<Player>, limit = 4) => {
+      const game = { ...gameAt({ kind: 'endAction' }), queue: [] };
+      game.setup.values.turnsWithoutHelping = limit;
+      Object.assign(game.players[0], values);
+      return play(engine, game, { type: 'care' }).players[0];
+    };
+
+    it('weakens a strong player from the fourth turn', () => {
+      expect(caring({ points: 8, turnsWithoutHelping: 2 }).points).toBe(8);
+      expect(caring({ points: 8, turnsWithoutHelping: 3 }).points).toBe(7);
+      expect(caring({ points: 8, turnsWithoutHelping: 9 }, 0).points).toBe(8);
+    });
+
+    it('is allowed to those who are weak or away', () => {
+      expect(caring({ points: 5, turnsWithoutHelping: 9 }).points).toBe(5);
+      const game = { ...gameAt({ kind: 'endAction' }), queue: [] };
+      game.players[0].turnsWithoutHelping = 3;
+      expect(engine.timeOut(game).players[0].points).toBe(6);
+    });
+
+    it('is forgotten as soon as the player helps somebody', () => {
+      const game = { ...gameAt({ kind: 'endAction' }), queue: [] };
+      game.players[0].turnsWithoutHelping = 3;
+      expect(play(engine, game, encourage(game)).players[0].turnsWithoutHelping).toBe(0);
     });
   });
 

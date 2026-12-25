@@ -26,6 +26,8 @@ export interface GameValues {
   laterEncouragementCost: number;
   /** After so many turns without caring for oneself a point is lost; zero for never. */
   turnsWithoutCare: number;
+  /** After so many turns of caring only for oneself a point is lost; zero for never. */
+  turnsWithoutHelping: number;
   maxCards: number;
 }
 
@@ -51,6 +53,7 @@ export const DEFAULT_VALUES: Readonly<GameValues> = {
   secondEncouragementCost: 2,
   laterEncouragementCost: 3,
   turnsWithoutCare: 3,
+  turnsWithoutHelping: 4,
   maxCards: 3,
 };
 

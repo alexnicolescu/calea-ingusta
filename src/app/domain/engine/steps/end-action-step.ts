@@ -4,11 +4,11 @@ import { GameContext } from '../game-context';
 import {
   addCard,
   costToEncourage,
+  dutyOf,
   encourage,
   gainPoints,
   giveCard,
   losePoints,
-  needsCare,
 } from '../player-rules';
 import { continueTurn } from '../turn-flow';
 import { StepHandler } from './step-handler';
@@ -18,6 +18,7 @@ export const endActionStep: StepHandler<'endAction'> = {
   handle(game, _step, player, command) {
     switch (command.type) {
       case 'care':
+        neglectOthers(game, player);
         return careForYourself(game);
       case 'encourage':
         return withTarget(game, command.playerId, (target) =>
@@ -47,9 +48,22 @@ function careForYourself(game: GameContext): void {
   continueTurn(game);
 }
 
+/** Not when the time ran out: whoever is away cannot help. */
+function neglectOthers(game: GameContext, player: Player): void {
+  if (dutyOf(game, player) === 'help') {
+    losePoints(player, 1);
+    game.notify(player, {
+      tone: 'bad',
+      title: 'Ai uitat de ceilalți',
+      text: 'Spiritualitatea scade când te gândești doar la tine (−1). La următoarea mutare ajută pe cineva.',
+    });
+  }
+  player.turnsWithoutHelping++;
+}
+
 /** @param pointsLost what this turn already cost: nobody is weakened twice for the same thing */
 function postponeCare(game: GameContext, player: Player, pointsLost = 0): void {
-  if (needsCare(game, player) && pointsLost === 0) {
+  if (dutyOf(game, player) === 'care' && pointsLost === 0) {
     losePoints(player, 1);
     game.notify(player, {
       tone: 'bad',

@@ -2,11 +2,16 @@ import { ChangeDetectionStrategy, Component, computed, input, output, signal } f
 import { CARDS } from '../../domain/content/cards';
 import { CardType, isTransferable } from '../../domain/model/card';
 import { Command } from '../../domain/model/command';
-import { PublicPlayer } from '../../domain/model/views';
+import { Duty, PublicPlayer } from '../../domain/model/views';
 import { CardList } from './card-list';
 import { PlayerPicker } from './player-picker';
 
 type Plan = 'encourage' | 'gift' | 'trade';
+
+const WARNINGS: Record<Duty, string> = {
+  care: 'Nu te-ai mai îngrijit de tine de câteva mutări. Dacă amâni din nou, spiritualitatea ta scade.',
+  help: 'De câteva mutări te îngrijești doar de tine. Dacă nu ajuți pe cineva acum, spiritualitatea ta scade.',
+};
 
 /** The one thing a player does at the end of a turn. */
 @Component({
@@ -15,16 +20,23 @@ type Plan = 'encourage' | 'gift' | 'trade';
   template: `
     @if (!plan()) {
       <h2>Ce faci la sfârșitul mutării?</h2>
-      @if (needsCare()) {
-        <p class="warning">
-          Nu te-ai mai îngrijit de tine de câteva mutări. Dacă amâni din nou, spiritualitatea ta
-          scade.
-        </p>
+      @if (duty(); as duty) {
+        <p class="warning">{{ warnings[duty] }}</p>
       }
-      <button type="button" class="button primary" (click)="done.emit({ type: 'care' })">
+      <button
+        type="button"
+        class="button"
+        [class.primary]="duty() !== 'help'"
+        (click)="done.emit({ type: 'care' })"
+      >
         Mă îngrijesc de mine
       </button>
-      <button type="button" class="button" (click)="plan.set('encourage')">
+      <button
+        type="button"
+        class="button"
+        [class.primary]="duty() === 'help'"
+        (click)="plan.set('encourage')"
+      >
         Încurajez pe cineva ({{ cost() ? 'mă costă ' + cost() : 'nu mă costă nimic' }})
       </button>
       <button
@@ -71,9 +83,10 @@ export class EndAction {
   readonly cards = input.required<CardType[]>();
   readonly others = input.required<PublicPlayer[]>();
   readonly cost = input.required<number>();
-  readonly needsCare = input(false);
+  readonly duty = input<Duty | null>(null);
   readonly done = output<Command>();
 
+  protected readonly warnings = WARNINGS;
   protected readonly plan = signal<Plan | null>(null);
   protected readonly card = signal<CardType | null>(null);
   protected readonly transferable = computed(() => this.cards().filter(isTransferable));

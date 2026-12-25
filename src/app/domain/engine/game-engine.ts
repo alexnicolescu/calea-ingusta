@@ -102,6 +102,7 @@ export class GameEngine {
       statuses: [],
       encouragementStreak: 0,
       turnsWithoutCare: 0,
+      turnsWithoutHelping: 0,
       hasPlenty: false,
       studyStreak: 0,
       asksForHelp: false,

@@ -2,6 +2,7 @@ import { CARDS, CARD_TYPES } from '../content/cards';
 import { CardType, isTransferable } from '../model/card';
 import { Player, StatusKind } from '../model/player';
 import { encouragementCost } from '../model/game-values';
+import { Duty } from '../model/views';
 import { GameContext } from './game-context';
 import { pick } from './random';
 
@@ -23,9 +24,17 @@ export function losePoints(player: Player, amount: number): void {
   player.points = Math.max(0, player.points - amount);
 }
 
-export function needsCare(game: GameContext, player: Player): boolean {
-  const limit = game.values.turnsWithoutCare;
-  return limit > 0 && player.turnsWithoutCare + 1 >= limit;
+/** Only the strong owe help: a weak player may take the time to recover. */
+export function dutyOf(game: GameContext, player: Player): Duty | null {
+  const { turnsWithoutCare, turnsWithoutHelping, weakBelow } = game.values;
+  if (isLastTurn(player.turnsWithoutCare, turnsWithoutCare)) return 'care';
+  const isStrong = !player.graveSin && player.points >= weakBelow;
+  return isStrong && isLastTurn(player.turnsWithoutHelping, turnsWithoutHelping) ? 'help' : null;
+}
+
+/** @param limit zero when the host turned the rule off */
+function isLastTurn(turns: number, limit: number): boolean {
+  return limit > 0 && turns + 1 >= limit;
 }
 
 function isDiscouragedNow(game: GameContext, player: Player): boolean {
@@ -87,6 +96,7 @@ export function costToEncourage(game: GameContext, player: Player): number {
 
 /** The encouraged player gets over discouragement and gains a point. */
 export function encourage(game: GameContext, helper: Player, target: Player): void {
+  helper.turnsWithoutHelping = 0;
   removeStatus(target, 'discouraged');
   const gained = gainPoints(game, target, 1);
   target.asksForHelp = false;
@@ -100,6 +110,7 @@ export function encourage(game: GameContext, helper: Player, target: Player): vo
 export function giveCard(game: GameContext, from: Player, to: Player, card: CardType): boolean {
   if (!isTransferable(card) || !takeCard(from, card)) return false;
   addCard(to, card);
+  from.turnsWithoutHelping = 0;
   to.asksForHelp = false;
   game.notify(to, {
     tone: 'good',

@@ -36,12 +36,8 @@ const FIELDS: ValueField[] = [
   field('firstEncouragementCost', 'Costul primei încurajări', 0, 5),
   field('secondEncouragementCost', 'Costul celei de-a doua la rând', 0, 5),
   field('laterEncouragementCost', 'Costul de la a treia încolo', 0, 5),
-  field(
-    'turnsWithoutCare',
-    'După câte mutări fără să te îngrijești de tine pierzi 1 punct (0 = niciodată)',
-    0,
-    10,
-  ),
+  field('turnsWithoutCare', '−1 după atâtea mutări în care uiți de tine (0 = niciodată)', 0, 10),
+  field('turnsWithoutHelping', '−1 după atâtea mutări doar pentru tine (0 = niciodată)', 0, 10),
   field('maxCards', 'Cărți în mână', 1, 6),
 ];
 

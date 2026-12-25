@@ -56,6 +56,9 @@ export interface GameView {
 export type PublicView = LobbyView | GameView;
 
 /** What only one player sees. */
+/** Care for oneself, or help for somebody else. */
+export type Duty = 'care' | 'help';
+
 export interface PrivateView {
   points: number;
   graveSin: boolean;
@@ -63,8 +66,8 @@ export interface PrivateView {
   cards: CardType[];
   statuses: Status[];
   encouragementCost: number;
-  /** Another turn without caring for oneself weakens the player. */
-  needsCare: boolean;
+  /** What the player has to do at the end of this turn in order not to grow weaker. */
+  duty: Duty | null;
   mustDiscard: boolean;
   inbox: Notice[];
   /** The current step, when it is this player's to handle. */

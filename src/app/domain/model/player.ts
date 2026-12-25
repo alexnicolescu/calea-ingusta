@@ -46,6 +46,8 @@ export interface Player extends PlayerIdentity {
   encouragementStreak: number;
   /** Turns in a row that ended with anything else than caring for oneself. */
   turnsWithoutCare: number;
+  /** Turns that ended with caring for oneself since the player last helped somebody. */
+  turnsWithoutHelping: number;
   /** A right answer beyond the most points: encouraging at the end of this turn is free. */
   hasPlenty: boolean;
   /** Right answers in a row on Bible and history squares. */

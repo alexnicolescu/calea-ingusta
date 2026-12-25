@@ -6,7 +6,8 @@ export class Preferences {
   readonly sound = storedSignal('sound', false);
   readonly vibration = storedSignal('vibration', true);
   readonly animations = storedSignal('animations', true);
-  readonly rulesSeen = storedSignal('rules-seen', false);
+  /** A new key when the rules change, so that everybody sees them once more. */
+  readonly rulesSeen = storedSignal('rules-seen-2', false);
 
   constructor() {
     effect(() => document.body.classList.toggle('no-animations', !this.animations()));

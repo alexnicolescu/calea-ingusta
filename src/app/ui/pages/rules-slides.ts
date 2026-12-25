@@ -1,4 +1,6 @@
 import { PawnLook, DEFAULT_PAWN } from '../../domain/model/pawn';
+import { DEFAULT_VALUES } from '../../domain/model/game-values';
+import { SquareType } from '../../domain/model/square';
 import { Mood } from '../shared/pawn/pawn-appearance';
 
 export interface RulesSlide {
@@ -6,7 +8,13 @@ export interface RulesSlide {
   mood: Mood;
   title: string;
   text: string;
+  /** What each kind of square means. */
+  squares?: [SquareType, string][];
+  /** Short points, each with a bold beginning. */
+  points?: [string, string][];
 }
+
+const VALUES = DEFAULT_VALUES;
 
 export const PRESENTERS: Record<RulesSlide['presenter'], PawnLook> = {
   brother: { ...DEFAULT_PAWN, glasses: true },
@@ -36,30 +44,72 @@ export const RULES_SLIDES: RulesSlide[] = [
     presenter: 'sister',
     mood: 'calm',
     title: 'Spiritualitatea',
-    text: 'Pornești cu 6 puncte din 10. La final ai nevoie de cel puțin 5 și de niciun păcat grav nerezolvat. Punctele tale le vezi doar tu.',
+    text: `Pornești cu ${VALUES.startPoints} puncte din ${VALUES.maxPoints}. La final ai nevoie de cel puțin ${VALUES.pointsToEndure} și de niciun păcat grav nerezolvat. Punctele tale le vezi doar tu.`,
+  },
+  {
+    presenter: 'brother',
+    mood: 'happy',
+    title: 'Rândul tău',
+    text: 'Dai cu zarul și rezolvi căsuța pe care ajungi. La sfârșit alegi un singur lucru: te îngrijești de tine, încurajezi pe cineva, dăruiești o carte sau propui un schimb.',
+  },
+  {
+    presenter: 'sister',
+    mood: 'calm',
+    title: 'Căsuțele',
+    text: '',
+    squares: [
+      ['bible', 'Întrebare biblică'],
+      ['history', 'Istoria organizației'],
+      ['meeting', 'Întrunire'],
+      ['preaching', 'Predicare'],
+      ['encouragement', 'Încurajezi gratuit'],
+      ['trial', 'Încercare'],
+      ['surprise', 'Surpriză'],
+      ['free', 'Liberă'],
+    ],
   },
   {
     presenter: 'brother',
     mood: 'happy',
     title: 'Întrebările',
-    text: 'Dai cu zarul și rezolvi căsuța. Un răspuns corect te întărește. Dacă nu știi, nu pierzi nimic și afli ceva nou.',
+    text: 'Un răspuns corect te întărește. Dacă nu știi, nu pierzi nimic și afli ceva nou. Când e rândul altcuiva, poți răspunde și tu, doar pentru tine.',
   },
   {
     presenter: 'sister',
     mood: 'sad',
     title: 'Încercările',
-    text: 'Se adună zarul și spiritualitatea ta. Cu 1 la zar cedezi mereu, cu 6 reziști mereu. Spre final e tot mai greu. Dacă ești slab sau ai căzut, folosește cartea Ajutorul bătrânilor.',
+    text: `Se adună zarul și spiritualitatea ta. Cu 1 la zar cedezi mereu, cu 6 reziști mereu. Dacă cedezi, pierzi ${VALUES.minorSinPoints} puncte sau, la un păcat grav, pe toate. Spre final e tot mai greu.`,
   },
   {
     presenter: 'brother',
     mood: 'calm',
-    title: 'Cărțile',
-    text: 'Le câștigi la Întrunire, la Predicare, prin studiu și încurajând pe cineva. Ții cel mult trei. Le poți dărui sau schimba.',
+    title: `Cărțile (cel mult ${VALUES.maxCards})`,
+    text: '',
+    points: [
+      ['Ajutorul bătrânilor:', 'când ești slab sau ai un păcat grav'],
+      ['Rugăciune:', 'mai dai o dată la o încercare'],
+      ['Prieten:', '+1 la zar la o încercare'],
+      ['Studiu personal:', 'te ajută la o întrebare'],
+    ],
   },
   {
     presenter: 'sister',
     mood: 'happy',
-    title: 'Ai grijă de ceilalți și de tine',
-    text: 'Când încurajezi pe cineva, el crește, iar tu pierzi puțin. Dacă uiți să te îngrijești de tine, spiritualitatea ta scade. Mult succes!',
+    title: 'Ai grijă de tine și de ceilalți',
+    text: '',
+    points: [
+      ['Încurajezi pe cineva:', 'el primește 1 punct, iar tu pierzi 1 sau mai mult'],
+      [`Uiți de tine ${VALUES.turnsWithoutCare} mutări la rând:`, 'pierzi 1 punct'],
+      [
+        `Te îngrijești doar de tine ${VALUES.turnsWithoutHelping} mutări la rând:`,
+        'pierzi 1 punct, dacă nu ești slab',
+      ],
+    ],
+  },
+  {
+    presenter: 'brother',
+    mood: 'happy',
+    title: 'Încă ceva',
+    text: 'Uneori o tură aduce un eveniment: îl vezi sus. Dacă ești slab, apasă „Cer ajutor”, ca să știe și ceilalți. Mult succes!',
   },
 ];
