@@ -1,4 +1,4 @@
-import { BoardSize } from '../../domain/model/square';
+import { Place } from '../../domain/model/square';
 import { DecorType } from './scenery/decor';
 
 export interface Point {
@@ -21,58 +21,66 @@ export const CELL = 64;
 const DECOR: DecorType[] = ['tree', 'flowers', 'house', 'bush', 'pine', 'stones', 'tree', 'bush'];
 /** The river comes from beyond the board and leaves it on the other side. */
 const BEYOND = 1200;
-const COLUMNS: Record<BoardSize, number> = { 24: 4, 36: 6, 48: 6 };
 
-/**
- * A closed road that winds through a grid and visits every place once: along the top,
- * down in turns, and back up through the first column.
- */
-export function layoutFor(size: BoardSize): BoardLayout {
-  const columns = COLUMNS[size];
-  const rows = size / columns;
-  const riverAfter = Math.floor(rows / 2) - 1;
-  const cells: [column: number, row: number][] = [];
-  for (let row = 0; row < rows; row++) {
-    const inRow = Array.from({ length: columns - 1 }, (_, index) => index + 1);
-    if (row % 2 === 1) inRow.reverse();
-    cells.push(...inRow.map((column): [number, number] => [column, row]));
-  }
-  for (let row = rows - 1; row >= 0; row--) cells.push([0, row]);
-  const points = cells.map(([column, row]) => ({
+/** Draws the road, with a river across it and something green wherever it leaves room. */
+export function layoutFor(road: Place[]): BoardLayout {
+  const columns = Math.max(...road.map(({ column }) => column)) + 1;
+  const rows = Math.max(...road.map(({ row }) => row)) + 1;
+  const points = road.map(({ column, row }) => ({
     x: (column + 0.5) * CELL,
     y: (row + 0.5) * CELL,
   }));
+  /** For each row, the columns where the road goes down from it. */
+  const crossings = Array.from({ length: rows - 1 }, (_, row) => crossingsAfter(row, road));
+  const riverAfter = quietestRow(crossings);
   return {
     width: columns * CELL,
     height: rows * CELL,
     points,
-    ...riverBetween(riverAfter, columns),
-    decor: Array.from({ length: rows - 1 }, (_, row) => row)
-      .filter((row) => row !== riverAfter)
-      .flatMap((row) => decorAfter(row, columns)),
+    ...riverAcross(riverAfter, crossings[riverAfter], columns),
+    decor: crossings.flatMap((crossed, row) =>
+      row === riverAfter ? [] : decorAfter(row, crossed, columns),
+    ),
     road: `M${points.map(({ x, y }) => `${x} ${y}`).join('L')}Z`,
   };
 }
 
-/** After an even row the road turns down in the last column, after an odd one in the second. */
-function turnAfter(row: number, columns: number): number {
-  return row % 2 === 0 ? columns - 1 : 1;
+function crossingsAfter(row: number, road: Place[]): number[] {
+  return road
+    .filter((place, index) => {
+      const next = road[(index + 1) % road.length];
+      return place.column === next.column && Math.min(place.row, next.row) === row;
+    })
+    .map(({ column }) => column);
 }
 
-function riverBetween(row: number, columns: number): Pick<BoardLayout, 'river' | 'bridges'> {
+/** Near the middle, where the river needs the fewest bridges. */
+function quietestRow(crossings: number[][]): number {
+  const middle = Math.floor((crossings.length - 1) / 2);
+  return [middle, middle - 1, middle + 1].reduce((best, row) =>
+    crossings[row] && crossings[row].length < crossings[best].length ? row : best,
+  );
+}
+
+function riverAcross(
+  row: number,
+  crossed: number[],
+  columns: number,
+): Pick<BoardLayout, 'river' | 'bridges'> {
   const y = (row + 1) * CELL;
   const bends = Math.ceil((columns * CELL + 2 * BEYOND) / CELL);
   return {
     river: `M${-BEYOND} ${y}q${CELL / 4} -8 ${CELL / 2} 0${`t${CELL / 2} 0`.repeat(bends * 2)}`,
-    bridges: [0, turnAfter(row, columns)].map((column) => ({ x: (column + 0.5) * CELL, y })),
+    bridges: crossed.map((column) => ({ x: (column + 0.5) * CELL, y })),
   };
 }
 
-function decorAfter(row: number, columns: number): BoardLayout['decor'] {
-  const first = turnAfter(row, columns) === 1 ? 2 : 1;
-  return Array.from({ length: columns - 2 }, (_, index) => ({
-    type: DECOR[(row * 3 + index) % DECOR.length],
-    x: (first + index + 0.5 + (index % 2 === 0 ? 0.12 : -0.15)) * CELL,
-    y: (row + 1) * CELL + 9,
-  }));
+function decorAfter(row: number, crossed: number[], columns: number): BoardLayout['decor'] {
+  return Array.from({ length: columns }, (_, column) => column)
+    .filter((column) => !crossed.includes(column))
+    .map((column, index) => ({
+      type: DECOR[(row * 3 + index) % DECOR.length],
+      x: (column + 0.5 + (index % 2 === 0 ? 0.12 : -0.15)) * CELL,
+      y: (row + 1) * CELL + 9,
+    }));
 }

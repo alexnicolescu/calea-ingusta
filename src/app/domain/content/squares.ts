@@ -24,8 +24,12 @@ export const SQUARE_DESCRIPTIONS: Record<SquareType, string> = {
   free: 'Nu se întâmplă nimic. Îți tragi sufletul.',
 };
 
-/** On the board, a free square follows after every so many squares with an event. */
-export const EVENTS_BEFORE_FREE = 2;
+/** How far the road may spread, in blocks of two by two squares; some of the blocks stay empty. */
+export const ROAD_BLOCKS: Record<BoardSize, { columns: number; rows: number }> = {
+  24: { columns: 3, rows: 3 },
+  36: { columns: 3, rows: 4 },
+  48: { columns: 4, rows: 4 },
+};
 
 /** How many squares of each type a board has. */
 export const BOARD_MIX: Record<BoardSize, Record<SquareType, number>> = {

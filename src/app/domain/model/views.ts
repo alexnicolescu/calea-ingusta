@@ -5,7 +5,7 @@ import { Notice } from './notice';
 import { PlayerIdentity, Status } from './player';
 import { Lesson, QuestionView } from './question';
 import { Step, StepKind } from './step';
-import { SquareType } from './square';
+import { Place, SquareType } from './square';
 
 export interface PublicPlayer extends PlayerIdentity {
   online: boolean;
@@ -42,6 +42,7 @@ export interface GameView {
   hostId: string;
   setup: GameSetup;
   board: SquareType[];
+  road: Place[];
   players: PublicPlayer[];
   round: number;
   roundEventId: string;

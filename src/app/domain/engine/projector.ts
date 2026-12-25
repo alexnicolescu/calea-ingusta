@@ -16,6 +16,7 @@ export function publicViewOf(state: GameState): GameView {
     hostId: state.hostId,
     setup: state.setup,
     board: state.board,
+    road: state.road,
     players: state.players.map(({ id, name, pawn, online, position, asksForHelp }) => ({
       id,
       name,

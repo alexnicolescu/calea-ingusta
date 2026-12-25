@@ -58,7 +58,7 @@ export class Board {
   protected readonly explained = signal<SquareType | null>(null);
   /** The die, as long as it is in the air. */
   protected readonly rolled = signal<number | null>(null);
-  protected readonly layout = computed(() => layoutFor(this.game().setup.boardSize));
+  protected readonly layout = computed(() => layoutFor(this.game().road));
 
   /** Where the walking pawn is for now; the others stand on their own position. */
   private readonly walker = signal<{ playerId: string; position: number } | null>(null);

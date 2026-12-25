@@ -2,7 +2,7 @@ import { GameValues } from './game-values';
 import { Player, PlayerIdentity } from './player';
 import { Question } from './question';
 import { Reward, Step } from './step';
-import { BoardSize, SquareType } from './square';
+import { BoardSize, Place, SquareType } from './square';
 
 export type GameLength = 'short' | 'medium' | 'long';
 
@@ -51,6 +51,8 @@ export interface GameState {
   hostId: string;
   setup: GameSetup;
   board: SquareType[];
+  /** The place of each square; the last one leads back to the first. */
+  road: Place[];
   players: Player[];
   phase: 'playing' | 'finished';
   /** The host stopped the clock for everybody. */

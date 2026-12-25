@@ -6,7 +6,7 @@ import { GameValues } from '../model/game-values';
 import { Player, PlayerIdentity } from '../model/player';
 import { handleAnytimeCommand } from './anytime-commands';
 import { GameContext } from './game-context';
-import { createBoard } from './movement';
+import { createBoard, createRoad } from './board';
 import { QuestionBank } from './question-bank';
 import { intBetween, pick, Random, shuffle, systemRandom } from './random';
 import { handlerFor, isStepFor } from './steps/step-registry';
@@ -20,12 +20,14 @@ export class GameEngine {
   ) {}
 
   create({ hostId, setup, players }: NewGame): GameState {
-    const board = createBoard(setup.boardSize, this.random);
+    const road = createRoad(setup.boardSize, this.random);
+    const board = createBoard(road, this.random);
     const [min, max] = roundRange(setup.length, players.length);
     const state: GameState = {
       hostId,
       setup,
       board,
+      road,
       players: shuffle(this.random, players).map((identity) =>
         this.createPlayer(identity, setup.values, board.length),
       ),
