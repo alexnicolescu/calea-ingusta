@@ -48,7 +48,7 @@ export const RULES_SLIDES: RulesSlide[] = [
     presenter: 'sister',
     mood: 'sad',
     title: 'Încercările',
-    text: 'Se adună zarul și spiritualitatea ta. Cu 1 la zar cedezi mereu, cu 6 reziști mereu. Dacă ești slab sau ai căzut, folosește cartea Ajutorul bătrânilor.',
+    text: 'Se adună zarul și spiritualitatea ta. Cu 1 la zar cedezi mereu, cu 6 reziști mereu. Spre final e tot mai greu. Dacă ești slab sau ai căzut, folosește cartea Ajutorul bătrânilor.',
   },
   {
     presenter: 'brother',
@@ -60,6 +60,6 @@ export const RULES_SLIDES: RulesSlide[] = [
     presenter: 'sister',
     mood: 'happy',
     title: 'Ai grijă de ceilalți și de tine',
-    text: 'Când încurajezi pe cineva, el crește, iar tu pierzi puțin. Dacă o faci mereu și uiți de tine, ajungi în pericol. Mult succes!',
+    text: 'Când încurajezi pe cineva, el crește, iar tu pierzi puțin. Dacă uiți să te îngrijești de tine, spiritualitatea ta scade. Mult succes!',
   },
 ];

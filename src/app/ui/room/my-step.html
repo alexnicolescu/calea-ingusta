@@ -97,6 +97,7 @@
         [cards]="me().cards"
         [others]="others()"
         [cost]="me().encouragementCost"
+        [needsCare]="me().needsCare"
         (done)="done.emit($event)"
       />
     }

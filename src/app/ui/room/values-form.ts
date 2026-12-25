@@ -30,11 +30,18 @@ const FIELDS: ValueField[] = [
   field('minorSinPoints', 'Puncte pierdute la un păcat minor', 0, 10),
   field('minorThreshold', 'Prag la încercarea minoră', 1, 20),
   field('graveThreshold', 'Prag la încercarea gravă', 1, 20),
+  field('trialRise', 'Cu cât cresc pragurile spre final (0 = deloc)', 0, 5),
   field('weakBelow', 'Bătrânii te ajută când ai sub', 0, 20),
   field('eldersPoints', 'Puncte primite prin ajutorul bătrânilor', 0, 10),
   field('firstEncouragementCost', 'Costul primei încurajări', 0, 5),
   field('secondEncouragementCost', 'Costul celei de-a doua la rând', 0, 5),
   field('laterEncouragementCost', 'Costul de la a treia încolo', 0, 5),
+  field(
+    'turnsWithoutCare',
+    'După câte mutări fără să te îngrijești de tine pierzi 1 punct (0 = niciodată)',
+    0,
+    10,
+  ),
   field('maxCards', 'Cărți în mână', 1, 6),
 ];
 

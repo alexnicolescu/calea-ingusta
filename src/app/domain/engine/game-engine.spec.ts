@@ -251,6 +251,42 @@ describe('trials', () => {
   });
 });
 
+describe('trials towards the end', () => {
+  const thresholdIn = (round: number, trialRise = 2) => {
+    const game = gameAt({ kind: 'roll' });
+    game.setup.values.trialRise = trialRise;
+    game.board = game.board.map(() => 'trial');
+    const { step } = play(
+      new GameEngine(SAMPLE_BANK, alwaysRolling(3)),
+      { ...game, round },
+      { type: 'roll' },
+    );
+    return step.kind === 'trial' ? step.threshold : null;
+  };
+
+  it.each([
+    [1, 11],
+    [4, 11],
+    [5, 12],
+    [9, 13],
+    [12, 13],
+  ])('ask in round %i for %i', (round, threshold) => {
+    expect(thresholdIn(round)).toBe(threshold);
+  });
+
+  it('stay the same when the host wants so', () => {
+    expect(thresholdIn(12, 0)).toBe(11);
+  });
+
+  it('are announced to everybody when they become harder', () => {
+    const game = { ...gameAt({ kind: 'endAction' }), queue: [], round: 4, activeIndex: 2 };
+    const titles = play(engine, game, { type: 'care' }).players.map(({ inbox }) =>
+      inbox.map(({ title }) => title),
+    );
+    for (const received of titles) expect(received).toContain('Încercările devin mai grele');
+  });
+});
+
 describe('the help of the elders', () => {
   const ask = (points: number) => {
     const game = { ...gameAt({ kind: 'roll' }), queue: [] };
@@ -304,6 +340,34 @@ describe('the end of a turn', () => {
     const game = { ...gameAt({ kind: 'endAction' }), queue: [] };
     game.players[0].encouragementStreak = 2;
     expect(play(engine, game, { type: 'care' }).players[0].encouragementStreak).toBe(0);
+  });
+
+  describe('without caring for yourself', () => {
+    const giving = (turnsWithoutCare: number, limit = 3) => {
+      const game = { ...gameAt({ kind: 'endAction' }), queue: [] };
+      game.setup.values.turnsWithoutCare = limit;
+      Object.assign(game.players[0], { turnsWithoutCare, cards: ['prayer'] });
+      return play(engine, game, { type: 'gift', playerId: game.players[1].id, card: 'prayer' })
+        .players[0];
+    };
+
+    it('weakens the player only from the third turn in a row', () => {
+      expect(giving(1)).toMatchObject({ points: 6, turnsWithoutCare: 2 });
+      expect(giving(2)).toMatchObject({ points: 5, turnsWithoutCare: 3 });
+      expect(giving(9, 0).points).toBe(6);
+    });
+
+    it('does not cost twice when encouraging already costs', () => {
+      const game = { ...gameAt({ kind: 'endAction' }), queue: [] };
+      Object.assign(game.players[0], { turnsWithoutCare: 2, encouragementStreak: 2 });
+      expect(play(engine, game, encourage(game)).players[0].points).toBe(3);
+    });
+
+    it('starts again after caring', () => {
+      const game = { ...gameAt({ kind: 'endAction' }), queue: [] };
+      game.players[0].turnsWithoutCare = 2;
+      expect(play(engine, game, { type: 'care' }).players[0].turnsWithoutCare).toBe(0);
+    });
   });
 
   it('trades a card for a card only when the partner agrees', () => {

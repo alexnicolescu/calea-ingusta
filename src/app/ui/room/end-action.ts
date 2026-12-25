@@ -15,6 +15,12 @@ type Plan = 'encourage' | 'gift' | 'trade';
   template: `
     @if (!plan()) {
       <h2>Ce faci la sfârșitul mutării?</h2>
+      @if (needsCare()) {
+        <p class="warning">
+          Nu te-ai mai îngrijit de tine de câteva mutări. Dacă amâni din nou, spiritualitatea ta
+          scade.
+        </p>
+      }
       <button type="button" class="button primary" (click)="done.emit({ type: 'care' })">
         Mă îngrijesc de mine
       </button>
@@ -54,6 +60,10 @@ type Plan = 'encourage' | 'gift' | 'trade';
       flex-direction: column;
       gap: 10px;
     }
+    .warning {
+      font-weight: 700;
+      color: var(--bad);
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -61,6 +71,7 @@ export class EndAction {
   readonly cards = input.required<CardType[]>();
   readonly others = input.required<PublicPlayer[]>();
   readonly cost = input.required<number>();
+  readonly needsCare = input(false);
   readonly done = output<Command>();
 
   protected readonly plan = signal<Plan | null>(null);

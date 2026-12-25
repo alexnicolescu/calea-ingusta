@@ -23,6 +23,11 @@ export function losePoints(player: Player, amount: number): void {
   player.points = Math.max(0, player.points - amount);
 }
 
+export function needsCare(game: GameContext, player: Player): boolean {
+  const limit = game.values.turnsWithoutCare;
+  return limit > 0 && player.turnsWithoutCare + 1 >= limit;
+}
+
 function isDiscouragedNow(game: GameContext, player: Player): boolean {
   return player === game.active && hasStatus(player, 'discouraged');
 }

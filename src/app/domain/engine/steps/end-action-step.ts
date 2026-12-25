@@ -8,6 +8,7 @@ import {
   gainPoints,
   giveCard,
   losePoints,
+  needsCare,
 } from '../player-rules';
 import { continueTurn } from '../turn-flow';
 import { StepHandler } from './step-handler';
@@ -42,13 +43,28 @@ function withTarget(game: GameContext, id: string, action: (target: Player) => v
 
 function careForYourself(game: GameContext): void {
   game.active.encouragementStreak = 0;
+  game.active.turnsWithoutCare = 0;
   continueTurn(game);
+}
+
+/** @param pointsLost what this turn already cost: nobody is weakened twice for the same thing */
+function postponeCare(game: GameContext, player: Player, pointsLost = 0): void {
+  if (needsCare(game, player) && pointsLost === 0) {
+    losePoints(player, 1);
+    game.notify(player, {
+      tone: 'bad',
+      title: 'Ai uitat de tine',
+      text: 'Spiritualitatea scade când nu o hrănești (−1). La următoarea mutare îngrijește-te de tine.',
+    });
+  }
+  player.turnsWithoutCare++;
 }
 
 function encourageAtOwnCost(game: GameContext, player: Player, target: Player): void {
   const cost = costToEncourage(game, player);
   losePoints(player, cost);
   if (cost > 0) player.encouragementStreak++;
+  postponeCare(game, player, cost);
   encourage(game, player, target);
   addCard(player, 'friend');
   continueTurn(game);
@@ -56,6 +72,7 @@ function encourageAtOwnCost(game: GameContext, player: Player, target: Player): 
 
 function giveAway(game: GameContext, player: Player, target: Player, card: CardType): void {
   if (!giveCard(game, player, target, card)) return;
+  postponeCare(game, player);
   const giftPoints = game.roundEvent.rules.giftPoints ?? 0;
   if (giftPoints > 0) {
     const gained = gainPoints(game, player, giftPoints);
@@ -66,5 +83,6 @@ function giveAway(game: GameContext, player: Player, target: Player, card: CardT
 
 function offerTrade(game: GameContext, player: Player, partner: Player, card: CardType): void {
   if (!isTransferable(card) || !player.cards.includes(card)) return;
+  postponeCare(game, player);
   game.goTo({ kind: 'trade', partnerId: partner.id, offered: card });
 }

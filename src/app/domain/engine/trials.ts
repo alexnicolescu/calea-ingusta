@@ -1,3 +1,4 @@
+import { roundRange } from '../content/game-lengths';
 import { TRIAL_SITUATIONS } from '../content/trial-situations';
 import { textFor } from '../model/pawn';
 import { Player } from '../model/player';
@@ -15,8 +16,14 @@ export function startTrial(game: GameContext, player: Player, level = randomLeve
     kind: 'trial',
     level,
     text: textFor(pick(game.random, TRIAL_SITUATIONS[level]), player.pawn.sex),
-    threshold: threshold + (game.roundEvent.rules.trialThreshold ?? 0),
+    threshold: threshold + trialRise(game) + (game.roundEvent.rules.trialThreshold ?? 0),
   });
+}
+
+/** Grows in equal steps towards the longest possible end, so that it does not betray the real one. */
+export function trialRise({ state, values }: GameContext, round = state.round): number {
+  const [, longest] = roundRange(state.setup.length, state.players.length);
+  return Math.floor(((values.trialRise + 1) * (round - 1)) / longest);
 }
 
 function randomLevel(game: GameContext): TrialLevel {

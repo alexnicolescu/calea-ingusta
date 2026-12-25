@@ -2,7 +2,7 @@ import { GameState } from '../model/game-state';
 import { Player } from '../model/player';
 import { GameView, Outcome, PrivateView, PublicStep } from '../model/views';
 import { GameContext } from './game-context';
-import { canAskElders, costToEncourage, mustDiscard } from './player-rules';
+import { canAskElders, costToEncourage, mustDiscard, needsCare } from './player-rules';
 import { QuestionBank } from './question-bank';
 import { lessonOf } from './quiz';
 import { systemRandom } from './random';
@@ -53,6 +53,7 @@ export function privateViewOf(
     cards: player.cards,
     statuses: player.statuses,
     encouragementCost: costToEncourage(game, player),
+    needsCare: needsCare(game, player),
     mustDiscard: mustDiscard(game, player),
     inbox: player.inbox,
     step: isPlaying && isStepFor(game, player) ? withoutOtherAnswers(step) : null,

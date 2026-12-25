@@ -101,6 +101,7 @@ export class GameEngine {
       cards: ['elders'],
       statuses: [],
       encouragementStreak: 0,
+      turnsWithoutCare: 0,
       hasPlenty: false,
       studyStreak: 0,
       asksForHelp: false,

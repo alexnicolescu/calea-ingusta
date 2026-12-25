@@ -6,7 +6,7 @@ import { QuestionLevel } from '../model/question';
 import { Step, StepKind, StepOf } from '../model/step';
 import { solutionOf } from './answer-checker';
 import { GameContext } from './game-context';
-import { canAskElders, costToEncourage, mustDiscard } from './player-rules';
+import { canAskElders, costToEncourage, mustDiscard, needsCare } from './player-rules';
 import { QuestionBank } from './question-bank';
 import { pick, Random, systemRandom } from './random';
 import { isStepFor } from './steps/step-registry';
@@ -41,6 +41,7 @@ const DECISIONS: { [K in StepKind]: Decision<K> } = {
   pickPlayer: (game, bot) => ({ type: 'pickPlayer', playerId: whomToHelp(game, bot).id }),
   notice: () => ({ type: 'continue' }),
   endAction: (game, bot) => {
+    if (needsCare(game, bot)) return { type: 'care' };
     const friend = whomToHelp(game, bot);
     return costToEncourage(game, bot) === 0 ||
       (canAffordToEncourage(game, bot) && wantsToEncourage(game, friend))

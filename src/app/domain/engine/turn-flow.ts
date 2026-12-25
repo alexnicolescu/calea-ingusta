@@ -1,8 +1,16 @@
 import { QUIET_ROUND, ROUND_EVENTS, RoundEvent } from '../content/round-events';
+import { NoticeContent } from '../model/notice';
 import { applyEffects } from './effects';
 import { GameContext } from './game-context';
 import { ageStatuses, hasStatus } from './player-rules';
 import { pickWeighted } from './random';
+import { trialRise } from './trials';
+
+const HARDER_TRIALS: NoticeContent = {
+  tone: 'info',
+  title: 'Încercările devin mai grele',
+  text: 'De acum îți trebuie cu 1 mai mult ca să reziști.',
+};
 
 export function startRound(game: GameContext): void {
   const { state } = game;
@@ -10,7 +18,9 @@ export function startRound(game: GameContext): void {
   state.activeIndex = 0;
   const event = pickWeighted(game.random, possibleEvents(state.roundEventId));
   state.roundEventId = event.id;
+  const hasRisen = state.round > 1 && trialRise(game) > trialRise(game, state.round - 1);
   for (const player of state.players) {
+    if (hasRisen) game.notify(player, HARDER_TRIALS);
     const summary = applyEffects(game, player, event.effects);
     if (summary) game.notify(player, { tone: 'good', title: event.name, text: summary });
   }

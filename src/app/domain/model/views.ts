@@ -63,6 +63,8 @@ export interface PrivateView {
   cards: CardType[];
   statuses: Status[];
   encouragementCost: number;
+  /** Another turn without caring for oneself weakens the player. */
+  needsCare: boolean;
   mustDiscard: boolean;
   inbox: Notice[];
   /** The current step, when it is this player's to handle. */

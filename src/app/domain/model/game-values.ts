@@ -16,12 +16,16 @@ export interface GameValues {
   minorSinPoints: number;
   minorThreshold: number;
   graveThreshold: number;
+  /** How much both thresholds grow until the longest possible end; zero for never. */
+  trialRise: number;
   /** With fewer points than this, the elders help even without a grave sin. */
   weakBelow: number;
   eldersPoints: number;
   firstEncouragementCost: number;
   secondEncouragementCost: number;
   laterEncouragementCost: number;
+  /** After so many turns without caring for oneself a point is lost; zero for never. */
+  turnsWithoutCare: number;
   maxCards: number;
 }
 
@@ -40,11 +44,13 @@ export const DEFAULT_VALUES: Readonly<GameValues> = {
   minorSinPoints: 2,
   minorThreshold: 11,
   graveThreshold: 14,
+  trialRise: 2,
   weakBelow: 6,
   eldersPoints: 2,
   firstEncouragementCost: 1,
   secondEncouragementCost: 2,
   laterEncouragementCost: 3,
+  turnsWithoutCare: 3,
   maxCards: 3,
 };
 
