@@ -77,10 +77,12 @@ describe('the question files', () => {
   });
 
   it('have sources that open on jw.org', () => {
-    check(({ sources }) =>
-      sources.every(
-        ({ label, url }) => label !== '' && /^https:\/\/(www|wol)\.jw\.org\//.test(url),
-      ),
+    check(
+      ({ sources }) =>
+        sources.length > 0 &&
+        sources.every(
+          ({ label, url }) => label !== '' && /^https:\/\/(www|wol)\.jw\.org\//.test(url),
+        ),
     );
   });
 });
