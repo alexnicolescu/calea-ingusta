@@ -1,42 +1,57 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { CardType } from '../../domain/model/card';
 import { Command } from '../../domain/model/command';
 import { StepOf } from '../../domain/model/step';
-import { Die } from '../shared/die';
+import { CardPicture } from '../shared/card-picture';
+import { RollingDie } from '../shared/rolling-die';
+
+/** What each card does in a trial. */
+const HELP: Partial<Record<CardType, string>> = {
+  friend: 'Cartea Prieten îți aduce +1. Se folosește singură.',
+  prayer: 'Dacă nu reușești, cu cartea Rugăciune mai dai o dată.',
+};
 
 @Component({
   selector: 'app-trial-form',
-  imports: [Die],
+  imports: [CardPicture, RollingDie],
   template: `
     <p class="level" [class.grave]="step().level === 'grave'">
       Încercare {{ step().level === 'grave' ? 'gravă' : 'minoră' }}
     </p>
     <h2>{{ step().text }}</h2>
     @if (step().failedAttempt; as attempt) {
-      <div class="row">
-        <app-die [side]="attempt.die" />
-        <p>
-          Cu tot cu spiritualitatea ta ai {{ attempt.total }}, iar pragul este
-          {{ step().threshold }}.
-          @if (attempt.total >= step().threshold) {
-            Dar cu 1 la zar cedezi mereu.
-          }
-        </p>
-      </div>
+      <app-rolling-die [side]="attempt.die" />
+      <p class="told">
+        Zar {{ attempt.die }} + spiritualitate {{ attempt.points }}
+        @if (attempt.friendBonus) {
+          + prieten {{ attempt.friendBonus }}
+        }
+        = {{ attempt.total }}, iar pragul este {{ step().threshold }}.
+        @if (attempt.total >= step().threshold) {
+          Dar cu 1 la zar cedezi mereu.
+        }
+      </p>
       <button
         type="button"
-        class="button primary"
+        class="button primary told"
         (click)="done.emit({ type: 'useCard', card: 'prayer' })"
       >
-        Mă rog și mai dau o dată
+        Folosesc cartea Rugăciune: mai dau o dată
       </button>
-      <button type="button" class="button" (click)="done.emit({ type: 'continue' })">
-        Nu folosesc cartea Rugăciune
+      <button type="button" class="button told" (click)="done.emit({ type: 'continue' })">
+        Nu o folosesc
       </button>
     } @else {
       <p>
-        Pragul este {{ step().threshold }}. Se adună zarul, spiritualitatea ta și un prieten, dacă
-        ai. Cu 6 la zar reziști mereu, iar cu 1 cedezi mereu.
+        Pragul este {{ step().threshold }}. Se adună zarul și spiritualitatea ta. Cu 6 la zar
+        reziști mereu, iar cu 1 cedezi mereu.
       </p>
+      @for (card of helpful(); track card.type) {
+        <div class="row">
+          <app-card-picture [class]="card.type" [type]="card.type" />
+          <p>{{ card.help }}</p>
+        </div>
+      }
       <button type="button" class="button primary" (click)="done.emit({ type: 'roll' })">
         Dau cu zarul
       </button>
@@ -54,6 +69,29 @@ import { Die } from '../shared/die';
       border-radius: 12px;
       background: #ffd866;
     }
+    app-rolling-die {
+      align-self: center;
+    }
+    /* The result is told only after the die has stopped. */
+    .told {
+      animation: tell 0.3s 1.1s both;
+    }
+    @keyframes tell {
+      from {
+        opacity: 0;
+      }
+    }
+    app-card-picture {
+      flex: 0 0 64px;
+      overflow: hidden;
+      border-radius: 9px;
+    }
+    .friend {
+      background: #b8406b;
+    }
+    .prayer {
+      background: #6d4aa0;
+    }
     .grave {
       background: var(--bad);
       color: #fff;
@@ -63,5 +101,13 @@ import { Die } from '../shared/die';
 })
 export class TrialForm {
   readonly step = input.required<StepOf<'trial'>>();
+  readonly cards = input.required<CardType[]>();
   readonly done = output<Command>();
+
+  protected readonly helpful = computed(() =>
+    [...new Set(this.cards())].flatMap((type) => {
+      const help = HELP[type];
+      return help ? [{ type, help }] : [];
+    }),
+  );
 }

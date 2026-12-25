@@ -85,7 +85,7 @@
       }
     }
     @case ('trial') {
-      <app-trial-form [step]="step" (done)="done.emit($event)" />
+      <app-trial-form [step]="step" [cards]="me().cards" (done)="done.emit($event)" />
     }
     @case ('choice') {
       <app-life-card [eventId]="step.eventId" />

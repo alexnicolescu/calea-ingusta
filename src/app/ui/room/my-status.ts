@@ -39,6 +39,9 @@ const STATUS_NAMES: Record<StatusKind, string> = {
           <p class="soft">{{ statusNames[status.kind] }} (mutări: {{ status.turns }})</p>
         }
         <app-card-list [cards]="me().cards" />
+        @if (me().cards.length) {
+          <p class="soft">Butonul pentru o carte apare când o poți folosi.</p>
+        }
       </section>
     }
     <div class="row">
