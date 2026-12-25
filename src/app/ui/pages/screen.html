@@ -6,7 +6,8 @@
   @if (game.phase === 'finished') {
     <app-finale [game]="game" />
   } @else {
-    <main class="table">
+    <main class="table" [attr.data-season]="season()">
+      <app-scenery [game]="game" />
       <app-board [game]="game" />
       <aside>
         <h1>Calea îngustă</h1>
@@ -18,6 +19,8 @@
           <app-turn-caption class="panel" [game]="game" />
         }
       </aside>
+      <app-round-announcement [round]="game.round" [eventId]="game.roundEventId" />
+      <app-confetti [occasion]="game.cheer?.id ?? null" />
     </main>
   }
 } @else {

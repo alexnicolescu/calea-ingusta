@@ -47,7 +47,8 @@ const STATUS_NAMES: Record<StatusKind, string> = {
         (keyup.space)="isOpen.set(false)"
         (contextmenu)="$event.preventDefault()"
       >
-        Punctele mele (ține apăsat)
+        Punctele și cărțile mele ({{ me().cards.length }})
+        <small>ține apăsat</small>
       </button>
       <button
         type="button"
@@ -92,7 +93,13 @@ const STATUS_NAMES: Record<StatusKind, string> = {
     .grave {
       color: var(--bad);
     }
+    .hold small {
+      font-weight: 400;
+      line-height: 1;
+    }
     .hold {
+      flex-direction: column;
+      gap: 2px;
       padding-inline: 8px;
       font-size: 0.95rem;
       touch-action: none;

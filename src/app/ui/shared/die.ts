@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
 /** Which of the nine places have a dot, for each side. */
-const DOTS: Record<number, number[]> = {
+export const DOTS: Record<number, number[]> = {
   1: [4],
   2: [0, 8],
   3: [0, 4, 8],

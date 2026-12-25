@@ -11,14 +11,17 @@ import {
 } from '@angular/core';
 import { Preferences } from '../../application/preferences';
 import { Sounds } from '../../application/sounds';
-import { roundEvent } from '../../domain/content/round-events';
-import { SQUARE_NAMES } from '../../domain/content/squares';
+import { SQUARE_DESCRIPTIONS, SQUARE_NAMES } from '../../domain/content/squares';
+import { SquareType } from '../../domain/model/square';
 import { GameView } from '../../domain/model/views';
 import { Pawn } from '../shared/pawn/pawn';
 import { Mood } from '../shared/pawn/pawn-appearance';
 import { SQUARE_COLORS, SquareIcon } from '../shared/square-icon';
+import { RollingDie } from '../shared/rolling-die';
+import { Decor } from './scenery/decor';
 import { layoutFor } from './board-layout';
 
+const ROLL_MILLISECONDS = 1500;
 const HOP_MILLISECONDS = 300;
 const CHEER_MILLISECONDS = 2600;
 
@@ -27,7 +30,7 @@ const PAWNS_IN_ROW = 4;
 
 @Component({
   selector: 'app-board',
-  imports: [Pawn, SquareIcon],
+  imports: [Decor, Pawn, RollingDie, SquareIcon],
   templateUrl: './board.html',
   styleUrl: './board.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -42,8 +45,12 @@ export class Board {
 
   protected readonly colors = SQUARE_COLORS;
   protected readonly names = SQUARE_NAMES;
+  protected readonly descriptions = SQUARE_DESCRIPTIONS;
+  /** The square whose meaning the player asked for. */
+  protected readonly explained = signal<SquareType | null>(null);
+  /** The die, as long as it is in the air. */
+  protected readonly rolled = signal<number | null>(null);
   protected readonly layout = computed(() => layoutFor(this.game().setup.boardSize));
-  protected readonly scenery = computed(() => roundEvent(this.game().roundEventId).scenery);
 
   /** Where the walking pawn is for now; the others stand on their own position. */
   private readonly walker = signal<{ playerId: string; position: number } | null>(null);
@@ -102,20 +109,27 @@ export class Board {
   private walk(): () => void {
     const move = this.game().lastMove;
     if (!move || !this.preferences.animations()) return () => undefined;
-    const { playerId, path } = move;
+    const { playerId, path, die } = move;
     let step = 0;
+    let timer: ReturnType<typeof setTimeout>;
+    this.explained.set(null);
     this.walking.emit(true);
     this.walker.set({ playerId, position: path[0] });
     const finish = () => {
-      clearInterval(timer);
+      clearTimeout(timer);
+      this.rolled.set(null);
       this.walker.set(null);
       this.walking.emit(false);
     };
-    const timer = setInterval(() => {
+    const hop = () => {
+      this.rolled.set(null);
       if (++step >= path.length) return finish();
       this.walker.set({ playerId, position: path[step] });
       this.sounds.play('hop');
-    }, HOP_MILLISECONDS);
+      timer = setTimeout(hop, HOP_MILLISECONDS);
+    };
+    this.rolled.set(die ?? null);
+    timer = setTimeout(hop, die ? ROLL_MILLISECONDS : HOP_MILLISECONDS);
     return () => {
       if (step < path.length) finish();
     };

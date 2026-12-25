@@ -8,6 +8,8 @@ export interface Notice {
   title: string;
   text: string;
   lesson?: Lesson;
+  /** What the die showed, when it decided. */
+  die?: number;
 }
 
 export type NoticeContent = Omit<Notice, 'id'>;

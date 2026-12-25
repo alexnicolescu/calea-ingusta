@@ -1,21 +1,29 @@
-<div class="land" [class]="scenery()" [style.--ratio]="layout().width / layout().height">
+<div class="land" [style.--ratio]="layout().width / layout().height">
   <svg
     class="ground"
     [attr.viewBox]="'0 0 ' + layout().width + ' ' + layout().height"
     role="img"
     aria-label="Tabla de joc"
   >
+    <path [attr.d]="layout().river" class="river" />
     <path [attr.d]="layout().road" class="road-edge" />
     <path [attr.d]="layout().road" class="road" />
-    @for (bush of layout().bushes; track $index) {
-      <g [attr.transform]="'translate(' + bush.x + ' ' + bush.y + ')'">
-        <circle cx="-5" cy="1" r="6" fill="#3f9464" />
-        <circle cx="5" cy="1" r="6" fill="#3f9464" />
-        <circle cy="-3" r="7" fill="#56ab78" />
+    @for (bridge of layout().bridges; track $index) {
+      <g class="bridge" [attr.transform]="'translate(' + bridge.x + ' ' + bridge.y + ')'">
+        <path d="M-15 -10 H15 M-15 -3.500 H15 M-15 3 H15 M-15 9.500 H15" class="planks" />
+        <path d="M-17 -15 V15 M17 -15 V15" class="rails" />
       </g>
+    }
+    @for (item of layout().decor; track $index) {
+      <g
+        [appDecor]="item.type"
+        [attr.transform]="'translate(' + item.x + ' ' + item.y + ') scale(0.82)'"
+      />
     }
     @for (type of game().board; track $index) {
       <g
+        class="square"
+        (click)="explained.set(type)"
         [attr.transform]="
           'translate(' + layout().points[$index].x + ' ' + layout().points[$index].y + ')'
         "
@@ -48,4 +56,16 @@
       }
     </div>
   }
+  @if (rolled(); as side) {
+    <app-rolling-die [side]="side" />
+  }
 </div>
+@if (explained(); as type) {
+  <button type="button" class="panel about" (click)="explained.set(null)">
+    <svg [appSquareIcon]="type" [style.background]="colors[type]"></svg>
+    <span>
+      <strong>{{ names[type] }}</strong>
+      {{ descriptions[type] }}
+    </span>
+  </button>
+}

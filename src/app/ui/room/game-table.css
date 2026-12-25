@@ -1,5 +1,7 @@
 :host {
   position: relative;
+  isolation: isolate;
+  --covered-below: calc(130px + env(safe-area-inset-bottom));
   display: grid;
   /* The last row is only as high as the shortest sheet; longer ones rise over the board. */
   grid-template: auto minmax(0, 1fr) 148px / minmax(0, 1fr);

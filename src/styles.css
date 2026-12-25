@@ -18,6 +18,62 @@
   --title-font: 'Baloo 2', Nunito, sans-serif;
 }
 
+/* The colours of the place where the game is played. Without a season it is spring. */
+:root,
+[data-season='spring'] {
+  --sky-high: #9fd8ec;
+  --sky-low: #e4f6ee;
+  --hill: #a5d7a4;
+  --meadow: #8bcb8f;
+  --leaf: #4fa868;
+  --leaf-light: #6cbf7d;
+  --cap: #fbc9da;
+  --cap-opacity: 1;
+  --snow-opacity: 0;
+  --flower: #f48fb1;
+  --flower-opacity: 1;
+  --river: #6fbfe0;
+  --window: #9ed3e6;
+}
+[data-season='summer'] {
+  --sky-high: #7fcbef;
+  --sky-low: #dcf3f0;
+  --hill: #94cf92;
+  --meadow: #76bf80;
+  --leaf: #3a915b;
+  --leaf-light: #55aa70;
+  --cap: #e4573f;
+  --cap-opacity: 0.9;
+  --flower: #fff3a8;
+}
+[data-season='autumn'] {
+  --sky-high: #c3d6de;
+  --sky-low: #fbe9cd;
+  --hill: #dcc487;
+  --meadow: #c4b26b;
+  --leaf: #c8692a;
+  --leaf-light: #e39a3b;
+  --cap: #f0c04d;
+  --cap-opacity: 0.8;
+  --flower: #b5563a;
+  --flower-opacity: 0.8;
+  --window: #ffdf8c;
+}
+[data-season='winter'] {
+  --sky-high: #a9c3d8;
+  --sky-low: #eef4f8;
+  --hill: #d3e2ea;
+  --meadow: #e3edf2;
+  --leaf: #8b7a6c;
+  --leaf-light: #a09183;
+  --cap: #ffffff;
+  --cap-opacity: 1;
+  --snow-opacity: 1;
+  --flower-opacity: 0;
+  --river: #b5dcec;
+  --window: #ffdf8c;
+}
+
 *,
 *::before,
 *::after {
@@ -118,6 +174,11 @@ select {
   text-decoration: none;
   color: var(--ink);
   cursor: pointer;
+  transition: transform 0.12s;
+}
+
+.button:active:enabled {
+  transform: scale(0.97);
 }
 
 .button:disabled {

@@ -11,6 +11,7 @@ import {
 import { TurnSignal } from '../../application/turn-signal';
 import { Command } from '../../domain/model/command';
 import { GameView, PrivateView } from '../../domain/model/views';
+import { Confetti } from '../shared/confetti';
 import { Board } from './board';
 import { CardList } from './card-list';
 import { Inbox } from './inbox';
@@ -19,6 +20,9 @@ import { MyStep } from './my-step';
 import { PausePanel } from './pause-panel';
 import { PlayerStrip } from './player-strip';
 import { RoundBanner } from './round-banner';
+import { RoundAnnouncement } from './round-announcement';
+import { Scenery } from './scenery/scenery';
+import { seasonOf } from './scenery/season';
 import { TurnCaption } from './turn-caption';
 
 /** The game on a player's phone. */
@@ -27,16 +31,20 @@ import { TurnCaption } from './turn-caption';
   imports: [
     Board,
     CardList,
+    Confetti,
     Inbox,
     MyStatus,
     MyStep,
     PausePanel,
     PlayerStrip,
+    RoundAnnouncement,
     RoundBanner,
+    Scenery,
     TurnCaption,
   ],
   templateUrl: './game-table.html',
   styleUrl: './game-table.css',
+  host: { '[attr.data-season]': 'season()' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GameTable {
@@ -53,11 +61,19 @@ export class GameTable {
 
   /** Nothing covers the board while a pawn is on its way. */
   protected readonly isWalking = signal(false);
+  protected readonly season = computed(() => seasonOf(this.game()));
   protected readonly isMyMove = computed(() => this.me().step !== null);
   protected readonly hasQuestion = computed(() => !!this.game().step.question);
   protected readonly myself = computed(() =>
     this.game().players.find(({ id }) => id === this.myId()),
   );
+
+  /** Known only to this player, so it is celebrated only on this phone. */
+  protected readonly enduredTrial = computed(() => {
+    const step = this.me().step;
+    const hasEndured = step?.kind === 'notice' && step.notice.die && step.notice.tone === 'good';
+    return hasEndured ? this.game().step.id : null;
+  });
 
   constructor() {
     const turnSignal = inject(TurnSignal);

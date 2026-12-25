@@ -34,7 +34,7 @@ function attempt(game: GameContext, step: StepOf<'trial'>, player: Player): void
   const result: TrialAttempt = { die, points: player.points, friendBonus, total, passed };
   if (passed) endure(game, step, player, result);
   else if (player.cards.includes('prayer')) game.goTo({ ...step, failedAttempt: result });
-  else yieldToTrial(game, { ...step, failedAttempt: result }, player);
+  else yieldToTrial(game, { ...step, failedAttempt: result }, player, die);
 }
 
 function endures(die: number, total: number, threshold: number): boolean {
@@ -53,13 +53,20 @@ function endure(
     kind: 'notice',
     notice: {
       tone: 'good',
+      die: result.die,
       title: 'Ai rezistat!',
-      text: `${describe(result, step.threshold)}. Ai rămas pe calea îngustă (+${gained}).`,
+      text: `${describe(result, step.threshold)}. Ai rămas pe calea îngustă${gained > 0 ? ` (+${gained})` : ''}.`,
     },
   });
 }
 
-function yieldToTrial(game: GameContext, step: StepOf<'trial'>, player: Player): void {
+/** @param die given only if the player has not seen it yet */
+function yieldToTrial(
+  game: GameContext,
+  step: StepOf<'trial'>,
+  player: Player,
+  die?: number,
+): void {
   const roll = step.failedAttempt ? `${describe(step.failedAttempt, step.threshold)}. ` : '';
   const isGrave = step.level === 'grave';
   if (isGrave) {
@@ -72,6 +79,7 @@ function yieldToTrial(game: GameContext, step: StepOf<'trial'>, player: Player):
     kind: 'notice',
     notice: {
       tone: 'bad',
+      ...(die && { die }),
       title: isGrave ? 'Ai căzut într-un păcat grav' : 'Ai cedat',
       text: isGrave
         ? `${roll}Nu mai poți câștiga puncte până nu folosești cartea Ajutorul bătrânilor.`

@@ -1,0 +1,138 @@
+:host {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--meadow);
+  transition: background-color 2s;
+  pointer-events: none;
+}
+.sky {
+  overflow: visible;
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: clamp(170px, 30%, 320px);
+  background: linear-gradient(var(--sky-high), var(--sky-low));
+}
+@media (min-width: 760px) {
+  .sky {
+    height: 17%;
+  }
+}
+.meadow {
+  position: absolute;
+  right: 0;
+  bottom: var(--covered-below, 0);
+  width: var(--meadow-width, 100%);
+  max-height: 24%;
+}
+.sun {
+  fill: #ffe08a;
+}
+.cloud {
+  position: absolute;
+  left: 10%;
+  top: 9%;
+  width: 84px;
+  fill: #fff;
+  opacity: 0.85;
+  animation: drift 40s ease-in-out infinite alternate;
+}
+.slow {
+  left: 58%;
+  top: 15%;
+  width: 62px;
+  animation-duration: 60s;
+  animation-direction: alternate-reverse;
+}
+.hill {
+  fill: var(--meadow);
+  transition: fill 2s;
+}
+.far {
+  fill: var(--hill);
+}
+/* The event of the round changes the light over the whole place. */
+.light {
+  position: absolute;
+  inset: 0;
+  background: #24305e;
+  opacity: 0;
+  transition: opacity 1.5s;
+}
+:host(.feast) .light {
+  background: #ffd866;
+  opacity: 0.2;
+}
+:host(.evening) .light {
+  opacity: 0.34;
+}
+:host(.storm) .light {
+  background: #33485a;
+  opacity: 0.42;
+}
+:host(.dusk) .light {
+  background: #6b3a4a;
+  opacity: 0.3;
+}
+i {
+  position: absolute;
+  top: -20px;
+  width: 9px;
+  height: 9px;
+  opacity: 0;
+  animation: fall linear infinite;
+}
+.petal {
+  border-radius: 80% 10%;
+  background: #f7bfd2;
+}
+.fallen {
+  border-radius: 80% 10%;
+  background: #d9762b;
+}
+.flake {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+}
+.rain {
+  width: 2px;
+  height: 18px;
+  background: #cfe3ee;
+  animation-name: rain;
+}
+@keyframes drift {
+  to {
+    transform: translateX(46px);
+  }
+}
+@keyframes fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+  8%,
+  80% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(26px, 50vh, 0) rotate(180deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-8px, 100vh, 0) rotate(360deg);
+  }
+}
+@keyframes rain {
+  0% {
+    opacity: 0.7;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0.4;
+    transform: translate3d(-30px, 105vh, 0);
+  }
+}

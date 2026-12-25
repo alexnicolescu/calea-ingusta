@@ -1,11 +1,16 @@
 .table {
+  /* Beside the board, not behind it. */
+  --meadow-width: 40%;
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr);
+  grid-template: minmax(0, 1fr) / minmax(0, 3fr) minmax(300px, 2fr);
   gap: 24px;
   height: 100dvh;
   padding: 20px;
 }
 aside {
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -53,6 +58,7 @@ li app-pawn {
 }
 @media (max-width: 760px) {
   .table {
+    --meadow-width: 100%;
     grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
   }
   h1 {

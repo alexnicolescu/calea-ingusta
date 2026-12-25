@@ -50,7 +50,7 @@ export const RULES_SLIDES: RulesSlide[] = [
     presenter: 'brother',
     mood: 'happy',
     title: 'Rândul tău',
-    text: 'Dai cu zarul și rezolvi căsuța pe care ajungi. La sfârșit alegi un singur lucru: te îngrijești de tine, încurajezi pe cineva, dăruiești o carte sau propui un schimb.',
+    text: 'Dai cu zarul și rezolvi căsuța pe care ajungi. Atinge oricare căsuță ca să afli ce este. La sfârșit alegi un singur lucru: te îngrijești de tine, încurajezi pe cineva, dăruiești o carte sau propui un schimb.',
   },
   {
     presenter: 'sister',

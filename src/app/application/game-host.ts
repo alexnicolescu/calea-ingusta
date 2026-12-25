@@ -16,7 +16,7 @@ import { ReceivedCommand, RoomRepository } from '../infrastructure/room-reposito
 import { readStored, removeStored, writeStored } from './stored-signal';
 
 /** Time for the pawn to walk and for the network, on top of the time to decide. */
-const GRACE_SECONDS = 4;
+const GRACE_SECONDS = 6;
 const SECONDS_UNTIL_SKIPPED = 60;
 
 /** Bots wait, so that people can see the pawn walk and read the question. */

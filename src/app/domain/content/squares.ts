@@ -13,6 +13,17 @@ export const SQUARE_NAMES: Record<SquareType, string> = {
   free: 'Căsuță liberă',
 };
 
+export const SQUARE_DESCRIPTIONS: Record<SquareType, string> = {
+  trial: 'Dai cu zarul. Cu cât ești mai puternic spiritual, cu atât reziști mai ușor.',
+  bible: 'O întrebare din Biblie. Un răspuns corect te întărește.',
+  history: 'O întrebare despre istoria organizației. Un răspuns corect te întărește.',
+  meeting: 'O întrebare legată de întruniri. Câștigi puncte și o carte.',
+  preaching: 'O întrebare legată de predicare. Câștigi puncte și o carte.',
+  encouragement: 'Încurajezi pe cineva, fără să te coste nimic.',
+  surprise: 'Se poate întâmpla orice: un eveniment, o întrebare sau o încercare.',
+  free: 'Nu se întâmplă nimic. Îți tragi sufletul.',
+};
+
 /** On the board, a free square follows after every so many squares with an event. */
 export const EVENTS_BEFORE_FREE = 2;
 

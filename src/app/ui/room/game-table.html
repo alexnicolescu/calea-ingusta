@@ -1,3 +1,4 @@
+<app-scenery [game]="game()" />
 <header [inert]="game().isPaused">
   <div class="row">
     <app-round-banner [round]="game().round" [eventId]="game().roundEventId" />
@@ -59,6 +60,10 @@
   }
   <app-inbox [notices]="me().inbox" [held]="hasQuestion()" />
 </div>
+
+<app-round-announcement [round]="game().round" [eventId]="game().roundEventId" />
+<app-confetti [occasion]="game().cheer?.id ?? null" />
+<app-confetti [occasion]="enduredTrial()" [delay]="1100" />
 
 @if (game().isPaused) {
   <app-pause-panel [isHost]="isHost()" (resumed)="resumed.emit()" (ended)="ended.emit()" />
