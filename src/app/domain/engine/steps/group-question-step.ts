@@ -1,5 +1,5 @@
 import { StepOf } from '../../model/step';
-import { isCorrect } from '../answer-checker';
+import { shareOf } from '../answer-checker';
 import { GameContext } from '../game-context';
 import { gainPoints } from '../player-rules';
 import { lessonOf, rememberMissed } from '../quiz';
@@ -28,15 +28,20 @@ function finish(game: GameContext, step: StepOf<'groupQuestion'>): void {
   const lesson = lessonOf(game.questions, question.id);
   for (const player of game.state.players) {
     const answer = step.answers[player.id];
-    const isRight = answer !== undefined && isCorrect(question, answer);
-    if (isRight) player.journey.rightAnswers++;
-    else rememberMissed(game, player, question.id);
+    const share = answer === undefined ? 0 : shareOf(question, answer);
+    if (share === 1) player.journey.rightAnswers++;
+    if (share === 0) rememberMissed(game, player, question.id);
     game.notify(player, {
-      tone: isRight ? 'good' : 'info',
-      title: isRight ? 'Corect!' : 'Nu este corect',
-      text: isRight ? `+${gainPoints(game, player, GROUP_QUESTION_POINTS)}` : 'Iată ce învățăm:',
+      tone: share > 0 ? 'good' : 'info',
+      title: titleFor(share),
+      text: share > 0 ? `+${gainPoints(game, player, GROUP_QUESTION_POINTS)}` : 'Iată ce învățăm:',
       lesson,
     });
   }
   continueTurn(game);
+}
+
+function titleFor(share: number): string {
+  if (share === 1) return 'Corect!';
+  return share > 0 ? 'Aproape!' : 'Nu este corect';
 }

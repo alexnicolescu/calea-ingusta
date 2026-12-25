@@ -54,6 +54,41 @@ export function gradeRight(
   };
 }
 
+/** The points for a share of the answer, at least one if there are any. */
+export function partOf(points: number, share: number): number {
+  return share === 0 ? 0 : Math.min(points, Math.max(1, Math.round(points * share)));
+}
+
+/** Rewards an answer that is partly right: only with points, and only with some of them. */
+export function gradePart(
+  game: GameContext,
+  player: Player,
+  { questionId, reward, partnerId }: { questionId: string; reward: Reward; partnerId?: string },
+  share: number,
+): StepOf<'notice'> {
+  const points = partOf(reward.points, share);
+  const gained = gainPoints(game, player, points);
+  const lesson = lessonOf(game.questions, questionId);
+  const partner = partnerId && game.player(partnerId);
+  if (partner) {
+    game.notify(partner, {
+      tone: 'good',
+      title: CARDS.familyWorship.name,
+      text: `Ați știut o parte împreună (+${gainPoints(game, partner, points)}).`,
+      lesson,
+    });
+  }
+  return {
+    kind: 'notice',
+    notice: {
+      tone: 'good',
+      title: 'Aproape!',
+      text: gained > 0 ? `+${gained}` : 'Ai știut o parte din răspuns.',
+      lesson,
+    },
+  };
+}
+
 export function gradeWrong(
   game: GameContext,
   player: Player,

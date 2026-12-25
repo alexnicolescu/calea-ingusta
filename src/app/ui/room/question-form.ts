@@ -2,11 +2,14 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
 import { Answer, QuestionCategory, QuestionLevel, QuestionView } from '../../domain/model/question';
 import { ChoiceAnswer } from './answers/choice-answer';
 import { Clues } from './answers/clues';
+import { EstimateAnswer } from './answers/estimate-answer';
 import { LettersAnswer } from './answers/letters-answer';
 import { MapAnswer } from './answers/map-answer';
 import { MatchAnswer } from './answers/match-answer';
+import { NameThreeAnswer } from './answers/name-three-answer';
 import { OrderAnswer } from './answers/order-answer';
 import { TextAnswer } from './answers/text-answer';
+import { VerseAnswer } from './answers/verse-answer';
 
 const CATEGORY_NAMES: Record<QuestionCategory, string> = {
   bible: 'Biblia',
@@ -20,7 +23,18 @@ const LEVEL_NAMES: Record<QuestionLevel, string> = { easy: 'ușor', medium: 'med
 /** A question and the way to answer it; read-only for those who only watch. */
 @Component({
   selector: 'app-question-form',
-  imports: [ChoiceAnswer, Clues, LettersAnswer, MapAnswer, MatchAnswer, OrderAnswer, TextAnswer],
+  imports: [
+    ChoiceAnswer,
+    Clues,
+    EstimateAnswer,
+    LettersAnswer,
+    MapAnswer,
+    MatchAnswer,
+    NameThreeAnswer,
+    OrderAnswer,
+    TextAnswer,
+    VerseAnswer,
+  ],
   template: `
     <p class="soft">{{ caption() }}</p>
     <h2>{{ view().prompt }}</h2>
@@ -71,6 +85,25 @@ const LEVEL_NAMES: Record<QuestionLevel, string> = { easy: 'ușor', medium: 'med
           [readOnly]="readOnly()"
           (answered)="answered.emit($event)"
         />
+      }
+      @case ('verse') {
+        <app-verse-answer
+          [words]="view().options"
+          [readOnly]="readOnly()"
+          (answered)="answered.emit($event)"
+        />
+      }
+      @case ('estimate') {
+        <app-estimate-answer
+          [range]="view().range!"
+          [readOnly]="readOnly()"
+          (answered)="answered.emit($event)"
+        />
+      }
+      @case ('nameThree') {
+        @if (!readOnly()) {
+          <app-name-three-answer (answered)="answered.emit($event)" />
+        }
       }
       @case ('text')
       @case ('whoAmI') {

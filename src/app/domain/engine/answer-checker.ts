@@ -1,4 +1,4 @@
-import { Answer, Question } from '../model/question';
+import { Answer, EstimateQuestion, NameThreeQuestion, Question } from '../model/question';
 
 export const TRUE = 'Adevărat';
 export const FALSE = 'Fals';
@@ -36,10 +36,51 @@ const NUMBER_WORDS: Readonly<Record<string, string>> = {
 
 const MULTIPLIERS = ['suta', 'sute', 'mie', 'mii', 'milion', 'milioane'];
 
+export const HOW_MANY_TO_NAME = 3;
+
+/** How far from the answer, as a part of the whole line, and how much that is still worth. */
+const CLOSE_ENOUGH = [
+  { distance: 0, share: 1 },
+  { distance: 0.03, share: 2 / 3 },
+  { distance: 0.1, share: 1 / 3 },
+];
+
+/** @returns 1 for a right answer, 0 for a wrong one, or a part for one that is partly right */
+export function shareOf(question: Question, answer: Answer): number {
+  switch (question.format) {
+    case 'nameThree':
+      return howManyNamed(question, [answer].flat()) / HOW_MANY_TO_NAME;
+    case 'estimate':
+      return closenessOf(question, Number(answer || NaN));
+    default:
+      return isCorrect(question, answer) ? 1 : 0;
+  }
+}
+
+function howManyNamed({ accepted }: NameThreeQuestion, answers: string[]): number {
+  const named = answers.map((answer) => {
+    const indexWhere = (isSame: (name: string, given: string) => boolean) =>
+      accepted.findIndex((names) => names.some((name) => isSame(name, answer)));
+    // Ioram and Iotam are almost the same, so whoever wrote it well comes first.
+    const exact = indexWhere((name, given) => normalize(name) === normalize(given));
+    return exact >= 0 ? exact : indexWhere(isSameText);
+  });
+  return Math.min(new Set(named.filter((index) => index >= 0)).size, HOW_MANY_TO_NAME);
+}
+
+function closenessOf({ answer, range }: EstimateQuestion, guess: number): number {
+  const distance = Math.abs(guess - answer) / (range.max - range.min);
+  return CLOSE_ENOUGH.find((step) => distance <= step.distance)?.share ?? 0;
+}
+
 export function isCorrect(question: Question, answer: Answer): boolean {
   switch (question.format) {
+    case 'nameThree':
+    case 'estimate':
+      return shareOf(question, answer) === 1;
     case 'order':
     case 'match':
+    case 'verse':
       return sameList(solutionOf(question), answer);
     case 'text':
     case 'whoAmI':
@@ -67,7 +108,18 @@ export function solutionOf(question: Question): Answer {
     case 'text':
     case 'whoAmI':
       return question.accepted[0];
+    case 'nameThree':
+      return question.accepted.slice(0, HOW_MANY_TO_NAME).map(([name]) => name);
+    case 'verse':
+      return wordsOf(question.text);
+    case 'estimate':
+      return String(question.answer);
   }
+}
+
+/** Without the marks that would tell which word comes where. */
+function wordsOf(verse: string): string[] {
+  return verse.replace(/[.,;:!?„”]/g, '').split(' ');
 }
 
 /** The answer as a text to read. */
@@ -77,6 +129,10 @@ export function rightAnswer(question: Question): string {
       return question.answerNote ?? question.items.join(' → ');
     case 'match':
       return question.pairs.map(([left, right]) => `${left} – ${right}`).join('; ');
+    case 'nameThree':
+      return question.accepted.map(([name]) => name).join(', ');
+    case 'verse':
+      return question.text;
     default:
       return String(solutionOf(question));
   }

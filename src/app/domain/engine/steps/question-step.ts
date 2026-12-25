@@ -1,16 +1,16 @@
 import { Answer, ViewFormat } from '../../model/question';
 import { StepOf } from '../../model/step';
-import { isCorrect } from '../answer-checker';
+import { shareOf } from '../answer-checker';
 import { GameContext } from '../game-context';
 import { takeCard } from '../player-rules';
-import { pointsForClues } from '../quiz';
+import { isBlank, pointsForClues } from '../quiz';
 import { withHint, withNextClue } from '../question-view';
 import { continueTurn } from '../turn-flow';
-import { gradeRight, gradeWrong } from './grading';
+import { gradePart, gradeRight, gradeWrong, partOf } from './grading';
 import { StepHandler } from './step-handler';
 
 /** Only here may a right answer look wrong. */
-const TYPED: ViewFormat[] = ['text', 'whoAmI'];
+const TYPED: ViewFormat[] = ['text', 'whoAmI', 'nameThree'];
 
 export const questionStep: StepHandler<'question'> = {
   seconds: (step) => step.seconds,
@@ -26,16 +26,28 @@ export const questionStep: StepHandler<'question'> = {
 function grade(game: GameContext, step: StepOf<'question'>, answer: Answer): void {
   const question = game.questions.get(step.questionId);
   game.state.closedQuestion = { stepId: game.state.stepId, question };
-  if (isCorrect(question, answer)) {
+  const share = shareOf(question, answer);
+  if (share === 1) {
     game.doFirst(gradeRight(game, game.active, step));
     continueTurn(game);
     return;
   }
-  game.doFirst(gradeWrong(game, game.active, question, step.partnerId));
+  const { questionId, reward, partnerId } = step;
+  game.doFirst(
+    share > 0
+      ? gradePart(game, game.active, step, share)
+      : gradeWrong(game, game.active, question, partnerId),
+  );
   continueTurn(game);
-  if (TYPED.includes(step.view.format) && typeof answer === 'string' && answer.trim()) {
-    const { questionId, reward, partnerId } = step;
-    game.state.dispute = { playerId: game.active.id, questionId, reward, partnerId, answer };
+  if (TYPED.includes(step.view.format) && !isBlank(answer)) {
+    game.state.dispute = {
+      playerId: game.active.id,
+      questionId,
+      // What was already given is not given again.
+      reward: { ...reward, points: reward.points - partOf(reward.points, share) },
+      partnerId,
+      answer: [answer].flat().join(', '),
+    };
   }
 }
 

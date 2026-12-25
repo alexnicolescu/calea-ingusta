@@ -15,6 +15,8 @@ const CATEGORIES: QuestionCategory[] = ['bible', 'history', 'meeting', 'preachin
 const AUXILIARY_PIONEER_POINTS = 2;
 const NEW_LANGUAGE_POINTS = 1;
 const PART_OF_TIME_TO_JUDGE = 0.75;
+/** They take too long, or need clues, for a question that everybody waits for. */
+const NOT_FOR_EVERYBODY: Question['format'][] = ['whoAmI', 'nameThree'];
 /** A format with many questions counts as one with so many, so that the others come up too. */
 const MOST_WEIGHT_OF_FORMAT = 40;
 /** The help of the elders twice, because everybody may come to need it. */
@@ -41,7 +43,7 @@ export function askQuestion(game: GameContext, player: Player, category: Questio
 
 export function askEverybody(game: GameContext): void {
   const category = pick(game.random, CATEGORIES);
-  const question = drawQuestion(game, { category, level: 'easy', without: 'whoAmI' });
+  const question = drawQuestion(game, { category, level: 'easy', without: NOT_FOR_EVERYBODY });
   game.doFirst({
     kind: 'groupQuestion',
     questionId: question.id,
@@ -87,15 +89,34 @@ export function pointsForClues({ values }: GameContext, clues: number): number {
 /** @returns undefined when the level of the question decides */
 function pointsFor(game: GameContext, { format, category }: Question): number | undefined {
   if (!isAboutStudy(category)) return undefined;
-  if (format === 'whoAmI') return pointsForClues(game, 1);
-  // Half of those who only guess are right.
-  return format === 'trueFalse' ? game.values.easyPoints : undefined;
+  switch (format) {
+    case 'whoAmI':
+      return pointsForClues(game, 1);
+    // Most players get only a part of these.
+    case 'nameThree':
+    case 'estimate':
+      return game.values.hardPoints;
+    // Half of those who only guess are right.
+    case 'trueFalse':
+      return game.values.easyPoints;
+    default:
+      return undefined;
+  }
 }
 
 function secondsForQuestion({ values }: GameContext, { format, level }: Question): number {
-  if (format === 'whoAmI') return values.hardSeconds;
-  if (format === 'trueFalse') return Math.ceil(values.easySeconds * PART_OF_TIME_TO_JUDGE);
-  return secondsForLevel(values, level);
+  const seconds = secondsForLevel(values, level);
+  switch (format) {
+    case 'whoAmI':
+    case 'nameThree':
+      return values.hardSeconds;
+    case 'verse':
+      return Math.max(seconds, values.mediumSeconds);
+    case 'trueFalse':
+      return Math.ceil(values.easySeconds * PART_OF_TIME_TO_JUDGE);
+    default:
+      return seconds;
+  }
 }
 
 export function rememberMissed(game: GameContext, player: Player, questionId: string): void {
@@ -109,7 +130,7 @@ export function forgetMissed(game: GameContext, player: Player, questionId: stri
 }
 
 export function isBlank(answer: Answer): boolean {
-  return answer.length === 0;
+  return [answer].flat().every((text) => text.trim() === '');
 }
 
 function rewardFor(

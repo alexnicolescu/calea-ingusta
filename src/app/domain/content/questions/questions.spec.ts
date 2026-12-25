@@ -1,3 +1,4 @@
+import { HOW_MANY_TO_NAME, shareOf } from '../../engine/answer-checker';
 import { viewOf } from '../../engine/question-view';
 import { Question } from '../../model/question';
 import { seededRandom } from '../../testing/game-fixtures';
@@ -74,6 +75,32 @@ describe('the question files', () => {
         (question.format !== 'text' && question.format !== 'whoAmI') ||
         (question.accepted.length > 0 && question.accepted.every((text) => text.trim() !== '')),
     );
+  });
+
+  it('have at least three different things to name, each with an answer that is not empty', () => {
+    check(
+      (question) =>
+        question.format !== 'nameThree' ||
+        (question.accepted.length >= HOW_MANY_TO_NAME &&
+          question.accepted.every((names) => names.length > 0 && names.every(Boolean))),
+    );
+  });
+
+  it('have verses with enough words, but not too many for a phone', () => {
+    check((question) => {
+      if (question.format !== 'verse') return true;
+      const { length } = viewOf(question, seededRandom(1)).options;
+      return length >= 5 && length <= 12;
+    });
+  });
+
+  it('have numbers on the line, but not where the choice starts', () => {
+    check((question) => {
+      if (question.format !== 'estimate') return true;
+      const { answer, range } = question;
+      const middle = Math.round((range.min + range.max) / 2);
+      return answer >= range.min && answer <= range.max && shareOf(question, String(middle)) === 0;
+    });
   });
 
   it('have sources that open on jw.org', () => {

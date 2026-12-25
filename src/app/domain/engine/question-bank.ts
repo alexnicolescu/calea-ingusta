@@ -3,8 +3,8 @@ import { Question, QuestionCategory, QuestionLevel } from '../model/question';
 export interface QuestionFilter {
   category: QuestionCategory;
   level: QuestionLevel;
-  /** A format that does not fit. */
-  without?: Question['format'];
+  /** Formats that do not fit. */
+  without?: Question['format'][];
 }
 
 export class QuestionBank {
@@ -20,10 +20,12 @@ export class QuestionBank {
     return question;
   }
 
-  find({ category, level, without }: QuestionFilter): Question[] {
+  find({ category, level, without = [] }: QuestionFilter): Question[] {
     return [...this.byId.values()].filter(
       (question) =>
-        question.category === category && question.level === level && question.format !== without,
+        question.category === category &&
+        question.level === level &&
+        !without.includes(question.format),
     );
   }
 }

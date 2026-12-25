@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
-import { isCorrect } from '../../domain/engine/answer-checker';
+import { shareOf } from '../../domain/engine/answer-checker';
 import { lessonAbout } from '../../domain/engine/quiz';
 import { Answer } from '../../domain/model/question';
 import { StepKind } from '../../domain/model/step';
@@ -59,7 +59,9 @@ const DOING: Record<StepKind, string> = {
         <app-question-form [question]="question" (answered)="answer($event)" />
       }
     } @else if (result(); as result) {
-      <h2 [class.good]="result.isRight">{{ result.isRight ? 'Ai știut!' : 'Nu este corect' }}</h2>
+      <h2 [class.good]="result.share > 0">
+        {{ result.share === 1 ? 'Ai știut!' : result.share > 0 ? 'Aproape!' : 'Nu este corect' }}
+      </h2>
       <app-lesson [lesson]="result.lesson" />
       <button type="button" class="button" (click)="myAnswer.set(null)">Am înțeles</button>
     }
@@ -95,7 +97,7 @@ export class TurnCaption {
     const closed = this.game().closedQuestion;
     if (!mine || closed?.stepId !== mine.stepId) return null;
     return {
-      isRight: isCorrect(closed.question, mine.answer),
+      share: shareOf(closed.question, mine.answer),
       lesson: lessonAbout(closed.question),
     };
   });
