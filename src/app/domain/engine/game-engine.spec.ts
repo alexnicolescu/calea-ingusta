@@ -10,7 +10,9 @@ import {
   SAMPLE_BANK,
   seededRandom,
 } from '../testing/game-fixtures';
+import { BOARD_SIZES } from '../content/squares';
 import { GameEngine } from './game-engine';
+import { createBoard } from './movement';
 import { privateViewOf, publicViewOf } from './projector';
 
 const engine = new GameEngine(SAMPLE_BANK, seededRandom(7));
@@ -206,6 +208,14 @@ describe('the host', () => {
     expect(state.phase).toBe('finished');
     expect(publicViewOf(state)).toMatchObject({ isPaused: false });
     expect(publicViewOf(state).outcomes).toHaveLength(3);
+  });
+});
+
+describe('the board', () => {
+  it.each(BOARD_SIZES)('of %i squares has a free one after every two events', (size) => {
+    const board = createBoard(size, seededRandom(1));
+    expect(board).toHaveLength(size);
+    board.forEach((type, index) => expect(type === 'free').toBe(index % 3 === 2));
   });
 });
 

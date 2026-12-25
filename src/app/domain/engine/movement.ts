@@ -1,4 +1,4 @@
-import { BOARD_MIX } from '../content/squares';
+import { BOARD_MIX, EVENTS_BEFORE_FREE } from '../content/squares';
 import { Player } from '../model/player';
 import { BoardSize, SquareType } from '../model/square';
 import { GameContext } from './game-context';
@@ -7,11 +7,14 @@ import { Random, rollDie, shuffle } from './random';
 const MIN_MOVES_IN_DIRECTION = 3;
 const DIE_SIDE_THAT_TURNS = 1;
 
+/** Events in any order, with a free square after every few of them. */
 export function createBoard(size: BoardSize, random: Random): SquareType[] {
   const mix = Object.entries(BOARD_MIX[size]) as [SquareType, number][];
-  return shuffle(
-    random,
-    mix.flatMap(([type, count]) => Array<SquareType>(count).fill(type)),
+  const events = mix.flatMap(([type, count]) =>
+    type === 'free' ? [] : Array<SquareType>(count).fill(type),
+  );
+  return shuffle(random, events).flatMap((type, index) =>
+    (index + 1) % EVENTS_BEFORE_FREE === 0 ? [type, 'free' as const] : [type],
   );
 }
 

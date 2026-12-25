@@ -13,37 +13,40 @@ export const SQUARE_NAMES: Record<SquareType, string> = {
   free: 'Căsuță liberă',
 };
 
+/** On the board, a free square follows after every so many squares with an event. */
+export const EVENTS_BEFORE_FREE = 2;
+
 /** How many squares of each type a board has. */
 export const BOARD_MIX: Record<BoardSize, Record<SquareType, number>> = {
   24: {
     trial: 5,
     bible: 3,
-    history: 3,
+    history: 2,
     meeting: 2,
+    preaching: 2,
+    encouragement: 1,
+    surprise: 1,
+    free: 8,
+  },
+  36: {
+    trial: 7,
+    bible: 4,
+    history: 3,
+    meeting: 3,
     preaching: 3,
     encouragement: 2,
     surprise: 2,
-    free: 4,
-  },
-  36: {
-    trial: 8,
-    bible: 4,
-    history: 4,
-    meeting: 4,
-    preaching: 4,
-    encouragement: 3,
-    surprise: 3,
-    free: 6,
+    free: 12,
   },
   48: {
     trial: 10,
     bible: 6,
-    history: 6,
-    meeting: 5,
-    preaching: 5,
-    encouragement: 4,
-    surprise: 4,
-    free: 8,
+    history: 4,
+    meeting: 4,
+    preaching: 4,
+    encouragement: 2,
+    surprise: 2,
+    free: 16,
   },
 };
 
