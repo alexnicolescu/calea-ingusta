@@ -41,6 +41,7 @@ export class GameEngine {
       stepId: 0,
       queue: [],
       usedQuestionIds: [],
+      reportedQuestionIds: [],
       retries: [],
       closedQuestion: null,
       dispute: null,

@@ -139,6 +139,7 @@ export interface QuestionView {
 export type Answer = string | string[];
 
 export interface Lesson {
+  questionId: string;
   prompt: string;
   answer: string;
   text: string;

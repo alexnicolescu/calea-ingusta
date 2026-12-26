@@ -22,6 +22,9 @@ export function handleAnytimeCommand(game: GameContext, player: Player, command:
     case 'acceptAnswer':
       if (player.id === game.state.hostId) acceptDisputedAnswer(game);
       return true;
+    case 'reportQuestion':
+      reportQuestion(game, command.questionId);
+      return true;
     case 'revealPoints':
       if (game.state.phase === 'finished') player.pointsRevealed = true;
       return true;
@@ -37,6 +40,13 @@ function playExtraCard(game: GameContext, player: Player, command: Command): boo
   const notice = acceptEldersHelp(game, player);
   if (notice) game.notify(player, notice);
   return true;
+}
+
+function reportQuestion({ state }: GameContext, questionId: string): void {
+  const isNew = !state.reportedQuestionIds.includes(questionId);
+  if (isNew && state.usedQuestionIds.includes(questionId)) {
+    state.reportedQuestionIds.push(questionId);
+  }
 }
 
 function acceptDisputedAnswer(game: GameContext): void {

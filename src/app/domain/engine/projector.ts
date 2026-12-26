@@ -64,6 +64,10 @@ export function privateViewOf(
     hasAnswered: step.kind === 'groupQuestion' && playerId in step.answers,
     missed: isPlaying ? [] : player.missedQuestionIds.map((id) => lessonOf(questions, id)),
     journey: isPlaying ? null : player.journey,
+    reported:
+      isPlaying || playerId !== state.hostId
+        ? []
+        : state.reportedQuestionIds.map((id) => lessonOf(questions, id)),
     dispute: playerId === state.hostId ? disputeOf(game) : null,
   };
 }

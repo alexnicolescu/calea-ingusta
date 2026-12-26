@@ -1,4 +1,6 @@
-@if (message()) {
+@if (session.status() === 'connecting') {
+  <main class="page"><app-connecting /></main>
+} @else if (message()) {
   <main class="page">
     <p>{{ message() }}</p>
   </main>

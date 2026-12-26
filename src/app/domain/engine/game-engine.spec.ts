@@ -566,3 +566,20 @@ describe('one card too many', () => {
     });
   });
 });
+
+describe('a reported question', () => {
+  it('is kept once, and only the host sees it, at the end', () => {
+    const game = newGame(engine);
+    game.usedQuestionIds = ['bible-choice'];
+    const report = (questionId: string): Command => ({ type: 'reportQuestion', questionId });
+    let state = play(engine, game, report('bible-choice'), 'p2');
+    state = play(engine, state, report('bible-choice'), 'p3');
+    state = play(engine, state, report('unknown'), 'p3');
+    const reportedFor = (id: string, at: GameState) =>
+      privateViewOf(at, id, SAMPLE_BANK).reported.map(({ questionId }) => questionId);
+    expect(reportedFor('p1', state)).toEqual([]);
+    const finished = engine.finish(state);
+    expect(reportedFor('p1', finished)).toEqual(['bible-choice']);
+    expect(reportedFor('p2', finished)).toEqual([]);
+  });
+});

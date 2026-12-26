@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { RoomSession } from '../../application/room-session';
 import { Lesson } from '../../domain/model/question';
 
 const FEW_SOURCES = 2;
@@ -19,6 +20,13 @@ const FEW_SOURCES = 2;
         }
       </ul>
     </details>
+    @if (canReport()) {
+      @if (isReported()) {
+        <p class="soft">Mulțumim! Gazda vede la final întrebările semnalate.</p>
+      } @else {
+        <button type="button" (click)="report()">Semnalează o greșeală</button>
+      }
+    }
   `,
   styles: `
     :host {
@@ -34,6 +42,16 @@ const FEW_SOURCES = 2;
     }
     details {
       margin-top: 8px;
+    }
+    button {
+      margin-top: 4px;
+      padding: 8px 0;
+      border: 0;
+      background: none;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      text-decoration: underline;
+      cursor: pointer;
     }
     summary {
       cursor: pointer;
@@ -53,4 +71,19 @@ const FEW_SOURCES = 2;
 export class LessonView {
   readonly lesson = input.required<Lesson>();
   protected readonly fewSources = FEW_SOURCES;
+
+  /** Missing where nobody plays. */
+  private readonly session = inject(RoomSession, { optional: true });
+  private readonly reportedId = signal('');
+  protected readonly isReported = computed(() => this.reportedId() === this.lesson().questionId);
+
+  protected canReport(): boolean {
+    return this.session?.isPlayer() ?? false;
+  }
+
+  protected report(): void {
+    const { questionId } = this.lesson();
+    this.session?.send({ type: 'reportQuestion', questionId });
+    this.reportedId.set(questionId);
+  }
 }

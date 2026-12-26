@@ -82,6 +82,8 @@ export interface PrivateView {
   missed: Lesson[];
   /** Only at the end. */
   journey: Journey | null;
+  /** Only for the host, at the end. */
+  reported: Lesson[];
   /** Only for the host. */
   dispute: (Dispute & { playerName: string; rightAnswer: string }) | null;
 }

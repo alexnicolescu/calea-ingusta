@@ -3,13 +3,14 @@ import { Router, RouterLink } from '@angular/router';
 import { Profile } from '../../application/profile';
 import { isRoomCode, normalizeRoomCode } from '../../application/room-code';
 import { RoomCreator } from '../../application/room-creator';
+import { Connecting } from '../shared/connecting';
 import { Pawn } from '../shared/pawn/pawn';
 import { PreferencesForm } from '../shared/preferences-form';
 import { VisitorCount } from '../shared/visitor-count';
 
 @Component({
   selector: 'app-home',
-  imports: [Pawn, PreferencesForm, RouterLink, VisitorCount],
+  imports: [Connecting, Pawn, PreferencesForm, RouterLink, VisitorCount],
   templateUrl: './home.html',
   styleUrl: './home.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

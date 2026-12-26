@@ -67,6 +67,7 @@ export function lessonOf(questions: QuestionBank, questionId: string): Lesson {
 
 export function lessonAbout(question: Question): Lesson {
   return {
+    questionId: question.id,
     prompt: fullPrompt(question),
     answer: rightAnswer(question),
     text: question.learn,

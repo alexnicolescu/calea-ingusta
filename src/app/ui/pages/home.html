@@ -16,6 +16,9 @@
   >
     {{ isCreating() ? 'Deschid camera…' : 'Joc nou' }}
   </button>
+  @if (isCreating()) {
+    <app-connecting />
+  }
   @if (error()) {
     <p role="alert">{{ error() }}</p>
   }

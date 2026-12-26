@@ -47,6 +47,10 @@
       <app-story class="panel" [journey]="journey" [game]="game()" />
     }
 
+    @if (me.reported.length) {
+      <app-reported-questions class="panel" [questions]="me.reported" />
+    }
+
     @if (me.missed.length) {
       <section class="stack">
         <h2>Ce mai am de învățat</h2>

@@ -67,6 +67,8 @@ export interface GameState {
   /** Steps that still follow in the current turn. */
   queue: Step[];
   usedQuestionIds: string[];
+  /** Questions that somebody finds wrong. */
+  reportedQuestionIds: string[];
   /** Missed questions, which come back later for somebody else. */
   retries: { questionId: string; missedBy: string }[];
   closedQuestion: ClosedQuestion | null;

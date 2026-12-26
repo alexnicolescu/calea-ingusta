@@ -19,6 +19,7 @@ import { Scenery } from '../room/scenery/scenery';
 import { seasonOf } from '../room/scenery/season';
 import { TurnCaption } from '../room/turn-caption';
 import { Confetti } from '../shared/confetti';
+import { Connecting } from '../shared/connecting';
 import { Pawn } from '../shared/pawn/pawn';
 import { QrCode } from '../shared/qr-code';
 
@@ -28,6 +29,7 @@ import { QrCode } from '../shared/qr-code';
   imports: [
     Board,
     Confetti,
+    Connecting,
     Finale,
     Pawn,
     PlayerStrip,
@@ -54,8 +56,6 @@ export class Screen implements OnInit {
   protected readonly url = computed(() => roomUrl(this.session.code()));
   protected readonly message = computed(() => {
     switch (this.session.status()) {
-      case 'connecting':
-        return 'Mă conectez…';
       case 'noRoom':
         return `Nu găsesc camera ${this.code()}.`;
       case 'failed':

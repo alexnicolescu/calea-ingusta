@@ -25,6 +25,8 @@ export type Command =
   | { type: 'discard'; card: CardType }
   | { type: 'askForHelp'; asks: boolean }
   | { type: 'acceptAnswer' }
+  /** Something about the question seems wrong. */
+  | { type: 'reportQuestion'; questionId: string }
   | { type: 'revealPoints' };
 
 export interface PlayerCommand {
