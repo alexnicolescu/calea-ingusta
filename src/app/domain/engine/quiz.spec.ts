@@ -6,7 +6,7 @@ import { GameContext } from './game-context';
 import { GameEngine } from './game-engine';
 import { askQuestion } from './quiz';
 
-const CATEGORIES: QuestionCategory[] = ['bible', 'history', 'meeting', 'preaching'];
+const CATEGORIES: QuestionCategory[] = ['bible', 'creation', 'history', 'meeting', 'preaching'];
 const PLACES = [1, 2, 3, 4, 5, 6];
 
 /** The longest short game of three players has 12 rounds. */

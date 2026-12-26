@@ -3,7 +3,7 @@ import { MAX_PLAYERS } from '../content/game-lengths';
 import { QUIET_ROUND } from '../content/round-events';
 import { Command } from '../model/command';
 import { GameState } from '../model/game-state';
-import { Answer, Question, QuestionView } from '../model/question';
+import { Answer, Question, QuestionView, QuestionCategory } from '../model/question';
 import { newGame, seededRandom } from '../testing/game-fixtures';
 import { isCorrect, solutionOf } from './answer-checker';
 import { GameEngine } from './game-engine';
@@ -83,11 +83,12 @@ describe('whole games with the real questions', () => {
     bank = new QuestionBank(questions);
   });
 
-  it('has at least 125 questions for every category and level', () => {
+  it('has enough questions for every category and level', () => {
     expect(new Set(questions.map(({ id }) => id)).size).toBe(questions.length);
-    for (const category of ['bible', 'history', 'meeting', 'preaching'] as const) {
+    const enough = { bible: 125, creation: 40, history: 125, meeting: 125, preaching: 125 };
+    for (const category of Object.keys(enough) as QuestionCategory[]) {
       for (const level of ['easy', 'medium', 'hard'] as const) {
-        expect(bank.find({ category, level }).length).toBeGreaterThanOrEqual(125);
+        expect(bank.find({ category, level }).length).toBeGreaterThanOrEqual(enough[category]);
       }
     }
   });

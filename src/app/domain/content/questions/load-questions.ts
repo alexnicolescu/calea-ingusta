@@ -8,8 +8,9 @@ type StoredQuestion = Omit<Question, 'category' | 'sources'> & {
 
 /** Only the host needs the questions, so they are not part of the first download. */
 export async function loadQuestions(): Promise<Question[]> {
-  const [bible, history, meeting, preaching, groups] = await Promise.all([
+  const [bible, creation, history, meeting, preaching, groups] = await Promise.all([
     import('./bible.json'),
+    import('./creation.json'),
     import('./history.json'),
     import('./meeting.json'),
     import('./preaching.json'),
@@ -17,6 +18,7 @@ export async function loadQuestions(): Promise<Question[]> {
   ]);
   const files: Record<QuestionCategory, unknown> = {
     bible: bible.default,
+    creation: creation.default,
     history: history.default,
     meeting: meeting.default,
     preaching: preaching.default,

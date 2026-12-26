@@ -1,6 +1,6 @@
 import { MapId } from '../content/places';
 
-export type QuestionCategory = 'bible' | 'history' | 'meeting' | 'preaching';
+export type QuestionCategory = 'bible' | 'creation' | 'history' | 'meeting' | 'preaching';
 export type QuestionLevel = 'easy' | 'medium' | 'hard';
 
 export interface Source {

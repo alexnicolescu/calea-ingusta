@@ -5,6 +5,7 @@ export const BOARD_SIZES: BoardSize[] = [24, 36, 48];
 export const SQUARE_NAMES: Record<SquareType, string> = {
   trial: 'Încercare',
   bible: 'Biblia',
+  creation: 'Creația',
   history: 'Istoria organizației',
   meeting: 'Întrunire',
   preaching: 'Predicare',
@@ -16,6 +17,8 @@ export const SQUARE_NAMES: Record<SquareType, string> = {
 export const SQUARE_DESCRIPTIONS: Record<SquareType, string> = {
   trial: 'Dai cu zarul. Cu cât ești mai puternic spiritual, cu atât reziști mai ușor.',
   bible: 'O întrebare din Biblie. Un răspuns corect te întărește.',
+  creation:
+    'O întrebare despre creație și ce ne spune ea despre Creator. Un răspuns corect te întărește.',
   history: 'O întrebare despre istoria organizației. Un răspuns corect te întărește.',
   meeting: 'O întrebare legată de întruniri. Câștigi puncte și o carte.',
   preaching: 'O întrebare legată de predicare. Câștigi puncte și o carte.',
@@ -36,32 +39,35 @@ export const BOARD_MIX: Record<BoardSize, Record<SquareType, number>> = {
   24: {
     trial: 5,
     bible: 2,
+    creation: 1,
     history: 1,
     meeting: 2,
     preaching: 2,
     encouragement: 1,
     surprise: 3,
-    free: 8,
+    free: 7,
   },
   36: {
     trial: 7,
     bible: 3,
+    creation: 2,
     history: 2,
     meeting: 3,
     preaching: 3,
     encouragement: 2,
     surprise: 4,
-    free: 12,
+    free: 10,
   },
   48: {
     trial: 10,
     bible: 4,
+    creation: 2,
     history: 2,
     meeting: 4,
     preaching: 4,
     encouragement: 2,
     surprise: 6,
-    free: 16,
+    free: 14,
   },
 };
 

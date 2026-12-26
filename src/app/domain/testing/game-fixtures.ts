@@ -28,7 +28,7 @@ export function alwaysRolling(side: number): Random {
 }
 
 export const SAMPLE_QUESTIONS: Question[] = (
-  ['bible', 'history', 'meeting', 'preaching'] as const
+  ['bible', 'creation', 'history', 'meeting', 'preaching'] as const
 ).flatMap((category) => [
   {
     id: `${category}-choice`,
