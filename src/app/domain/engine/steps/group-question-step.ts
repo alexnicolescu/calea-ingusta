@@ -1,7 +1,7 @@
 import { StepOf } from '../../model/step';
-import { shareOf } from '../answer-checker';
+import { shareOf, solutionOf } from '../answer-checker';
 import { GameContext } from '../game-context';
-import { gainPoints } from '../player-rules';
+import { gainPoints, takeCard } from '../player-rules';
 import { lessonOf, rememberMissed } from '../quiz';
 import { continueTurn } from '../turn-flow';
 import { StepHandler } from './step-handler';
@@ -13,8 +13,11 @@ export const groupQuestionStep: StepHandler<'groupQuestion'> = {
   isFor: () => true,
   seconds: (step) => step.seconds,
   handle(game, step, player, command) {
-    if (command.type !== 'answer' || player.id in step.answers) return;
-    step.answers[player.id] = command.answer;
+    if (player.id in step.answers) return;
+    if (command.type === 'answer') step.answers[player.id] = command.answer;
+    if (command.type === 'useCard' && command.card === 'study' && takeCard(player, 'study')) {
+      step.answers[player.id] = solutionOf(game.questions.get(step.questionId));
+    }
     const everybodyAnswered = game.state.players.every(
       ({ id, online }) => !online || id in step.answers,
     );

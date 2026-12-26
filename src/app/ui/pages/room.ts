@@ -19,11 +19,12 @@ import { GameView, PrivateView } from '../../domain/model/views';
 import { Finale } from '../room/finale';
 import { GameTable } from '../room/game-table';
 import { Lobby } from '../room/lobby';
+import { VisitorCount } from '../shared/visitor-count';
 
 /** One player's place in a room, from the lobby to the end. */
 @Component({
   selector: 'app-room',
-  imports: [Finale, GameTable, Lobby, RouterLink],
+  imports: [Finale, GameTable, Lobby, RouterLink, VisitorCount],
   templateUrl: './room.html',
   providers: [RoomSession, GameHost],
   changeDetection: ChangeDetectionStrategy.OnPush,

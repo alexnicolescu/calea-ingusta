@@ -45,11 +45,6 @@ export class MyStep {
   protected readonly activeName = computed(
     () => this.game().players.find(({ id }) => id === this.game().activeId)?.name ?? '',
   );
-  protected readonly canUseStudyCard = computed(() => {
-    const step = this.me().step;
-    return step?.kind === 'question' && !step.view.hint && this.me().cards.includes('study');
-  });
-
   protected readonly isChoosingPartner = signal(false);
   protected readonly partnerName = computed(() => {
     const { partnerId } = this.game().step;

@@ -129,15 +129,23 @@ describe('questions', () => {
     expect(activePlayer(state).cards).toContain('study');
   });
 
-  it('leaves two options when the study card is used, without restarting the clock', () => {
+  it('counts the study card as a right answer, which does not bring another card', () => {
     const game = gameAt(question);
-    activePlayer(game).cards = ['study'];
+    Object.assign(activePlayer(game), { cards: ['study'], studyStreak: 1 });
     const state = play(engine, game, { type: 'useCard', card: 'study' });
-    const step = state.step as StepOf<'question'>;
-    expect(step.view.options).toHaveLength(2);
-    expect(step.view.options).toContain('Noe');
-    expect(state.stepId).toBe(game.stepId);
-    expect(activePlayer(state).cards).toEqual([]);
+    expect(state.step).toMatchObject({ kind: 'notice', notice: { title: 'Corect!' } });
+    expect(activePlayer(state)).toMatchObject({ points: 7, cards: [], studyStreak: 0 });
+  });
+
+  it('lets the study card answer a question for everybody', () => {
+    const game = gameAt({ ...question, kind: 'groupQuestion', answers: {} });
+    const [first, second] = game.players;
+    first.cards = ['study'];
+    const useCard: Command = { type: 'useCard', card: 'study' };
+    const state = play(engine, game, useCard, first.id);
+    expect(state.players[0].cards).toEqual([]);
+    expect(play(engine, game, useCard, second.id)).toEqual(game);
+    expect(engine.timeOut(state).players.map(({ points }) => points)).toEqual([7, 6, 6]);
   });
 
   it('lets the host accept a written answer that was rejected', () => {

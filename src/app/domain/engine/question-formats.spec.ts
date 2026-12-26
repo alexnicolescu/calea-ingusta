@@ -3,7 +3,7 @@ import { activePlayer, newGame, play, seededRandom } from '../testing/game-fixtu
 import { isCorrect, shareOf, solutionOf } from './answer-checker';
 import { GameEngine } from './game-engine';
 import { QuestionBank } from './question-bank';
-import { viewOf, withHint } from './question-view';
+import { viewOf } from './question-view';
 
 const base = { category: 'bible' as const, level: 'easy' as const, learn: '', sources: [] };
 const WHO: Question = {
@@ -76,23 +76,6 @@ describe('a statement', () => {
   });
 });
 
-describe('a place on the map', () => {
-  const place: Question = {
-    ...base,
-    id: 'm',
-    prompt: 'Unde s-a născut Isus?',
-    format: 'map',
-    map: 'israel',
-    answer: 'Betleem',
-  };
-
-  it('stays among the two that the study card leaves', () => {
-    const view = withHint(viewOf(place, seededRandom(2)), place, seededRandom(2));
-    expect(view.options).toHaveLength(2);
-    expect(view.options).toContain('Betleem');
-  });
-});
-
 describe('an answer that may be partly right', () => {
   const THREE: Question = {
     ...base,
@@ -129,16 +112,6 @@ describe('an answer that may be partly right', () => {
   ])('is worth less the further it is: %s', (answer, share) =>
     expect(shareOf(NUMBER, answer)).toBeCloseTo(share),
   );
-
-  it('leaves the answer on the line that the study card makes shorter', () => {
-    for (let seed = 1; seed <= 20; seed++) {
-      const { range } = withHint(viewOf(NUMBER, seededRandom(1)), NUMBER, seededRandom(seed));
-      expect(range!.max - range!.min).toBe(500);
-      expect(range!.min).toBeLessThanOrEqual(969);
-      expect(range!.max).toBeGreaterThanOrEqual(969);
-      expect(range!.max).toBeLessThanOrEqual(1000);
-    }
-  });
 
   it('gives a part of the points, and the rest if the host accepts the answer', () => {
     const engine = new GameEngine(new QuestionBank([THREE]), seededRandom(1));

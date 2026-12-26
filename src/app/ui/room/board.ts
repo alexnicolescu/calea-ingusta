@@ -20,13 +20,13 @@ import { Mood } from '../shared/pawn/pawn-appearance';
 import { SQUARE_COLORS, SquareIcon } from '../shared/square-icon';
 import { RollingDie } from '../shared/rolling-die';
 import { Decor } from './scenery/decor';
-import { layoutFor } from './board-layout';
+import { CELL, layoutFor } from './board-layout';
+import { BoardWindow, fittedWidth, lookAt, nearestScale } from './camera';
 
 const ROLL_MILLISECONDS = 1500;
 const HOP_MILLISECONDS = 300;
-/** In pixels: its name below, and the pawn itself above the place where it stands. */
-const BELOW_PAWN = 30;
-const PAWN_HEIGHT = 62;
+/** In pixels: even a high sheet leaves the pawn on turn in sight. */
+const LEAST_OPEN = 90;
 const CHEER_MILLISECONDS = 2600;
 
 /** Pawns on the same square stand a little apart, in rows of this many. */
@@ -36,7 +36,6 @@ const PAWNS_IN_ROW = 4;
   selector: 'app-board',
   imports: [Decor, Pawn, RollingDie, SquareIcon],
   templateUrl: './board.html',
-  host: { '[class.lifted]': 'lift() > 0' },
   styleUrl: './board.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -82,6 +81,7 @@ export class Board {
       const mood: Mood = this.cheering() === player.id ? 'happy' : 'calm';
       return {
         player,
+        position,
         isActive,
         mood,
         isWalking: walker?.playerId === player.id,
@@ -92,22 +92,35 @@ export class Board {
     });
   });
 
-  /** How far the board moves up, so that the sheet does not cover the pawn on turn. */
-  protected readonly lift = computed(() => {
-    const sheetTop = this.sheetTop();
+  private readonly size = signal({ top: 0, width: 0, height: 0 });
+  private readonly window = computed<BoardWindow>(() => {
+    const { top, width, height } = this.size();
+    const open = Math.min(height, (this.sheetTop() ?? Infinity) - top);
+    return { width, height, open: Math.max(LEAST_OPEN, open) };
+  });
+  protected readonly columns = computed(() => this.layout().width / CELL);
+  protected readonly landWidth = computed(() => fittedWidth(this.layout(), this.window()));
+  private readonly nearScale = computed(() => nearestScale(this.layout(), this.window()));
+  protected readonly canZoom = computed(() => this.nearScale() > 1);
+  /** The player wants to see the whole board. */
+  protected readonly isWhole = signal(false);
+
+  /** Follows the pawn on turn. */
+  protected readonly camera = computed(() => {
     const active = this.pawns().find(({ isActive }) => isActive);
-    if (sheetTop === null || !active) return 0;
-    const place = this.place.getBoundingClientRect();
-    const { width, height } = this.layout();
-    const landHeight = Math.min(place.height, (place.width * height) / width);
-    const landTop = place.top + (place.height - landHeight) / 2;
-    const pawnAt = landTop + (active.top / 100) * landHeight;
-    const hidden = pawnAt + BELOW_PAWN - sheetTop;
-    const roomAbove = pawnAt - PAWN_HEIGHT - place.top;
-    return Math.max(0, Math.min(hidden, roomAbove));
+    const point = this.layout().points[active?.position ?? 0];
+    return lookAt(point, this.layout(), this.window(), this.isWhole() ? 1 : this.nearScale());
   });
 
   constructor() {
+    effect((onCleanup) => {
+      const observer = new ResizeObserver(() => {
+        const { top, width, height } = this.place.getBoundingClientRect();
+        this.size.set({ top, width, height });
+      });
+      observer.observe(this.place);
+      onCleanup(() => observer.disconnect());
+    });
     effect((onCleanup) => {
       const moveId = this.lastMoveId();
       const isFirst = this.seenMoveId === undefined;

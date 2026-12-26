@@ -1,10 +1,10 @@
 import { Answer, ViewFormat } from '../../model/question';
 import { StepOf } from '../../model/step';
-import { shareOf } from '../answer-checker';
+import { shareOf, solutionOf } from '../answer-checker';
 import { GameContext } from '../game-context';
 import { takeCard } from '../player-rules';
 import { isBlank, pointsForClues } from '../quiz';
-import { withHint, withNextClue } from '../question-view';
+import { withNextClue } from '../question-view';
 import { continueTurn } from '../turn-flow';
 import { gradePart, gradeRight, gradeWrong, partOf } from './grading';
 import { StepHandler } from './step-handler';
@@ -60,11 +60,14 @@ function showNextClue(game: GameContext, step: StepOf<'question'>): void {
   game.state.step = { ...step, view, reward: { ...step.reward, points } };
 }
 
+/** Whoever has studied knows the answer. */
 function useStudyCard(game: GameContext, step: StepOf<'question'>): void {
-  if (step.view.hint || !takeCard(game.active, 'study')) return;
-  const question = game.questions.get(step.questionId);
-  // The same step goes on, so the clock does not start again.
-  game.state.step = { ...step, view: withHint(step.view, question, game.random) };
+  if (!takeCard(game.active, 'study')) return;
+  const { active } = game;
+  // An answer from the card does not count towards the next card.
+  active.studyStreak = -1;
+  grade(game, step, solutionOf(game.questions.get(step.questionId)));
+  active.studyStreak = 0;
 }
 
 /** A new step, so that the two have the whole time to talk it over. */

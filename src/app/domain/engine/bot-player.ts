@@ -13,7 +13,6 @@ import { pick, Random, shuffle, systemRandom } from './random';
 import { isStepFor } from './steps/step-registry';
 
 const CHANCE_TO_KNOW: Record<QuestionLevel, number> = { easy: 0.85, medium: 0.6, hard: 0.4 };
-const HELP_FROM_STUDY = 0.25;
 const HELP_FROM_PARTNER = 0.2;
 const CHANCE_TO_WANT_A_CLUE = 0.6;
 const CHANCE_TO_ENCOURAGE = 0.25;
@@ -33,9 +32,7 @@ const DECISIONS: { [K in StepKind]: Decision<K> } = {
     if (step.view.clues?.left && game.random.next() < CHANCE_TO_WANT_A_CLUE) {
       return { type: 'nextClue' };
     }
-    return bot.cards.includes('study') && !step.view.hint
-      ? { type: 'useCard', card: 'study' }
-      : answer(game, step);
+    return bot.cards.includes('study') ? { type: 'useCard', card: 'study' } : answer(game, step);
   },
   groupQuestion: (game, _bot, step) => answer(game, step),
   trial: (_game, bot, step) => {
@@ -101,10 +98,7 @@ function hasAnswered(step: Step, bot: Player): boolean {
 function answer(game: GameContext, step: StepOf<'question' | 'groupQuestion'>): Command {
   const question = game.questions.get(step.questionId);
   const hasPartner = step.kind === 'question' && step.partnerId;
-  const chance =
-    CHANCE_TO_KNOW[question.level] +
-    (step.view.hint ? HELP_FROM_STUDY : 0) +
-    (hasPartner ? HELP_FROM_PARTNER : 0);
+  const chance = CHANCE_TO_KNOW[question.level] + (hasPartner ? HELP_FROM_PARTNER : 0);
   return { type: 'answer', answer: game.random.next() < chance ? solutionOf(question) : '' };
 }
 

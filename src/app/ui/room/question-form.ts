@@ -38,9 +38,6 @@ const LEVEL_NAMES: Record<QuestionLevel, string> = { easy: 'ușor', medium: 'med
   template: `
     <p class="soft">{{ caption() }}</p>
     <h2>{{ view().prompt }}</h2>
-    @if (view().hint; as hint) {
-      <p class="hint">{{ hint }}</p>
-    }
     @if (view().clues; as clues) {
       <app-clues [clues]="clues" [canAsk]="canAskClues()" (asked)="clueAsked.emit()" />
     }
@@ -118,11 +115,6 @@ const LEVEL_NAMES: Record<QuestionLevel, string> = { easy: 'ușor', medium: 'med
       display: flex;
       flex-direction: column;
       gap: 10px;
-    }
-    .hint {
-      padding: 8px 12px;
-      border-radius: 12px;
-      background: #ffeeb5;
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

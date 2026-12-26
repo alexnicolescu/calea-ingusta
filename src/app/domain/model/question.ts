@@ -127,7 +127,6 @@ export interface QuestionView {
   options: string[];
   /** The left-hand side of the pairs, for matching. */
   left: string[];
-  hint?: string;
   /** Only for "Who am I?". */
   clues?: ShownClues;
   /** Only for places on a map. */

@@ -1,8 +1,6 @@
 import { MapPlace, PLACES } from '../content/places';
 import {
-  EstimateQuestion,
   MapQuestion,
-  NumberRange,
   Question,
   QuestionView,
   ShownClues,
@@ -10,9 +8,8 @@ import {
   WhoAmIQuestion,
 } from '../model/question';
 import { FALSE, solutionOf, TRUE } from './answer-checker';
-import { pick, Random, shuffle } from './random';
+import { Random, shuffle } from './random';
 
-const OPTIONS_LEFT_BY_HINT = 1;
 const CHANCE_OF_LETTERS = 0.5;
 const SHORT_WORD = /^\p{L}{4,9}$/u;
 const PLACES_TO_CHOOSE = 5;
@@ -87,54 +84,9 @@ function areApart(one: MapPlace, other: MapPlace): boolean {
   return Math.abs(one.x - other.x) >= NAME_WIDTH || Math.abs(one.y - other.y) >= NAME_HEIGHT;
 }
 
-/** Half of the line, with the answer anywhere on it. */
-function shorterRange({ answer, range }: EstimateQuestion, random: Random): NumberRange {
-  const length = Math.ceil((range.max - range.min) / 2);
-  const lowest = Math.max(range.min, answer - length);
-  const highest = Math.min(answer, range.max - length);
-  const min = lowest + Math.floor(random.next() * (highest - lowest + 1));
-  return { min, max: min + length };
-}
-
 /** The starting order must not already be the answer. */
 function shuffledDifferently(items: string[], random: Random): string[] {
   const shuffled = shuffle(random, items);
   const isUnchanged = shuffled.every((item, index) => item === items[index]);
   return isUnchanged ? [...items.slice(1), items[0]] : shuffled;
-}
-
-/** The help that the personal study card gives. */
-export function withHint(view: QuestionView, question: Question, random: Random): QuestionView {
-  switch (question.format) {
-    case 'choice':
-    case 'oddOneOut':
-    case 'map': {
-      const wrong = view.options.filter((option) => option !== question.answer);
-      const kept = shuffle(random, wrong).slice(0, OPTIONS_LEFT_BY_HINT);
-      return {
-        ...view,
-        options: view.options.filter(
-          (option) => option === question.answer || kept.includes(option),
-        ),
-        hint: 'Au rămas două variante.',
-      };
-    }
-    case 'order':
-      return { ...view, hint: `Primul este: ${question.items[0]}` };
-    case 'match': {
-      const [left, right] = pick(random, question.pairs);
-      return { ...view, hint: `${left} – ${right}` };
-    }
-    case 'trueFalse':
-      return { ...view, hint: `Gândește-te la: ${question.sources[0].label}` };
-    case 'nameThree':
-      return { ...view, hint: `Unul dintre răspunsuri: ${pick(random, question.accepted)[0]}` };
-    case 'verse':
-      return { ...view, hint: `Începe cu: ${question.text.split(' ', 2).join(' ')}` };
-    case 'estimate':
-      return { ...view, range: shorterRange(question, random), hint: 'Linia s-a scurtat.' };
-    case 'text':
-    case 'whoAmI':
-      return { ...view, hint: `Începe cu: ${question.accepted[0].charAt(0).toUpperCase()}` };
-  }
 }

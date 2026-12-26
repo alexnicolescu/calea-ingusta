@@ -56,13 +56,13 @@
             Răspund cu cineva (Închinare în familie)
           </button>
         }
-        @if (canUseStudyCard()) {
+        @if (me().cards.includes('study')) {
           <button
             type="button"
             class="button"
             (click)="done.emit({ type: 'useCard', card: 'study' })"
           >
-            Folosesc cartea Studiu personal
+            Folosesc cartea Studiu personal: răspuns corect
           </button>
         }
         <app-question-form
@@ -78,6 +78,15 @@
         <p>Ai răspuns. Îi așteptăm și pe ceilalți.</p>
       } @else {
         <p class="soft">Întrebare pentru toți</p>
+        @if (me().cards.includes('study')) {
+          <button
+            type="button"
+            class="button"
+            (click)="done.emit({ type: 'useCard', card: 'study' })"
+          >
+            Folosesc cartea Studiu personal: răspuns corect
+          </button>
+        }
         <app-question-form
           [question]="step.view"
           (answered)="done.emit({ type: 'answer', answer: $event })"

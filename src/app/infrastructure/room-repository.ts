@@ -20,6 +20,17 @@ export class RoomRepository {
     return this.store.connect();
   }
 
+  /** Counts this device for as long as the page is open. */
+  markVisitor(id: string): void {
+    this.store.keepPresence(`visitors/${id}`);
+  }
+
+  watchVisitorCount(): Observable<number> {
+    return this.store
+      .watchChildren<true>('visitors')
+      .pipe(map((visitors) => Object.keys(visitors).length));
+  }
+
   hostOf(code: string): Promise<string | null> {
     return this.store.read<string>(`rooms/${code}/host`);
   }

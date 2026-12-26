@@ -17,7 +17,7 @@ export const CARDS: Record<CardType, CardInfo> = {
   },
   study: {
     name: 'Studiu personal',
-    description: 'Te ajută la o întrebare.',
+    description: 'La o întrebare, contează ca răspuns corect.',
   },
   friend: {
     name: 'Prieten',

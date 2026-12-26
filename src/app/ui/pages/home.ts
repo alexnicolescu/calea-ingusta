@@ -5,10 +5,11 @@ import { isRoomCode, normalizeRoomCode } from '../../application/room-code';
 import { RoomCreator } from '../../application/room-creator';
 import { Pawn } from '../shared/pawn/pawn';
 import { PreferencesForm } from '../shared/preferences-form';
+import { VisitorCount } from '../shared/visitor-count';
 
 @Component({
   selector: 'app-home',
-  imports: [Pawn, PreferencesForm, RouterLink],
+  imports: [Pawn, PreferencesForm, RouterLink, VisitorCount],
   templateUrl: './home.html',
   styleUrl: './home.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

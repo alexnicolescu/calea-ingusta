@@ -1,4 +1,13 @@
-<div class="land" [style.--lift.px]="lift()" [style.--ratio]="layout().width / layout().height">
+<div
+  class="land"
+  [style.width.px]="landWidth()"
+  [style.aspect-ratio]="layout().width / layout().height"
+  [style.--columns]="columns()"
+  [style.--scale]="camera().scale"
+  [style.transform]="
+    'translate(' + camera().x + 'px, ' + camera().y + 'px) scale(' + camera().scale + ')'
+  "
+>
   <svg
     class="ground"
     [attr.viewBox]="'0 0 ' + layout().width + ' ' + layout().height"
@@ -64,10 +73,23 @@
       }
     </div>
   }
-  @if (rolled(); as side) {
-    <app-rolling-die [side]="side" />
-  }
 </div>
+@if (rolled(); as side) {
+  <app-rolling-die [side]="side" />
+}
+@if (canZoom()) {
+  <button
+    type="button"
+    class="zoom"
+    [attr.aria-label]="isWhole() ? 'Apropie tabla' : 'Arată toată tabla'"
+    (click)="isWhole.set(!isWhole())"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M10.500 4a6.500 6.500 0 1 1 0 13a6.500 6.500 0 0 1 0-13ZM15.500 15.500 20 20" />
+      <path [attr.d]="isWhole() ? 'M7.500 10.500h6M10.500 7.500v6' : 'M7.500 10.500h6'" />
+    </svg>
+  </button>
+}
 @if (explained(); as type) {
   <button type="button" class="panel about" (click)="explained.set(null)">
     <svg [appSquareIcon]="type" [style.background]="colors[type]"></svg>
