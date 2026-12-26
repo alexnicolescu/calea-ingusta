@@ -21,7 +21,13 @@ const NOT_FOR_EVERYBODY: Question['format'][] = ['whoAmI', 'nameThree'];
 /** A format with many questions counts as one with so many, so that the others come up too. */
 const MOST_WEIGHT_OF_FORMAT = 40;
 /** The help of the elders twice, because everybody may come to need it. */
-const MEETING_CARDS: CardType[] = ['elders', 'elders', 'familyWorship', 'hospitality'];
+const MEETING_CARDS: CardType[] = [
+  'elders',
+  'elders',
+  'familyWorship',
+  'hospitality',
+  'broadcasting',
+];
 const PREACHING_CARDS: CardType[] = ['prayer', 'prayer', 'hospitality'];
 
 /** Personal study is rewarded for Bible and history questions only. */
