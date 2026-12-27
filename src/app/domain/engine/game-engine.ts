@@ -4,11 +4,12 @@ import { PlayerCommand } from '../model/command';
 import { GameState, NewGame } from '../model/game-state';
 import { GameValues } from '../model/game-values';
 import { Player, PlayerIdentity } from '../model/player';
+import { SEASONS } from '../model/season';
 import { handleAnytimeCommand } from './anytime-commands';
 import { GameContext } from './game-context';
 import { createBoard, createRoad } from './board';
 import { QuestionBank } from './question-bank';
-import { intBetween, Random, shuffle, systemRandom } from './random';
+import { intBetween, pick, Random, shuffle, systemRandom } from './random';
 import { handlerFor, isStepFor } from './steps/step-registry';
 import { finishGame, startRound } from './turn-flow';
 
@@ -35,6 +36,7 @@ export class GameEngine {
       isPaused: false,
       round: 0,
       totalRounds: intBetween(this.random, min, max),
+      firstSeason: pick(this.random, SEASONS),
       roundEventId: '',
       activeIndex: 0,
       step: { kind: 'roll' },

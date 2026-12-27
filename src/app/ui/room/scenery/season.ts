@@ -1,9 +1,8 @@
 import { stageOf } from '../../../domain/content/game-lengths';
+import { Season, SEASONS } from '../../../domain/model/season';
 import { GameView } from '../../../domain/model/views';
 
-const SEASONS = ['spring', 'summer', 'autumn', 'winter'] as const;
-export type Season = (typeof SEASONS)[number];
-
 export function seasonOf(view: GameView): Season {
-  return SEASONS[stageOf(view, SEASONS.length)];
+  const first = SEASONS.indexOf(view.firstSeason);
+  return SEASONS[(first + stageOf(view, SEASONS.length)) % SEASONS.length];
 }

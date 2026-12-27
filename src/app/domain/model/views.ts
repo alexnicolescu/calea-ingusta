@@ -43,6 +43,7 @@ export interface GameView {
   setup: GameSetup;
   board: SquareType[];
   road: Place[];
+  firstSeason: GameState['firstSeason'];
   players: PublicPlayer[];
   round: number;
   roundEventId: string;
