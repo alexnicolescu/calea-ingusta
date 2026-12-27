@@ -41,8 +41,8 @@ describe('the content of the game', () => {
     expect(Object.values(TRIAL_SITUATIONS).flat().every(hasTexts)).toBe(true);
   });
 
-  it.each(BOARD_SIZES)('fills a board of %i squares exactly', (size) => {
-    expect(Object.values(BOARD_MIX[size]).reduce((sum, count) => sum + count)).toBe(size);
+  it.each(BOARD_SIZES)('fills every other square of a board of %i', (size) => {
+    expect(Object.values(BOARD_MIX[size]).reduce((sum, count) => sum + count)).toBe(size / 2);
   });
 
   describe('the levels of the questions', () => {

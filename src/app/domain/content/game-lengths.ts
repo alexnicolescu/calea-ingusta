@@ -4,7 +4,8 @@ export type RoundRange = [min: number, max: number];
 
 export const MIN_PLAYERS = 2;
 export const MAX_PLAYERS = 12;
-export const SECONDS_PER_MOVE = 40;
+/** On average: every other square is free, and a move that ends there is short. */
+export const SECONDS_PER_MOVE = 32;
 
 export const LENGTH_NAMES: Record<GameLength, string> = {
   short: 'Scurtă',
@@ -13,9 +14,9 @@ export const LENGTH_NAMES: Record<GameLength, string> = {
 };
 
 const RANGES: { upTo: number; rounds: Record<GameLength, RoundRange> }[] = [
-  { upTo: 4, rounds: { short: [8, 12], medium: [12, 18], long: [18, 25] } },
-  { upTo: 8, rounds: { short: [10, 15], medium: [15, 22], long: [22, 30] } },
-  { upTo: MAX_PLAYERS, rounds: { short: [12, 18], medium: [18, 25], long: [25, 35] } },
+  { upTo: 4, rounds: { short: [12, 17], medium: [17, 23], long: [23, 31] } },
+  { upTo: 8, rounds: { short: [12, 18], medium: [18, 27], long: [27, 37] } },
+  { upTo: MAX_PLAYERS, rounds: { short: [15, 22], medium: [22, 31], long: [31, 43] } },
 ];
 
 export function roundRange(length: GameLength, playerCount: number): RoundRange {

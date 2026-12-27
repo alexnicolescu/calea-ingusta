@@ -24,16 +24,24 @@ describe.each(BOARD_SIZES)('a board of %i squares', (size) => {
     expect(shapes.size).toBeGreaterThan(SEEDS.length / 4);
   });
 
-  it('keeps the same mix, and never puts two squares of the same type side by side', () => {
+  it('keeps the same mix, with a free square between any two others', () => {
     roads.forEach((road, index) => {
       const board = createBoard(road, seededRandom(index));
       for (const [type, count] of Object.entries(BOARD_MIX[size])) {
         expect(board.filter((square) => square === type)).toHaveLength(count);
       }
-      const twins = road.filter((place, at) =>
-        road.some((other, next) => board[at] === board[next] && distance(place, other) === 1),
+      const isFree = board.map((type) => type === 'free');
+      const together = road.filter((place, at) =>
+        road.some((other, next) => isFree[at] === isFree[next] && distance(place, other) === 1),
       );
-      expect(twins).toEqual([]);
+      expect(together).toEqual([]);
+    });
+  });
+
+  it('never has the same type twice in a row', () => {
+    roads.forEach((road, index) => {
+      const others = createBoard(road, seededRandom(index)).filter((type) => type !== 'free');
+      expect(others.filter((type, at) => type === others[(at + 1) % others.length])).toEqual([]);
     });
   });
 });

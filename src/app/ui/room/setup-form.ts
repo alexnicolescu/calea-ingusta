@@ -6,7 +6,7 @@ import {
   roundRange,
   SECONDS_PER_MOVE,
 } from '../../domain/content/game-lengths';
-import { BOARD_SIZES, suggestedBoardSize } from '../../domain/content/squares';
+import { BOARD_SIZES, boardSizeFor, suggestedBoardSize } from '../../domain/content/squares';
 import { Difficulty, GameLength, RoomSetup } from '../../domain/model/game-state';
 import { DEFAULT_VALUES } from '../../domain/model/game-values';
 import { ValuesForm } from './values-form';
@@ -120,7 +120,9 @@ export class SetupForm {
   }));
   protected readonly sizes = BOARD_SIZES;
   protected readonly suggested = computed(() => suggestedBoardSize(this.playerCount()));
-  protected readonly boardSize = computed(() => this.setup().boardSize ?? this.suggested());
+  protected readonly boardSize = computed(() =>
+    boardSizeFor(this.setup().boardSize, this.playerCount()),
+  );
   protected readonly lengths = computed(() => {
     // Nobody plays alone, so the first one in the room already sees the times for two.
     const playerCount = Math.max(this.playerCount(), MIN_PLAYERS);

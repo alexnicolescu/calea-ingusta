@@ -8,10 +8,10 @@ describe('seasonOf', () => {
 
   it.each([
     [1, 'autumn'],
-    [4, 'winter'],
-    [7, 'spring'],
-    [10, 'summer'],
-    [12, 'summer'],
+    [6, 'winter'],
+    [10, 'spring'],
+    [14, 'summer'],
+    [17, 'summer'],
   ])('makes round %i of a short game that began in autumn a %s one', (round, season) => {
     expect(seasonOf({ ...game, firstSeason: 'autumn', round })).toBe(season);
   });

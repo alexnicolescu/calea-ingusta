@@ -89,10 +89,10 @@ describe('GameHost', () => {
     const host = TestBed.inject(GameHost);
     await host.open(CODE, HOST_ID);
     await host.start(DEFAULT_SETUP, identities(6));
-    expect((await game()).board).toHaveLength(36);
+    expect((await game()).board).toHaveLength(56);
     await host.playAgain();
-    await host.start({ ...DEFAULT_SETUP, boardSize: 24 }, identities(6));
-    expect((await game()).board).toHaveLength(24);
+    await host.start({ ...DEFAULT_SETUP, boardSize: 40 }, identities(6));
+    expect((await game()).board).toHaveLength(40);
   });
 
   it('plays again in the same room, with the same settings and nothing left behind', async () => {

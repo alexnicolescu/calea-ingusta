@@ -11,7 +11,7 @@ export type SquareType =
   | 'surprise'
   | 'free';
 
-export type BoardSize = 24 | 36 | 48;
+export type BoardSize = 40 | 56 | 72;
 
 /** Where a square lies on the board, counted from its top left corner. */
 export interface Place {

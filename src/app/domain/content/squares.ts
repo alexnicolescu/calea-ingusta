@@ -1,6 +1,6 @@
 import { BoardSize, SquareType } from '../model/square';
 
-export const BOARD_SIZES: BoardSize[] = [24, 36, 48];
+export const BOARD_SIZES: BoardSize[] = [40, 56, 72];
 
 export const SQUARE_NAMES: Record<SquareType, string> = {
   start: 'Start',
@@ -33,17 +33,17 @@ export const SQUARE_DESCRIPTIONS: Record<SquareType, string> = {
 
 /** How far the road may spread, in blocks of two by two squares; some of the blocks stay empty. */
 export const ROAD_BLOCKS: Record<BoardSize, { columns: number; rows: number }> = {
-  24: { columns: 3, rows: 3 },
-  36: { columns: 3, rows: 4 },
-  48: { columns: 4, rows: 4 },
+  40: { columns: 3, rows: 4 },
+  56: { columns: 4, rows: 4 },
+  72: { columns: 5, rows: 5 },
 };
 
-/** How many squares of each type a board has. */
-export const BOARD_MIX: Record<BoardSize, Record<SquareType, number>> = {
-  24: {
+/** Half of the squares of a board; every other square is free. */
+export const BOARD_MIX: Record<BoardSize, Record<Exclude<SquareType, 'free'>, number>> = {
+  40: {
     start: 1,
     trial: 5,
-    bible: 2,
+    bible: 3,
     creation: 1,
     song: 1,
     history: 1,
@@ -51,9 +51,8 @@ export const BOARD_MIX: Record<BoardSize, Record<SquareType, number>> = {
     preaching: 2,
     encouragement: 1,
     surprise: 3,
-    free: 5,
   },
-  36: {
+  56: {
     start: 1,
     trial: 7,
     bible: 3,
@@ -63,25 +62,28 @@ export const BOARD_MIX: Record<BoardSize, Record<SquareType, number>> = {
     meeting: 3,
     preaching: 3,
     encouragement: 2,
-    surprise: 4,
-    free: 7,
+    surprise: 3,
   },
-  48: {
+  72: {
     start: 1,
-    trial: 10,
+    trial: 9,
     bible: 4,
     creation: 2,
     song: 2,
     history: 2,
     meeting: 4,
     preaching: 4,
-    encouragement: 2,
-    surprise: 6,
-    free: 11,
+    encouragement: 3,
+    surprise: 5,
   },
 };
 
 export function suggestedBoardSize(playerCount: number): BoardSize {
-  if (playerCount <= 4) return 24;
-  return playerCount <= 8 ? 36 : 48;
+  if (playerCount <= 4) return 40;
+  return playerCount <= 8 ? 56 : 72;
+}
+
+/** @returns the size that was chosen, unless nobody chose one or it no longer exists */
+export function boardSizeFor(chosen: BoardSize | null, playerCount: number): BoardSize {
+  return chosen && BOARD_SIZES.includes(chosen) ? chosen : suggestedBoardSize(playerCount);
 }

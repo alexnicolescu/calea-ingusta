@@ -31,10 +31,10 @@ describe('SetupForm', () => {
 
   it('follows the number of players until the host chooses a board', () => {
     const { button, changes } = create({ playerCount: 6 });
-    expect(button('36').getAttribute('aria-pressed')).toBe('true');
-    button('48').click();
-    button('36').click();
-    expect(changes.map(({ boardSize }) => boardSize)).toEqual([48, null]);
+    expect(button('56').getAttribute('aria-pressed')).toBe('true');
+    button('72').click();
+    button('56').click();
+    expect(changes.map(({ boardSize }) => boardSize)).toEqual([72, null]);
   });
 
   it('cannot be changed by the other players', () => {
@@ -45,7 +45,7 @@ describe('SetupForm', () => {
 
   it('shows the first one in the room the times for two players', () => {
     const alone = create({ playerCount: 1 }).button('Medie').textContent;
-    expect(alone).toContain('15–25 min');
+    expect(alone).toContain('20–25 min');
     expect(alone).toBe(create({ playerCount: 2 }).button('Medie').textContent);
   });
 });

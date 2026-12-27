@@ -48,10 +48,10 @@ function trial(level: 'minor' | 'grave', threshold: number): StepOf<'trial'> {
 describe('a new game', () => {
   it('starts with a full board, a hidden end and one card of the elders', () => {
     const state = newGame(engine);
-    expect(state.board).toHaveLength(24);
+    expect(state.board).toHaveLength(40);
     expect(state.board.filter((type) => type === 'trial')).toHaveLength(5);
-    expect(state.totalRounds).toBeGreaterThanOrEqual(8);
-    expect(state.totalRounds).toBeLessThanOrEqual(12);
+    expect(state.totalRounds).toBeGreaterThanOrEqual(12);
+    expect(state.totalRounds).toBeLessThanOrEqual(17);
     expect(state.players.every((player) => player.cards.includes('elders'))).toBe(true);
   });
 
@@ -328,20 +328,20 @@ describe('trials towards the end', () => {
 
   it.each([
     [1, 11],
-    [4, 11],
-    [5, 12],
-    [9, 13],
-    [12, 13],
+    [6, 11],
+    [7, 12],
+    [13, 13],
+    [17, 13],
   ])('ask in round %i for %i', (round, threshold) => {
     expect(thresholdIn(round)).toBe(threshold);
   });
 
   it('stay the same when the host wants so', () => {
-    expect(thresholdIn(12, 0)).toBe(11);
+    expect(thresholdIn(17, 0)).toBe(11);
   });
 
   it('are announced to everybody when they become harder', () => {
-    const game = { ...gameAt({ kind: 'endAction' }), queue: [], round: 4, activeIndex: 2 };
+    const game = { ...gameAt({ kind: 'endAction' }), queue: [], round: 6, activeIndex: 2 };
     const titles = play(engine, game, { type: 'care' }).players.map(({ inbox }) =>
       inbox.map(({ title }) => title),
     );

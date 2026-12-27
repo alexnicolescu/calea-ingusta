@@ -75,22 +75,21 @@ function nextPlace(place: Place, passages: Set<string>): Place {
 }
 
 /**
- * Puts the squares along the road in any order, but never two of the same type side by side,
- * not even when the road only passes by.
+ * Puts the squares along the road in any order, with a free one after each, so that the
+ * same type never comes twice in a row.
  */
 export function createBoard(road: Place[], random: Random): SquareType[] {
-  const size = road.length as BoardSize;
-  const mix = Object.entries(BOARD_MIX[size]) as [SquareType, number][];
+  const mix = Object.entries(BOARD_MIX[road.length as BoardSize]) as [SquareType, number][];
   const squares = mix.flatMap(([type, count]) => Array<SquareType>(count).fill(type));
-  const indexes = new Map(road.map((place, index) => [keyOf(place), index]));
-  const neighbours = road.map((place) =>
-    neighboursOf(place).flatMap((next) => indexes.get(keyOf(next)) ?? []),
-  );
-  let board: SquareType[];
+  const neighbours = squares.map((_, index) => [
+    (index + squares.length - 1) % squares.length,
+    (index + 1) % squares.length,
+  ]);
+  let order: SquareType[];
   let triesLeft = TRIES;
-  do board = separate(shuffle(random, squares), neighbours);
-  while (hasTwins(board, neighbours) && --triesLeft > 0);
-  return board;
+  do order = separate(shuffle(random, squares), neighbours);
+  while (hasTwins(order, neighbours) && --triesLeft > 0);
+  return order.flatMap((type) => [type, 'free']);
 }
 
 /** Swaps squares as long as that leaves fewer neighbours of the same type. */

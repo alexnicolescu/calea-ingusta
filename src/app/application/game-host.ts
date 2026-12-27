@@ -1,7 +1,7 @@
 import { DestroyRef, inject, Injectable } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { DEFAULT_DIFFICULTY } from '../domain/content/difficulties';
-import { suggestedBoardSize } from '../domain/content/squares';
+import { boardSizeFor, suggestedBoardSize } from '../domain/content/squares';
 import { loadQuestions } from '../domain/content/questions/load-questions';
 import { BotPlayer } from '../domain/engine/bot-player';
 import { GameEngine } from '../domain/engine/game-engine';
@@ -83,7 +83,7 @@ export class GameHost {
 
   async start(roomSetup: RoomSetup, players: PlayerIdentity[]): Promise<void> {
     await this.loadEngine();
-    const boardSize = roomSetup.boardSize ?? suggestedBoardSize(players.length);
+    const boardSize = boardSizeFor(roomSetup.boardSize, players.length);
     const setup = { ...roomSetup, boardSize };
     await this.clearGameOf(players);
     await this.run(this.engine.create({ hostId: this.hostId, setup, players }));

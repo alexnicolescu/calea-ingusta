@@ -84,7 +84,7 @@ export function newGame(
     setup: {
       length: 'short',
       difficulty,
-      boardSize: 24,
+      boardSize: 40,
       values: { ...DEFAULT_VALUES, startPoints: 6 },
     },
     players: identities(players),
