@@ -20,12 +20,11 @@ export interface BoardLayout {
 }
 
 export const CELL = 64;
-const DECOR: DecorType[] = ['tree', 'flowers', 'house', 'bush', 'pine', 'stones', 'tree', 'bush'];
 /** The river comes from beyond the board and leaves it on the other side. */
 const BEYOND = 1200;
 
-/** Draws the road, with a river across it and something green wherever it leaves room. */
-export function layoutFor(road: Place[]): BoardLayout {
+/** Draws the road, with a river across it and some of the decor wherever it leaves room. */
+export function layoutFor(road: Place[], decor: DecorType[]): BoardLayout {
   const columns = Math.max(...road.map(({ column }) => column)) + 1;
   const rows = Math.max(...road.map(({ row }) => row)) + 1;
   const points = road.map(({ column, row }) => ({
@@ -45,7 +44,7 @@ export function layoutFor(road: Place[]): BoardLayout {
       ({ x, y }) => !river.bridges.some((bridge) => bridge.x === x && bridge.y === y),
     ),
     decor: crossings.flatMap((crossed, row) =>
-      row === riverAfter ? [] : decorAfter(row, crossed, columns),
+      row === riverAfter ? [] : decorAfter(row, crossed, columns, decor),
     ),
     road: `M${points.map(({ x, y }) => `${x} ${y}`).join('L')}Z`,
   };
@@ -92,11 +91,16 @@ function riverAcross(
   };
 }
 
-function decorAfter(row: number, crossed: number[], columns: number): BoardLayout['decor'] {
+function decorAfter(
+  row: number,
+  crossed: number[],
+  columns: number,
+  decor: DecorType[],
+): BoardLayout['decor'] {
   return Array.from({ length: columns }, (_, column) => column)
     .filter((column) => !crossed.includes(column))
     .map((column, index) => ({
-      type: DECOR[(row * 3 + index) % DECOR.length],
+      type: decor[(row * 4 + index) % decor.length],
       x: (column + 0.5 + (index % 2 === 0 ? 0.12 : -0.15)) * CELL,
       y: (row + 1) * CELL + 9,
     }));

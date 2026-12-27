@@ -19,6 +19,7 @@ export function publicViewOf(state: GameState): GameView {
     board: state.board,
     road: state.road,
     firstSeason: state.firstSeason,
+    landscape: state.landscape,
     players: state.players.map(({ id, name, pawn, online, position, asksForHelp }) => ({
       id,
       name,

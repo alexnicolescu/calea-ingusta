@@ -3,7 +3,9 @@
   inset: 0;
   z-index: -1;
   overflow: hidden;
-  background: var(--meadow);
+  --ground: var(--meadow);
+  --sand: color-mix(in srgb, var(--meadow) 12%, #f3dca6);
+  background: var(--ground);
   transition: background-color 2s;
   pointer-events: none;
 }
@@ -21,6 +23,7 @@
   }
 }
 .meadow {
+  overflow: visible;
   position: absolute;
   right: 0;
   bottom: var(--covered-below, 0);
@@ -46,12 +49,25 @@
   animation-duration: 60s;
   animation-direction: alternate-reverse;
 }
-.hill {
-  fill: var(--meadow);
-  transition: fill 2s;
+/* The ground of each country; the season still shows through. */
+:host([data-landscape='forest']) {
+  --ground: color-mix(in srgb, var(--meadow) 82%, #3f8a5f);
 }
-.far {
-  fill: var(--hill);
+:host([data-landscape='seaside']) {
+  --ground: color-mix(in srgb, var(--meadow) 62%, #f3dca6);
+}
+:host([data-landscape='mountains']) {
+  --ground: color-mix(in srgb, var(--meadow) 84%, #8fa39a);
+}
+:host([data-landscape='town']) {
+  --ground: color-mix(in srgb, var(--meadow) 80%, #e4dcc8);
+}
+.sand {
+  fill: var(--sand);
+}
+.sea {
+  fill: var(--river);
+  transition: fill 2s;
 }
 /* The event of the round changes the light over the whole place. */
 .light {

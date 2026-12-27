@@ -4,6 +4,7 @@ import { PlayerCommand } from '../model/command';
 import { GameState, NewGame } from '../model/game-state';
 import { GameValues } from '../model/game-values';
 import { Player, PlayerIdentity } from '../model/player';
+import { LANDSCAPES } from '../model/landscape';
 import { SEASONS } from '../model/season';
 import { handleAnytimeCommand } from './anytime-commands';
 import { GameContext } from './game-context';
@@ -37,6 +38,7 @@ export class GameEngine {
       round: 0,
       totalRounds: intBetween(this.random, min, max),
       firstSeason: pick(this.random, SEASONS),
+      landscape: pick(this.random, LANDSCAPES),
       roundEventId: '',
       activeIndex: 0,
       step: { kind: 'roll' },

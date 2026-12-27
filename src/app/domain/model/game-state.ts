@@ -1,3 +1,4 @@
+import { Landscape } from './landscape';
 import { GameValues } from './game-values';
 import { Player, PlayerIdentity } from './player';
 import { Question } from './question';
@@ -56,6 +57,8 @@ export interface GameState {
   road: Place[];
   /** The others follow it, so that no season betrays that the end is near. */
   firstSeason: Season;
+  /** The country around the road; it stays the same through all the seasons. */
+  landscape: Landscape;
   players: Player[];
   phase: 'playing' | 'finished';
   /** The host stopped the clock for everybody. */

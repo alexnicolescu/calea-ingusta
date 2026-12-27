@@ -20,6 +20,7 @@ import { Mood } from '../shared/pawn/pawn-appearance';
 import { SQUARE_COLORS, SquareIcon } from '../shared/square-icon';
 import { RollingDie } from '../shared/rolling-die';
 import { Decor } from './scenery/decor';
+import { landscapeOf, SCENES } from './scenery/scenes';
 import { BoardLayout, CELL, layoutFor, Point } from './board-layout';
 import { BoardWindow, fittedWidth, lookAt, nearestScale } from './camera';
 
@@ -62,7 +63,9 @@ export class Board {
   protected readonly explained = signal<SquareType | null>(null);
   /** The die, as long as it is in the air. */
   protected readonly rolled = signal<number | null>(null);
-  protected readonly layout = computed(() => layoutFor(this.game().road));
+  protected readonly layout = computed(() =>
+    layoutFor(this.game().road, SCENES[landscapeOf(this.game())].decor),
+  );
 
   /** Where the walking pawn is for now; the others stand on their own position. */
   private readonly walker = signal<{ playerId: string; position: number } | null>(null);

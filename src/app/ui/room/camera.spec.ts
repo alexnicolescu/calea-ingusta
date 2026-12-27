@@ -7,11 +7,11 @@ const PHONE = { width: 374, height: 460, open: 300 };
 const TV = { width: 1100, height: 1000, open: 1000 };
 
 describe('the camera', () => {
-  const layout = layoutFor(createRoad(48, seededRandom(1)));
+  const layout = layoutFor(createRoad(48, seededRandom(1)), []);
 
   it('comes near on a phone, but not where the squares are already large', () => {
     expect(nearestScale(layout, PHONE)).toBeGreaterThan(1.5);
-    expect(nearestScale(layoutFor(createRoad(24, seededRandom(1))), TV)).toBe(1);
+    expect(nearestScale(layoutFor(createRoad(24, seededRandom(1)), []), TV)).toBe(1);
   });
 
   it('keeps every square in the open part of the window', () => {

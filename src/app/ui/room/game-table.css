@@ -8,6 +8,8 @@
   gap: 8px;
   height: 100dvh;
   max-width: 640px;
+  /* The river runs past the board, but not past the land. */
+  overflow-x: clip;
   margin: 0 auto;
   padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
 }
