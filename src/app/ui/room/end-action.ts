@@ -32,7 +32,7 @@ const WARNINGS: Record<Duty, string> = {
       <button
         type="button"
         class="button"
-        [class.primary]="duty() !== 'help'"
+        [class.primary]="duty() === 'care'"
         (click)="done.emit({ type: 'care' })"
       >
         Mă îngrijesc de mine
