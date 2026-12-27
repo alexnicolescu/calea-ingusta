@@ -14,6 +14,7 @@ import { VerseAnswer } from './answers/verse-answer';
 const CATEGORY_NAMES: Record<QuestionCategory, string> = {
   bible: 'Biblia',
   creation: 'Creația',
+  song: 'Cântări',
   history: 'Istoria organizației',
   meeting: 'Întrunire',
   preaching: 'Predicare',

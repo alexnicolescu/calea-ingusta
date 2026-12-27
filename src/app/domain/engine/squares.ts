@@ -15,6 +15,7 @@ const SQUARE_RULES: Record<SquareType, SquareRule> = {
   trial: (game, player) => startTrial(game, player),
   bible: (game, player) => askQuestion(game, player, 'bible'),
   creation: (game, player) => askQuestion(game, player, 'creation'),
+  song: (game, player) => askQuestion(game, player, 'song'),
   history: (game, player) => askQuestion(game, player, 'history'),
   meeting: (game, player) => askQuestion(game, player, 'meeting'),
   preaching: (game, player) => askQuestion(game, player, 'preaching'),

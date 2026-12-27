@@ -6,6 +6,7 @@ export const SQUARE_COLORS: Record<SquareType, string> = {
   trial: '#c93f23',
   bible: '#2f79c4',
   creation: '#3f8a35',
+  song: '#8a7411',
   history: '#7a52b3',
   meeting: '#178580',
   preaching: '#b86b12',
@@ -20,6 +21,7 @@ const SHAPES: Record<Exclude<SquareType, 'free'>, string> = {
   trial: 'M12 22V13M12 13C12 8 6 9 5 3M12 13C12 8 18 9 19 3M2.5 5.5 5 3l3 1.8M16 4.8 19 3l2.5 2.5',
   bible: 'M12 6C9 4 6 4 3 5v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1ZM12 6v13',
   creation: 'M4 21C6 15 10 11 15 9M6 17C2 9 8 3 21 3c0 13-6 18-15 14Z',
+  song: 'M9 18V6l11-2.500v12M9 18a3 2.500 0 1 1-6 0a3 2.500 0 0 1 6 0ZM20 16a3 2.500 0 1 1-6 0a3 2.500 0 0 1 6 0Z',
   history:
     'M6 3h12M6 21h12M7 3c0 5 3.5 6.5 5 9-1.5 2.5-5 4-5 9M17 3c0 5-3.5 6.5-5 9 1.5 2.5 5 4 5 9',
   meeting: 'M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6',

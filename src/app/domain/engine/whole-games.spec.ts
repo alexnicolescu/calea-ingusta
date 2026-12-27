@@ -85,7 +85,14 @@ describe('whole games with the real questions', () => {
 
   it('has enough questions for every category and level', () => {
     expect(new Set(questions.map(({ id }) => id)).size).toBe(questions.length);
-    const enough = { bible: 125, creation: 40, history: 125, meeting: 125, preaching: 125 };
+    const enough = {
+      bible: 125,
+      creation: 40,
+      song: 40,
+      history: 125,
+      meeting: 125,
+      preaching: 125,
+    };
     for (const category of Object.keys(enough) as QuestionCategory[]) {
       for (const level of ['easy', 'medium', 'hard'] as const) {
         expect(bank.find({ category, level }).length).toBeGreaterThanOrEqual(enough[category]);

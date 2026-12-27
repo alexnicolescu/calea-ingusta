@@ -3,6 +3,7 @@ export type SquareType =
   | 'trial'
   | 'bible'
   | 'creation'
+  | 'song'
   | 'history'
   | 'meeting'
   | 'preaching'

@@ -12,7 +12,14 @@ import { QuestionBank, QuestionFilter } from './question-bank';
 import { viewOf } from './question-view';
 import { pick, pickWeighted } from './random';
 
-const CATEGORIES: QuestionCategory[] = ['bible', 'creation', 'history', 'meeting', 'preaching'];
+const CATEGORIES: QuestionCategory[] = [
+  'bible',
+  'creation',
+  'song',
+  'history',
+  'meeting',
+  'preaching',
+];
 const AUXILIARY_PIONEER_POINTS = 2;
 const NEW_LANGUAGE_POINTS = 1;
 const PART_OF_TIME_TO_JUDGE = 0.75;
@@ -32,7 +39,7 @@ const PREACHING_CARDS: CardType[] = ['prayer', 'prayer', 'hospitality'];
 
 /** Personal study is rewarded for questions that bring no card. */
 export function isAboutStudy(category: QuestionCategory): boolean {
-  return category === 'bible' || category === 'creation' || category === 'history';
+  return category !== 'meeting' && category !== 'preaching';
 }
 
 export function askQuestion(game: GameContext, player: Player, category: QuestionCategory): void {
