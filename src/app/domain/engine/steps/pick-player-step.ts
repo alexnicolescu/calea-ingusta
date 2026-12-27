@@ -20,6 +20,12 @@ export const pickPlayerStep: StepHandler<'pickPlayer'> = {
 function apply(game: GameContext, step: StepOf<'pickPlayer'>, target: Player): void {
   applyEffects(game, target, step.onTarget);
   const summary = applyEffects(game, game.active, step.onSelf);
-  if (summary) game.notify(game.active, { tone: 'good', title: 'Ai primit', text: summary });
+  if (summary) {
+    game.notify(game.active, {
+      tone: 'good',
+      title: 'Ai primit',
+      text: `${summary}, pentru că ai fost alături de ${target.name}.`,
+    });
+  }
   continueTurn(game);
 }

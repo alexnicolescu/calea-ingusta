@@ -25,7 +25,10 @@ type EffectRule<T extends Effect['type']> = (
 /** Each rule may return a short summary of what changed, such as "+1". */
 const EFFECT_RULES: { [T in Effect['type']]: EffectRule<T> } = {
   points: (game, player, { amount }) => {
-    if (amount >= 0) return `+${gainPoints(game, player, amount)}`;
+    if (amount >= 0) {
+      const gained = gainPoints(game, player, amount);
+      return gained ? `+${gained}` : undefined;
+    }
     losePoints(player, -amount);
     return `−${-amount}`;
   },

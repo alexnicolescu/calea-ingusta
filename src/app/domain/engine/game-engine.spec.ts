@@ -512,6 +512,25 @@ describe('the end of a turn', () => {
     expect(play(engine, game, invite)).toEqual(game);
   });
 
+  it('tells why the one who helps is strengthened too', () => {
+    const helpAt = (points: number) => {
+      const game = gameAt({
+        kind: 'pickPlayer',
+        prompt: '',
+        onTarget: [{ type: 'encourage' }],
+        onSelf: [{ type: 'points', amount: 1 }],
+      });
+      const [helper, helped] = game.players;
+      helper.points = points;
+      helper.inbox = [];
+      const state = play(engine, game, { type: 'pickPlayer', playerId: helped.id });
+      return { helped, texts: state.players[0].inbox.map(({ text }) => text) };
+    };
+    const { helped, texts } = helpAt(6);
+    expect(texts).toEqual([`+1, pentru că ai fost alături de ${helped.name}.`]);
+    expect(helpAt(newGame(engine).setup.values.maxPoints).texts).toEqual([]);
+  });
+
   it('strengthens the whole group with broadcasting', () => {
     const game = { ...gameAt({ kind: 'endAction' }), queue: [] };
     game.players[0].cards = ['broadcasting'];
