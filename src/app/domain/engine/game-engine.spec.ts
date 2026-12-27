@@ -55,6 +55,21 @@ describe('a new game', () => {
     expect(state.players.every((player) => player.cards.includes('elders'))).toBe(true);
   });
 
+  it('starts with everybody on the same square', () => {
+    const { board, players } = newGame(engine);
+    expect(players.map(({ position }) => board[position])).toEqual(players.map(() => 'start'));
+  });
+
+  it('walks only forward, and goes on past the start', () => {
+    const before = gameAt({ kind: 'roll' });
+    const size = before.board.length;
+    activePlayer(before).position = size - 1;
+    const { path, die } = play(engine, before, { type: 'roll' }).lastMove!;
+    expect(path.slice(0, die! + 1)).toEqual(
+      Array.from({ length: die! + 1 }, (_, step) => (size - 1 + step) % size),
+    );
+  });
+
   it('never tells anybody when Armageddon comes, nor the points of the others', () => {
     const state = newGame(engine);
     expect(JSON.stringify(publicViewOf(state))).not.toMatch(/totalRounds|graveSin|"cards"/);

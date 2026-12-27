@@ -38,8 +38,6 @@ export interface Player extends PlayerIdentity {
   /** For the later expansion (appointments, special service); unused for now. */
   role: null;
   position: number;
-  direction: 1 | -1;
-  movesInDirection: number;
   points: number;
   /** An unresolved grave sin: no points can be gained until the elders help. */
   graveSin: boolean;

@@ -1,5 +1,5 @@
 import { acceptEldersHelp } from '../card-play';
-import { maybeTurnRound, movePlayer } from '../movement';
+import { movePlayer } from '../movement';
 import { hasStatus, mustDiscard } from '../player-rules';
 import { rollDie } from '../random';
 import { resolveSquare } from '../squares';
@@ -21,7 +21,6 @@ function rollAndMove(game: GameContext): void {
   const player = game.active;
   const die = rollDie(game.random);
   const steps = hasStatus(player, 'cold') ? Math.min(die, LONGEST_MOVE_WITH_COLD) : die;
-  maybeTurnRound(player, game.random);
   movePlayer(game, player, steps, die);
   game.state.queue = [{ kind: 'endAction' }];
   resolveSquare(game, player);

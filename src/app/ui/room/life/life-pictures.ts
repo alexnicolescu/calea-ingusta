@@ -146,7 +146,7 @@ export const LIFE_PICTURES: Record<string, PlacedThing[]> = {
     at(56, angryBubble, 0.7, 30),
     at(144, angryBubble, 0.7, 30),
   ],
-  lost: [at(130, signpost, 1.5), at(64, person({ ...ann, isSad: true }), 1.2)],
+  shortcut: [at(130, signpost, 1.5), at(64, person(ann), 1.2)],
   'free-evening': [
     at(48, moon, 1.2, 34),
     at(110, sofa, 1.3),

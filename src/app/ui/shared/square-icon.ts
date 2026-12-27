@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { SquareType } from '../../domain/model/square';
 
 export const SQUARE_COLORS: Record<SquareType, string> = {
+  start: '#6b4a36',
   trial: '#c93f23',
   bible: '#2f79c4',
   creation: '#3f8a35',
@@ -15,6 +16,7 @@ export const SQUARE_COLORS: Record<SquareType, string> = {
 
 /** Paths in a 24 by 24 square. */
 const SHAPES: Record<Exclude<SquareType, 'free'>, string> = {
+  start: 'M6 22V3M6 4c4-2.500 7 2.500 13 0v9c-6 2.500-9-2.500-13 0',
   trial: 'M12 22V13M12 13C12 8 6 9 5 3M12 13C12 8 18 9 19 3M2.5 5.5 5 3l3 1.8M16 4.8 19 3l2.5 2.5',
   bible: 'M12 6C9 4 6 4 3 5v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1ZM12 6v13',
   creation: 'M4 21C6 15 10 11 15 9M6 17C2 9 8 3 21 3c0 13-6 18-15 14Z',

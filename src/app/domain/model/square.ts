@@ -1,4 +1,5 @@
 export type SquareType =
+  | 'start'
   | 'trial'
   | 'bible'
   | 'creation'

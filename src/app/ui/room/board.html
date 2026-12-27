@@ -23,6 +23,13 @@
         <path d="M-17 -15 V15 M17 -15 V15" class="rails" />
       </g>
     }
+    @for (arrow of layout().arrows; track $index) {
+      <path
+        d="M-3 -6 3 0 -3 6"
+        class="arrow"
+        [attr.transform]="'translate(' + arrow.x + ' ' + arrow.y + ') rotate(' + arrow.angle + ')'"
+      />
+    }
     @for (item of layout().decor; track $index) {
       <g
         [appDecor]="item.type"

@@ -20,7 +20,7 @@ import { Mood } from '../shared/pawn/pawn-appearance';
 import { SQUARE_COLORS, SquareIcon } from '../shared/square-icon';
 import { RollingDie } from '../shared/rolling-die';
 import { Decor } from './scenery/decor';
-import { CELL, layoutFor } from './board-layout';
+import { BoardLayout, CELL, layoutFor, Point } from './board-layout';
 import { BoardWindow, fittedWidth, lookAt, nearestScale } from './camera';
 
 const ROLL_MILLISECONDS = 1500;
@@ -31,6 +31,11 @@ const CHEER_MILLISECONDS = 2600;
 
 /** Pawns on the same square stand a little apart, in rows of this many. */
 const PAWNS_IN_ROW = 4;
+/** More of them than a row, as at the start, spread round the square. */
+const CLOSE = 15;
+const WIDE = { x: 26, y: 24 };
+/** How near the edge of the board a pawn in a crowd may stand; it is taller than it is wide. */
+const EDGE = { x: 24, top: 44, bottom: 12 };
 
 @Component({
   selector: 'app-board',
@@ -73,9 +78,11 @@ export class Board {
     }));
     return placed.map(({ player, position }) => {
       const together = placed.filter((other) => other.position === position);
-      const { dx, dy } = spread(
+      const { x, y } = spread(
+        points[position],
         together.findIndex((other) => other.player === player),
         together.length,
+        this.layout(),
       );
       const isActive = player.id === activeId;
       const mood: Mood = this.cheering() === player.id ? 'happy' : 'calm';
@@ -85,9 +92,9 @@ export class Board {
         isActive,
         mood,
         isWalking: walker?.playerId === player.id,
-        left: ((points[position].x + dx) / width) * 100,
-        top: ((points[position].y + dy) / height) * 100,
-        order: Math.round(points[position].y + dy) + (isActive ? 1000 : 0),
+        left: (x / width) * 100,
+        top: (y / height) * 100,
+        order: Math.round(y) + (isActive ? 1000 : 0),
       };
     });
   });
@@ -172,10 +179,22 @@ export class Board {
   }
 }
 
-function spread(index: number, count: number): { dx: number; dy: number } {
-  if (count === 1) return { dx: 0, dy: 0 };
+/** @returns where one of the pawns on the same square stands */
+function spread(square: Point, index: number, count: number, board: BoardLayout): Point {
+  if (count === 1) return square;
   const row = Math.floor(index / PAWNS_IN_ROW);
   const inThisRow = Math.min(PAWNS_IN_ROW, count - row * PAWNS_IN_ROW);
-  const column = index % PAWNS_IN_ROW;
-  return { dx: (column - (inThisRow - 1) / 2) * 15, dy: row * 12 - 4 };
+  const fromMiddle = (index % PAWNS_IN_ROW) - (inThisRow - 1) / 2;
+  if (count <= PAWNS_IN_ROW) return { x: square.x + fromMiddle * CLOSE, y: square.y - 4 };
+  const halfWidth = ((PAWNS_IN_ROW - 1) / 2) * WIDE.x;
+  const halfHeight = ((Math.ceil(count / PAWNS_IN_ROW) - 1) / 2) * WIDE.y;
+  const middle = {
+    x: clamp(square.x, halfWidth + EDGE.x, board.width - halfWidth - EDGE.x),
+    y: clamp(square.y, halfHeight + EDGE.top, board.height - halfHeight - EDGE.bottom),
+  };
+  return { x: middle.x + fromMiddle * WIDE.x, y: middle.y - halfHeight + row * WIDE.y };
+}
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(Math.max(value, min), max);
 }

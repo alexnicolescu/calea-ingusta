@@ -240,14 +240,11 @@ export const LIFE_EVENTS: LifeEvent[] = [
     effects: [{ type: 'trial', level: 'minor' }],
   },
   {
-    id: 'lost',
+    id: 'shortcut',
     weight: USUAL,
-    title: 'Drum greșit',
-    text: {
-      brother: 'Te-ai rătăcit. Mergi 2 căsuțe înapoi.',
-      sister: 'Te-ai rătăcit. Mergi 2 căsuțe înapoi.',
-    },
-    effects: [{ type: 'move', steps: -2 }],
+    title: 'O scurtătură',
+    text: 'Ai găsit o scurtătură. Mergi 2 căsuțe înainte.',
+    effects: [{ type: 'move', steps: 2 }],
   },
   // Choices
   {

@@ -3,6 +3,7 @@ import { BoardSize, SquareType } from '../model/square';
 export const BOARD_SIZES: BoardSize[] = [24, 36, 48];
 
 export const SQUARE_NAMES: Record<SquareType, string> = {
+  start: 'Start',
   trial: 'Încercare',
   bible: 'Biblia',
   creation: 'Creația',
@@ -15,6 +16,7 @@ export const SQUARE_NAMES: Record<SquareType, string> = {
 };
 
 export const SQUARE_DESCRIPTIONS: Record<SquareType, string> = {
+  start: 'De aici pornim cu toții. Când treci iar pe aici, mergi mai departe.',
   trial: 'Dai cu zarul. Cu cât ești mai puternic spiritual, cu atât reziști mai ușor.',
   bible: 'O întrebare din Biblie. Un răspuns corect te întărește.',
   creation:
@@ -37,6 +39,7 @@ export const ROAD_BLOCKS: Record<BoardSize, { columns: number; rows: number }> =
 /** How many squares of each type a board has. */
 export const BOARD_MIX: Record<BoardSize, Record<SquareType, number>> = {
   24: {
+    start: 1,
     trial: 5,
     bible: 2,
     creation: 1,
@@ -45,9 +48,10 @@ export const BOARD_MIX: Record<BoardSize, Record<SquareType, number>> = {
     preaching: 2,
     encouragement: 1,
     surprise: 3,
-    free: 7,
+    free: 6,
   },
   36: {
+    start: 1,
     trial: 7,
     bible: 3,
     creation: 2,
@@ -56,9 +60,10 @@ export const BOARD_MIX: Record<BoardSize, Record<SquareType, number>> = {
     preaching: 3,
     encouragement: 2,
     surprise: 4,
-    free: 10,
+    free: 9,
   },
   48: {
+    start: 1,
     trial: 10,
     bible: 4,
     creation: 2,
@@ -67,7 +72,7 @@ export const BOARD_MIX: Record<BoardSize, Record<SquareType, number>> = {
     preaching: 4,
     encouragement: 2,
     surprise: 6,
-    free: 14,
+    free: 13,
   },
 };
 

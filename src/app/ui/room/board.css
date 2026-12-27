@@ -60,6 +60,13 @@
   stroke-width: 3.5;
   stroke-linecap: round;
 }
+.arrow {
+  fill: none;
+  stroke: #a9803a;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .square {
   cursor: pointer;
 }

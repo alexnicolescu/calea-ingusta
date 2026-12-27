@@ -8,7 +8,7 @@ import { handleAnytimeCommand } from './anytime-commands';
 import { GameContext } from './game-context';
 import { createBoard, createRoad } from './board';
 import { QuestionBank } from './question-bank';
-import { intBetween, pick, Random, shuffle, systemRandom } from './random';
+import { intBetween, Random, shuffle, systemRandom } from './random';
 import { handlerFor, isStepFor } from './steps/step-registry';
 import { finishGame, startRound } from './turn-flow';
 
@@ -29,7 +29,7 @@ export class GameEngine {
       board,
       road,
       players: shuffle(this.random, players).map((identity) =>
-        this.createPlayer(identity, setup.values, board.length),
+        this.createPlayer(identity, setup.values, board.indexOf('start')),
       ),
       phase: 'playing',
       isPaused: false,
@@ -92,14 +92,12 @@ export class GameEngine {
     return copy;
   }
 
-  private createPlayer(identity: PlayerIdentity, values: GameValues, boardLength: number): Player {
+  private createPlayer(identity: PlayerIdentity, values: GameValues, position: number): Player {
     return {
       ...identity,
       online: true,
       role: null,
-      position: intBetween(this.random, 0, boardLength - 1),
-      direction: pick(this.random, [1, -1] as const),
-      movesInDirection: 0,
+      position,
       points: values.startPoints,
       graveSin: false,
       isUpset: false,

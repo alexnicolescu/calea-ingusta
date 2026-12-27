@@ -11,6 +11,7 @@ import { startTrial } from './trials';
 type SquareRule = (game: GameContext, player: Player) => void;
 
 const SQUARE_RULES: Record<SquareType, SquareRule> = {
+  start: () => undefined,
   trial: (game, player) => startTrial(game, player),
   bible: (game, player) => askQuestion(game, player, 'bible'),
   creation: (game, player) => askQuestion(game, player, 'creation'),
