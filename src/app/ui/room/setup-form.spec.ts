@@ -45,7 +45,7 @@ describe('SetupForm', () => {
 
   it('shows the first one in the room the times for two players', () => {
     const alone = create({ playerCount: 1 }).button('Medie').textContent;
-    expect(alone).toContain('20–25 min');
+    expect(alone).toContain('20–30 min');
     expect(alone).toBe(create({ playerCount: 2 }).button('Medie').textContent);
   });
 });

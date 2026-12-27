@@ -25,7 +25,7 @@ import { BoardLayout, CELL, layoutFor, Point } from './board-layout';
 import { BoardWindow, fittedWidth, lookAt, nearestScale } from './camera';
 
 const ROLL_MILLISECONDS = 1500;
-const HOP_MILLISECONDS = 300;
+const HOP_MILLISECONDS = 200;
 /** In pixels: even a high sheet leaves the pawn on turn in sight. */
 const LEAST_OPEN = 90;
 const CHEER_MILLISECONDS = 2600;
@@ -171,7 +171,7 @@ export class Board {
       this.rolled.set(null);
       if (++step >= path.length) return finish();
       this.walker.set({ playerId, position: path[step] });
-      this.sounds.play('hop');
+      if (this.game().board[path[step]] !== 'free') this.sounds.play('hop');
       timer = setTimeout(hop, HOP_MILLISECONDS);
     };
     this.rolled.set(die ?? null);

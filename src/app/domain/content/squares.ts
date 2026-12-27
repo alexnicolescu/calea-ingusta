@@ -13,7 +13,7 @@ export const SQUARE_NAMES: Record<SquareType, string> = {
   preaching: 'Predicare',
   encouragement: 'Încurajare',
   surprise: 'Din viața ta',
-  free: 'Căsuță liberă',
+  free: 'Loc de trecere',
 };
 
 export const SQUARE_DESCRIPTIONS: Record<SquareType, string> = {
@@ -28,7 +28,7 @@ export const SQUARE_DESCRIPTIONS: Record<SquareType, string> = {
   preaching: 'O întrebare legată de predicare. Câștigi puncte și o carte.',
   encouragement: 'Încurajezi pe cineva, fără să te coste nimic.',
   surprise: 'Ceva din viața ta: o bucurie, o greutate sau o alegere de făcut.',
-  free: 'Nu se întâmplă nimic. Îți tragi sufletul.',
+  free: 'Un popas mic. Pionul nu se oprește aici, iar zarul nu îl numără.',
 };
 
 /** How far the road may spread, in blocks of two by two squares; some of the blocks stay empty. */

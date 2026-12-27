@@ -60,15 +60,22 @@
   stroke-width: 3.5;
   stroke-linecap: round;
 }
-.arrow {
+.tip {
   fill: none;
-  stroke: #a9803a;
-  stroke-width: 3;
+  stroke: #b98a45;
+  stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .square {
   cursor: pointer;
+}
+/* A small rest on the road, which also points the way. */
+.stop {
+  fill: #fffdf6;
+  stroke: #fffdf6;
+  stroke-width: 2;
+  stroke-linejoin: round;
 }
 app-rolling-die {
   position: absolute;
@@ -120,8 +127,8 @@ app-rolling-die {
   transform: translate(-50%, -84%) scale(0.72);
   transform-origin: 50% 84%;
   transition:
-    left 0.24s ease-in-out,
-    top 0.24s ease-in-out,
+    left 0.18s ease-in-out,
+    top 0.18s ease-in-out,
     transform 0.3s;
   pointer-events: none;
 }
@@ -129,7 +136,7 @@ app-rolling-die {
   transform: translate(-50%, -84%) scale(1);
 }
 .pawn.walking app-pawn {
-  animation: hop 0.3s ease-in-out infinite;
+  animation: hop 0.2s ease-in-out infinite;
 }
 .pawn.away {
   opacity: 0.45;

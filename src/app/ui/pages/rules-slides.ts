@@ -44,7 +44,7 @@ export const RULES_SLIDES: RulesSlide[] = [
     title: 'Când e rândul tău',
     text: '',
     points: [
-      ['Dai cu zarul', 'și pionul merge singur, după săgeți.'],
+      ['Dai cu zarul', 'și pionul merge singur. Popasurile mici arată drumul și nu se numără.'],
       ['Faci ce îți cere căsuța.', 'Atinge o căsuță ca să afli ce este.'],
       ['La sfârșit', 'ai grijă de tine sau ajuți pe cineva.'],
     ],

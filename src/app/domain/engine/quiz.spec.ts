@@ -16,8 +16,8 @@ const CATEGORIES: QuestionCategory[] = [
 ];
 const PLACES = [1, 2, 3, 4, 5, 6];
 
-/** The longest short game of three players has 17 rounds. */
-const FIRST_ROUND_OF_STAGES = [1, 7, 13];
+/** The longest short game of three players has 14 rounds. */
+const FIRST_ROUND_OF_STAGES = [1, 6, 11];
 
 function askedLevel(
   difficulty: Difficulty,

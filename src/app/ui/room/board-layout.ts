@@ -11,8 +11,8 @@ export interface BoardLayout {
   height: number;
   points: Point[];
   road: string;
-  /** Between the squares, in the direction of the walk; not on the bridges. */
-  arrows: (Point & { angle: number })[];
+  /** Which way the road goes on from each square, in degrees. */
+  headings: number[];
   /** Flows between two stretches of the road, under its bridges. */
   river: string;
   bridges: Point[];
@@ -40,9 +40,7 @@ export function layoutFor(road: Place[], decor: DecorType[]): BoardLayout {
     height: rows * CELL,
     points,
     ...river,
-    arrows: arrowsAlong(points).filter(
-      ({ x, y }) => !river.bridges.some((bridge) => bridge.x === x && bridge.y === y),
-    ),
+    headings: headingsAlong(points),
     decor: crossings.flatMap((crossed, row) =>
       row === riverAfter ? [] : decorAfter(row, crossed, columns, decor),
     ),
@@ -50,14 +48,10 @@ export function layoutFor(road: Place[], decor: DecorType[]): BoardLayout {
   };
 }
 
-function arrowsAlong(points: Point[]): BoardLayout['arrows'] {
+function headingsAlong(points: Point[]): number[] {
   return points.map((from, index) => {
     const to = points[(index + 1) % points.length];
-    return {
-      x: (from.x + to.x) / 2,
-      y: (from.y + to.y) / 2,
-      angle: (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI,
-    };
+    return (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI;
   });
 }
 

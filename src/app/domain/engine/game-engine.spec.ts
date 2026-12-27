@@ -50,8 +50,8 @@ describe('a new game', () => {
     const state = newGame(engine);
     expect(state.board).toHaveLength(40);
     expect(state.board.filter((type) => type === 'trial')).toHaveLength(5);
-    expect(state.totalRounds).toBeGreaterThanOrEqual(12);
-    expect(state.totalRounds).toBeLessThanOrEqual(17);
+    expect(state.totalRounds).toBeGreaterThanOrEqual(10);
+    expect(state.totalRounds).toBeLessThanOrEqual(14);
     expect(state.players.every((player) => player.cards.includes('elders'))).toBe(true);
   });
 
@@ -68,6 +68,19 @@ describe('a new game', () => {
     expect(path.slice(0, die! + 1)).toEqual(
       Array.from({ length: die! + 1 }, (_, step) => (size - 1 + step) % size),
     );
+  });
+
+  it('counts only the squares where something happens, and always stops on one', () => {
+    for (let seed = 1; seed <= 50; seed++) {
+      const rolling = new GameEngine(SAMPLE_BANK, seededRandom(seed));
+      const before = gameAt({ kind: 'roll' }, rolling);
+      // What comes from there may move the pawn once more.
+      before.board = before.board.map((type) => (type === 'surprise' ? 'bible' : type));
+      const { path, die } = play(rolling, before, { type: 'roll' }).lastMove!;
+      const passed = path.slice(1, die! * 2 + 1).map((position) => before.board[position]);
+      expect(passed.filter((type) => type !== 'free')).toHaveLength(die!);
+      expect(passed.at(-1)).not.toBe('free');
+    }
   });
 
   it('never tells anybody when Armageddon comes, nor the points of the others', () => {
@@ -237,7 +250,7 @@ describe('the host', () => {
 describe('a free square', () => {
   it('leads straight to the end of the turn', () => {
     const game = newGame(engine);
-    game.board = game.board.map(() => 'free');
+    game.board = game.board.map(() => 'start');
     const state = play(engine, game, { type: 'roll' });
     expect(state.lastMove?.playerId).toBe(activePlayer(game).id);
     expect(state.step.kind).toBe('endAction');
@@ -328,20 +341,20 @@ describe('trials towards the end', () => {
 
   it.each([
     [1, 11],
-    [6, 11],
-    [7, 12],
-    [13, 13],
-    [17, 13],
+    [5, 11],
+    [6, 12],
+    [11, 13],
+    [14, 13],
   ])('ask in round %i for %i', (round, threshold) => {
     expect(thresholdIn(round)).toBe(threshold);
   });
 
   it('stay the same when the host wants so', () => {
-    expect(thresholdIn(17, 0)).toBe(11);
+    expect(thresholdIn(14, 0)).toBe(11);
   });
 
   it('are announced to everybody when they become harder', () => {
-    const game = { ...gameAt({ kind: 'endAction' }), queue: [], round: 6, activeIndex: 2 };
+    const game = { ...gameAt({ kind: 'endAction' }), queue: [], round: 5, activeIndex: 2 };
     const titles = play(engine, game, { type: 'care' }).players.map(({ inbox }) =>
       inbox.map(({ title }) => title),
     );

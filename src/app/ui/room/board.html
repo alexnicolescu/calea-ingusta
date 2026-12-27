@@ -23,13 +23,6 @@
         <path d="M-17 -15 V15 M17 -15 V15" class="rails" />
       </g>
     }
-    @for (arrow of layout().arrows; track $index) {
-      <path
-        d="M-3 -6 3 0 -3 6"
-        class="arrow"
-        [attr.transform]="'translate(' + arrow.x + ' ' + arrow.y + ') rotate(' + arrow.angle + ')'"
-      />
-    }
     @for (item of layout().decor; track $index) {
       <g
         [appDecor]="item.type"
@@ -45,17 +38,24 @@
         "
       >
         <title>{{ names[type] }}</title>
-        <circle r="21" fill="#fffdf6" />
-        <circle r="18" [attr.fill]="colors[type]" />
-        <svg
-          [appSquareIcon]="type"
-          [variant]="($index - ($index % 3)) / 3"
-          x="-12"
-          y="-12"
-          width="24"
-          height="24"
-          color="#fff"
-        />
+        @if (type === 'free') {
+          <g [attr.transform]="'rotate(' + layout().headings[$index] + ')'">
+            <path d="M23 0 9.500 -10.500A14 14 0 1 0 9.500 10.500Z" class="stop" />
+            <path d="M15 -3 18.500 0 15 3" class="tip" />
+          </g>
+          <svg
+            [appSquareIcon]="type"
+            [variant]="($index - ($index % 3)) / 3"
+            x="-9"
+            y="-9"
+            width="18"
+            height="18"
+          />
+        } @else {
+          <circle r="21" fill="#fffdf6" />
+          <circle r="18" [attr.fill]="colors[type]" />
+          <svg [appSquareIcon]="type" x="-12" y="-12" width="24" height="24" color="#fff" />
+        }
       </g>
     }
   </svg>
