@@ -11,6 +11,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     }
     svg {
       width: 100%;
+      /* Without the blurred last line, which would show as an edge. */
+      clip-path: inset(0 0 2px);
     }
     .glow {
       animation: shine 6s ease-in-out infinite alternate;
