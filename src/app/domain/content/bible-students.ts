@@ -2139,4 +2139,337 @@ export const BIBLE_STUDENTS: BibleStudent[] = [
       },
     ],
   },
+  {
+    id: 'mitica',
+    name: 'Mitică',
+    sex: 'brother',
+    steps: [
+      {
+        questionId: 'preaching-easy-44',
+        stage: 'Studiază',
+        text: 'Mitică dormea în parc, după ani de băutură și datorii. Ați vorbit pe o bancă, despre păsări și despre Iehova.',
+      },
+      {
+        questionId: 'preaching-easy-83',
+        stage: 'Spune adevărul',
+        text: 'Mitică îl mințise ani de zile pe tatăl lui. I-a scris ce s-a întâmplat cu adevărat.',
+      },
+      {
+        questionId: 'preaching-easy-37',
+        stage: 'Își caută de lucru',
+        text: 'La primele interviuri, Mitică a mers fără chef. La al nouălea s-a bărbierit și a fost angajat.',
+      },
+      {
+        questionId: 'preaching-easy-115',
+        stage: 'Vine la întruniri',
+        text: 'Mitică se așeza lângă ieșire, din cauza hainelor. Un frate i-a adus un sacou și n-a spus nimănui.',
+      },
+      {
+        questionId: 'preaching-easy-28',
+        stage: 'Predică',
+        text: 'Mitică se oprește la fiecare bancă din parc. Știe cum e să treacă toți pe lângă tine.',
+      },
+      {
+        questionId: 'preaching-easy-4',
+        stage: 'Botez',
+        text: 'Mitică s-a botezat. Tatăl lui a venit cu trenul, de la trei sute de kilometri.',
+      },
+    ],
+  },
+  {
+    id: 'petrica',
+    name: 'Petrică',
+    sex: 'brother',
+    steps: [
+      {
+        questionId: 'preaching-easy-24',
+        stage: 'Studiază',
+        text: 'Petrică trăia pentru sala de lupte. L-a mirat un coleg Martor, care era și puternic, și blând.',
+      },
+      {
+        questionId: 'preaching-easy-85',
+        stage: 'Își pune întrebări',
+        text: 'Petrică a citit ce simte Iehova față de violență. O săptămână n-a mai spus nimic.',
+      },
+      {
+        questionId: 'preaching-easy-68',
+        stage: 'Lasă luptele',
+        text: 'Petrică a renunțat la meciuri. Dimineața i-au lipsit cel mai mult antrenamentele, așa că aleargă.',
+      },
+      {
+        questionId: 'preaching-easy-111',
+        stage: 'Vine la întruniri',
+        text: 'Vechii prieteni l-au sunat tot mai rar. La întruniri, Petrică și-a făcut alții, de toate vârstele.',
+      },
+      {
+        questionId: 'preaching-easy-67',
+        stage: 'Predică',
+        text: 'Cineva l-a îmbrâncit pe Petrică la o ușă. El i-a dorit o zi bună și a mers mai departe.',
+      },
+      {
+        questionId: 'preaching-easy-120',
+        stage: 'Botez',
+        text: 'Petrică s-a botezat. Medaliile sunt într-o cutie, în pod.',
+      },
+    ],
+  },
+  {
+    id: 'eugen',
+    name: 'Eugen',
+    sex: 'brother',
+    steps: [
+      {
+        questionId: 'preaching-easy-90',
+        stage: 'Studiază',
+        text: 'Eugen, inginer, verifică tot de două ori. A început să studieze cu un creion roșu în mână.',
+      },
+      {
+        questionId: 'preaching-easy-117',
+        stage: 'Se convinge',
+        text: 'Eugen n-a mai avut ce să sublinieze cu roșu. A trecut la creionul verde.',
+      },
+      {
+        questionId: 'preaching-easy-116',
+        stage: 'Vine la întruniri',
+        text: 'Eugen vine mereu cu tema pregătită, dar n-a ridicat mâna jumătate de an. Apoi a ridicat-o.',
+      },
+      {
+        questionId: 'preaching-easy-57',
+        stage: 'Predică',
+        text: 'Eugen voia să știe toate răspunsurile înainte să predice. A învățat să spună: „Nu știu, dar caut.”',
+      },
+      {
+        questionId: 'preaching-easy-26',
+        stage: 'Primește un sfat',
+        text: 'Eugen credea că trebuie să cunoască toată Biblia ca să se boteze. Ați vorbit despre cum învățăm toată viața.',
+      },
+      {
+        questionId: 'preaching-easy-122',
+        stage: 'Botez',
+        text: 'Eugen s-a botezat. A doua zi te-a sunat cu o întrebare nouă.',
+      },
+    ],
+  },
+  {
+    id: 'alin',
+    name: 'Alin',
+    sex: 'brother',
+    steps: [
+      {
+        questionId: 'preaching-easy-17',
+        stage: 'Studiază',
+        text: 'Alin spunea „da” la toate și nu termina nimic. A amânat primul studiu de patru ori.',
+      },
+      {
+        questionId: 'preaching-easy-45',
+        stage: 'Alege ce contează',
+        text: 'Alin a făcut o listă cu tot ce promisese. A tăiat jumătate și s-a simțit mai ușor.',
+      },
+      {
+        questionId: 'preaching-easy-49',
+        stage: 'Reia studiul',
+        text: 'O lună grea, Alin a lăsat iar studiul. L-ai sunat doar ca să-l întrebi ce face.',
+      },
+      {
+        questionId: 'preaching-easy-46',
+        stage: 'Vine la întruniri',
+        text: 'Alin ia fiecare zi pe rând. Joi seara are un singur lucru de făcut: să vină la întrunire.',
+      },
+      {
+        questionId: 'preaching-easy-22',
+        stage: 'Predică',
+        text: 'Alin promite mai puțin. Când spune că se întoarce la cineva, se întoarce.',
+      },
+      {
+        questionId: 'preaching-easy-20',
+        stage: 'Botez',
+        text: 'Alin s-a botezat. Este primul „da” la care s-a gândit un an întreg.',
+      },
+    ],
+  },
+  {
+    id: 'valentin',
+    name: 'Valentin',
+    sex: 'brother',
+    steps: [
+      {
+        questionId: 'preaching-easy-108',
+        stage: 'Studiază',
+        text: 'Valentin sculpta icoane, ca bunicul lui. A citit versetul și a lăsat dalta jos.',
+      },
+      {
+        questionId: 'preaching-easy-3',
+        stage: 'Se roagă',
+        text: 'Valentin nu se rugase niciodată fără o icoană în față. I-a fost greu să știe unde să se uite.',
+      },
+      {
+        questionId: 'preaching-easy-125',
+        stage: 'Schimbă meseria',
+        text: 'Valentin n-a mai primit comenzi sculptate. Face acum mese și leagăne, pentru mai puțini bani.',
+      },
+      {
+        questionId: 'preaching-easy-40',
+        stage: 'Vine la întruniri',
+        text: 'Valentin s-a uitat după icoane în sala Regatului. N-a găsit niciuna și i-a plăcut liniștea.',
+      },
+      {
+        questionId: 'preaching-easy-101',
+        stage: 'Predică',
+        text: 'Valentin le arată oamenilor fibra lemnului și îi întreabă cine a gândit-o.',
+      },
+      {
+        questionId: 'preaching-easy-123',
+        stage: 'Botez',
+        text: 'Valentin s-a botezat. Pentru frații care au venit a făcut un cuier mare de tot.',
+      },
+    ],
+  },
+  {
+    id: 'liliana',
+    name: 'Liliana',
+    sex: 'sister',
+    steps: [
+      {
+        questionId: 'preaching-easy-90',
+        stage: 'Studiază',
+        text: 'Liliana a acceptat să studieze ca să-ți arate că greșești. Venea cu o listă lungă de contradicții.',
+      },
+      {
+        questionId: 'preaching-easy-62',
+        stage: 'Lasă lista',
+        text: 'Liliana n-a mai găsit ce să contrazică. S-a supărat puțin, apoi a început să asculte.',
+      },
+      {
+        questionId: 'preaching-easy-18',
+        stage: 'O ia de la capăt',
+        text: 'Liliana s-a întors de două ori la viața de dinainte. De fiecare dată i-ai răspuns la telefon.',
+      },
+      {
+        questionId: 'preaching-easy-7',
+        stage: 'Se roagă la timp',
+        text: 'Liliana a învățat să se roage înainte să cedeze, nu după. Uneori, chiar din fața ușii.',
+      },
+      {
+        questionId: 'preaching-easy-88',
+        stage: 'Predică',
+        text: 'Când cineva o contrazice, Liliana zâmbește. Știe și ce urmează să întrebe.',
+      },
+      {
+        questionId: 'preaching-easy-63',
+        stage: 'Botez',
+        text: 'Liliana s-a botezat. Lista o păstrează în Biblie, ca semn de carte.',
+      },
+    ],
+  },
+  {
+    id: 'corina',
+    name: 'Corina',
+    sex: 'sister',
+    steps: [
+      {
+        questionId: 'preaching-easy-56',
+        stage: 'Studiază',
+        text: 'Corina locuiește cu soacra ei și se certau pentru orice, chiar și pentru sare. Voia liniște.',
+      },
+      {
+        questionId: 'preaching-easy-113',
+        stage: 'Răspunde altfel',
+        text: 'Soacra a criticat iar ciorba. Corina a întrebat-o cum o face ea. Au gătit-o împreună.',
+      },
+      {
+        questionId: 'preaching-easy-80',
+        stage: 'Cere iertare',
+        text: 'Corina a cerut prima iertare pentru niște vorbe mai vechi. N-a primit niciun răspuns, dar a dormit bine.',
+      },
+      {
+        questionId: 'preaching-easy-9',
+        stage: 'Vine la întruniri',
+        text: 'Joi seara, soacra rămâne cu copiii. Zice că o face pentru ei, nu pentru întrunire.',
+      },
+      {
+        questionId: 'preaching-easy-82',
+        stage: 'Predică',
+        text: 'Corina le înțelege pe femeile care oftează când aud cuvântul „soacră”.',
+      },
+      {
+        questionId: 'preaching-easy-5',
+        stage: 'Botez',
+        text: 'Corina s-a botezat. Soacra ei a venit, a stat în față și a spus că ciorba ei e tot mai bună.',
+      },
+    ],
+  },
+  {
+    id: 'paula',
+    name: 'Paula',
+    sex: 'sister',
+    steps: [
+      {
+        questionId: 'preaching-easy-48',
+        stage: 'Studiază',
+        text: 'Paula a crescut într-un orfelinat și nu se baza pe nimeni. Te-a întrebat de trei ori de ce o ajuți.',
+      },
+      {
+        questionId: 'preaching-easy-112',
+        stage: 'Prinde încredere',
+        text: 'Paulei îi era greu să-i spună lui Iehova „Tată”. Într-o seară a spus-o în șoaptă.',
+      },
+      {
+        questionId: 'preaching-easy-97',
+        stage: 'Vine la întruniri',
+        text: 'La sală, o familie i-a ținut Paulei un loc. Săptămâna următoare era tot acolo, liber.',
+      },
+      {
+        questionId: 'preaching-easy-69',
+        stage: 'Ajută la rândul ei',
+        text: 'Paula a stat o noapte la spital, lângă o soră în vârstă. Știa cum e să n-ai pe nimeni.',
+      },
+      {
+        questionId: 'preaching-easy-75',
+        stage: 'Predică',
+        text: 'Paula se întoarce mereu la oamenii cărora le-a promis. Pentru ea, asta contează cel mai mult.',
+      },
+      {
+        questionId: 'preaching-easy-93',
+        stage: 'Botez',
+        text: 'Paula s-a botezat. La poza de familie n-au încăput toți în cadru.',
+      },
+    ],
+  },
+  {
+    id: 'delia',
+    name: 'Delia',
+    sex: 'sister',
+    steps: [
+      {
+        questionId: 'preaching-easy-4',
+        stage: 'Studiază',
+        text: 'Delia are o boală care o ține zile întregi în pat. Studiați când poate, uneori numai un verset.',
+      },
+      {
+        questionId: 'preaching-easy-54',
+        stage: 'Nu-l mai învinuiește',
+        text: 'Delia credea că Dumnezeu i-a trimis boala. A plâns când a citit că nu este așa.',
+      },
+      {
+        questionId: 'preaching-easy-124',
+        stage: 'Face cât poate',
+        text: 'Delia se supăra că face prea puțin. A învățat să se bucure de ce poate face azi.',
+      },
+      {
+        questionId: 'preaching-easy-94',
+        stage: 'Vine la întruniri',
+        text: 'În zilele bune, Delia vine la sală. În celelalte ascultă de acasă, cu perna la spate.',
+      },
+      {
+        questionId: 'preaching-easy-58',
+        stage: 'Predică',
+        text: 'Delia scrie scrisori și le vorbește asistentelor. Una o roagă mereu să-i citească ceva.',
+      },
+      {
+        questionId: 'preaching-easy-119',
+        stage: 'Botez',
+        text: 'Delia s-a botezat într-o zi bună. Îi mulțumise lui Iehova pentru ea încă de dimineață.',
+      },
+    ],
+  },
 ];
