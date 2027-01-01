@@ -1,0 +1,49 @@
+<svg viewBox="0 0 400 260" aria-hidden="true">
+  <defs>
+    <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a5d8ee" />
+      <stop offset="0.55" stop-color="#fdeec4" />
+      <stop offset="0.75" stop-color="#ffdf98" />
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#fffbe8" stop-opacity="0.95" />
+      <stop offset="1" stop-color="#fffbe8" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8e8" stop-opacity="0" />
+      <stop offset="0.95" stop-color="#fff8e8" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="260" fill="url(#dawn)" />
+  <circle class="glow" cx="200" cy="132" r="120" fill="url(#glow)" />
+  <circle cx="200" cy="132" r="26" fill="#ffd35c" />
+  <g fill="#ffffff" opacity="0.85">
+    <path d="M36 74c-9 0-12-14 2-15 2-14 24-16 29-4 12-6 24 4 20 12 8 1 7 7 1 7Z" />
+    <path d="M300 52c-8 0-10-12 2-13 3-11 21-12 25-2 11-4 20 4 17 10 7 1 6 5 1 5Z" />
+  </g>
+
+  <!-- Hills, one behind another -->
+  <path d="M0 150C50 112 96 118 150 146 190 128 240 128 270 142 310 110 360 112 400 138V260H0Z" fill="#b9dcb4" />
+  <path d="M0 178C70 144 140 150 200 160 262 148 330 146 400 174V260H0Z" fill="#9dce9d" />
+  <path d="M0 214C80 184 150 186 210 196 280 184 340 186 400 208V260H0Z" fill="#82c091" />
+
+  <!-- The narrow road, all the way to the light -->
+  <path
+    d="M168 260C172 240 240 232 236 214 232 198 176 198 178 184 180 172 212 172 210 159L205 159C205 168 168 170 164 184 160 202 210 204 208 216 206 228 122 238 112 260Z"
+    fill="#f6dda2"
+    stroke="#d5b56c"
+    stroke-width="1.5"
+  />
+  <g fill="#5c9e6d">
+    <path d="M62 196c-13 0-18-14-9-21-2-12 20-16 25-4 11 2 12 23-2 25Z" />
+    <path d="M330 190c-12 0-16-13-8-19-2-11 18-14 23-3 10 2 10 20-2 22Z" />
+    <path d="M292 172c-7 0-9-8-4-11 0-7 11-8 13-2 6 1 6 12-1 13Z" />
+  </g>
+  <path d="M63 194h5v14h-5ZM331 188h5v13h-5ZM293 170h3v8h-3Z" fill="#8b6a45" />
+  <g fill="#f08fa4">
+    <circle cx="96" cy="222" r="3" />
+    <circle cx="282" cy="218" r="3" />
+    <circle cx="316" cy="228" r="3" />
+  </g>
+  <rect y="216" width="400" height="44" fill="url(#fade)" />
+</svg>

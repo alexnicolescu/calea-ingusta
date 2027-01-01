@@ -1,8 +1,7 @@
 :host {
   display: block;
-  background: linear-gradient(#fff1d2, var(--paper) 480px);
 }
-app-throne {
+app-road-end {
   max-width: 480px;
   margin: 0 auto;
 }
