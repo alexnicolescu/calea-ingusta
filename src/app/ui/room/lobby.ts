@@ -3,6 +3,7 @@ import { roomUrl } from '../../application/room-code';
 import { MAX_PLAYERS, MIN_PLAYERS } from '../../domain/content/game-lengths';
 import { RoomSetup } from '../../domain/model/game-state';
 import { PlayerIdentity } from '../../domain/model/player';
+import { MoreBelow } from '../shared/more-below';
 import { Pawn } from '../shared/pawn/pawn';
 import { PreferencesForm } from '../shared/preferences-form';
 import { QrCode } from '../shared/qr-code';
@@ -11,7 +12,7 @@ import { SetupForm } from './setup-form';
 
 @Component({
   selector: 'app-lobby',
-  imports: [Pawn, PreferencesForm, QrCode, SetupForm],
+  imports: [MoreBelow, Pawn, PreferencesForm, QrCode, SetupForm],
   templateUrl: './lobby.html',
   styleUrl: './lobby.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

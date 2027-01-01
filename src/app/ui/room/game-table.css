@@ -52,7 +52,12 @@ footer {
   gap: 10px;
   max-height: 76dvh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   animation: rise 0.3s ease-out;
+}
+/* Above the button that stays at the bottom. */
+.sheet:has(.send) {
+  --more-below: 62px;
 }
 @media (max-height: 720px) {
   .sheet {

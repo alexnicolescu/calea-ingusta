@@ -15,7 +15,7 @@
 
 <footer #footer [inert]="game().isPaused">
   @if (!isWalking()) {
-    <section class="panel sheet">
+    <section #sheet class="panel sheet">
       @if (me().mustDiscard) {
         <app-extra-card
           [cards]="me().cards"
@@ -30,6 +30,7 @@
       } @else {
         <app-turn-caption [game]="game()" [myId]="myId()" [canAnswer]="true" />
       }
+      <app-more-below />
     </section>
   }
   <app-my-status

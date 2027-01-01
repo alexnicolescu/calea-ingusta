@@ -14,6 +14,7 @@ import { TurnSignal } from '../../application/turn-signal';
 import { Command } from '../../domain/model/command';
 import { GameView, PrivateView } from '../../domain/model/views';
 import { Confetti } from '../shared/confetti';
+import { MoreBelow } from '../shared/more-below';
 import { Board } from './board';
 import { ExtraCard } from './extra-card';
 import { Inbox } from './inbox';
@@ -35,6 +36,7 @@ import { TurnCaption } from './turn-caption';
     Confetti,
     ExtraCard,
     Inbox,
+    MoreBelow,
     MyStatus,
     MyStep,
     PausePanel,
@@ -82,6 +84,8 @@ export class GameTable {
 
   private readonly footer = viewChild.required<ElementRef<HTMLElement>>('footer');
   protected readonly sheetTop = signal<number | null>(null);
+  private readonly sheet = viewChild<ElementRef<HTMLElement>>('sheet');
+  private readonly stepId = computed(() => this.game().step.id);
 
   constructor() {
     effect((onCleanup) => {
@@ -91,6 +95,12 @@ export class GameTable {
       );
       observer.observe(footer);
       onCleanup(() => observer.disconnect());
+    });
+    effect(() => {
+      // A new step is read from its beginning.
+      this.stepId();
+      const sheet = this.sheet()?.nativeElement;
+      if (sheet) sheet.scrollTop = 0;
     });
     const turnSignal = inject(TurnSignal);
     const turnKey = computed(() => this.me().step?.kind === 'roll' && this.game().step.id);

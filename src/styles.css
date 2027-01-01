@@ -85,6 +85,16 @@
   box-sizing: border-box;
 }
 
+/* Pulling at the edge neither drags the page nor reloads it. */
+html {
+  overscroll-behavior: none;
+}
+/* The game has the size of the screen; only what is inside it scrolls. */
+html:has(app-game-table),
+html:has(app-game-table) body {
+  overflow: hidden;
+}
+
 body {
   margin: 0;
   background: var(--paper);
