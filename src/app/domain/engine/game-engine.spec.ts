@@ -630,3 +630,83 @@ describe('a reported question', () => {
     expect(reportedFor('p2', finished)).toEqual([]);
   });
 });
+
+describe('a Bible study', () => {
+  const teach: Command = { type: 'teachBible' };
+  const atTheEndWith = (values: Partial<Player> = {}) => {
+    const game = { ...gameAt({ kind: 'endAction' }), queue: [] };
+    Object.assign(activePlayer(game), values);
+    return game;
+  };
+  const studying = (stage: number, turnsAway = 1) =>
+    atTheEndWith({ study: { studentId: 'tudor', stage, turnsAway } });
+  const answerWith = (game: GameState, answer: string) =>
+    play(engine, play(engine, game, teach), { type: 'answer', answer });
+
+  it('begins with a question that somebody asks, answered with the right verse', () => {
+    const asked = play(engine, atTheEndWith(), teach);
+    const { student, question } = publicViewOf(asked).step;
+    expect(question?.prompt).toBe('Are Dumnezeu un nume?');
+    const { players } = play(engine, asked, { type: 'answer', answer: 'Psalmul 83:18' });
+    expect(privateViewOf({ ...asked, players }, players[0].id, SAMPLE_BANK).study).toEqual({
+      name: student,
+      stage: 1,
+      isFading: false,
+    });
+    expect(players[0].points).toBe(6);
+  });
+
+  it('goes on with the same student, who makes a step only after a right answer', () => {
+    expect(answerWith(studying(1), 'Psalmul 83:18').players[0].study).toMatchObject({
+      studentId: 'tudor',
+      stage: 2,
+    });
+    expect(answerWith(studying(1), 'Matei 5:5').players[0].study).toEqual({
+      studentId: 'tudor',
+      stage: 1,
+      turnsAway: 0,
+    });
+  });
+
+  it('also goes on after a right answer on a preaching square', () => {
+    const game = gameAt({ ...question, questionId: 'preaching-choice' });
+    const state = play(engine, game, { type: 'answer', answer: 'Noe' });
+    expect(activePlayer(state).study?.stage).toBe(1);
+    expect(state.step).toMatchObject({ notice: { studyStage: 1 } });
+  });
+
+  it('ends with a baptism, to the joy of everybody', () => {
+    const { players } = answerWith(studying(3), 'Psalmul 83:18');
+    expect(players.map(({ points }) => points)).toEqual([8, 7, 7]);
+    expect(players[0].study).toBeUndefined();
+    expect(players[0].journey.baptized).toEqual(['tudor']);
+    expect(players[1].inbox.at(-1)?.title).toBe('S-a botezat Tudor!');
+  });
+
+  it('counts as help for somebody, but not as care for oneself', () => {
+    const game = atTheEndWith({ turnsWithoutHelping: 3, turnsWithoutCare: 1 });
+    expect(play(engine, game, teach).players[0]).toMatchObject({
+      turnsWithoutHelping: 0,
+      turnsWithoutCare: 2,
+    });
+  });
+
+  it('stops when the student is left alone for too long, after a warning', () => {
+    const isFading = (game: GameState) =>
+      privateViewOf(game, activePlayer(game).id, SAMPLE_BANK).study?.isFading;
+    const almost = play(engine, studying(2, 3), { type: 'care' }).players[0];
+    expect(almost.study?.turnsAway).toBe(4);
+    expect(isFading(studying(2, 3))).toBe(false);
+    expect(isFading(studying(2, 4))).toBe(true);
+    const left = play(engine, studying(2, 4), { type: 'care' }).players[0];
+    expect(left.study).toBeUndefined();
+    expect(left.inbox.at(-1)?.title).toBe('Studiul s-a oprit');
+  });
+
+  it('waits while a grave sin is not resolved', () => {
+    const game = studying(2, 4);
+    Object.assign(activePlayer(game), { graveSin: true, points: 0 });
+    expect(play(engine, game, teach)).toEqual(game);
+    expect(play(engine, game, { type: 'care' }).players[0].study?.turnsAway).toBe(4);
+  });
+});

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input, output, signal } f
 import { CARDS } from '../../domain/content/cards';
 import { CardType, GatheringCard, isTransferable } from '../../domain/model/card';
 import { Command } from '../../domain/model/command';
-import { Duty, PublicPlayer } from '../../domain/model/views';
+import { Duty, PublicPlayer, StudyView } from '../../domain/model/views';
 import { CardList } from './card-list';
 import { GatherForm } from './gather-form';
 import { PlayerPicker } from './player-picker';
@@ -37,6 +37,17 @@ const WARNINGS: Record<Duty, string> = {
       >
         Mă îngrijesc de mine
       </button>
+      @if (canTeach()) {
+        @if (study()?.isFading) {
+          <p class="warning">
+            Nu ai mai studiat de mult cu {{ study()?.name }}. Dacă amâni din nou, studiul se
+            oprește.
+          </p>
+        }
+        <button type="button" class="button" (click)="done.emit({ type: 'teachBible' })">
+          {{ study() ? 'Studiez Biblia cu ' + study()?.name : 'Ies în predicare' }}
+        </button>
+      }
       <button
         type="button"
         class="button"
@@ -103,6 +114,8 @@ export class EndAction {
   readonly cost = input.required<number>();
   readonly duty = input<Duty | null>(null);
   readonly isUpset = input(false);
+  readonly study = input<StudyView>();
+  readonly canTeach = input(true);
   readonly done = output<Command>();
 
   protected readonly warnings = WARNINGS;

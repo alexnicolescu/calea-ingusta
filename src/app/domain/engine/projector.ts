@@ -2,6 +2,8 @@ import { GameState } from '../model/game-state';
 import { Player } from '../model/player';
 import { GameView, Outcome, PrivateView, PublicStep } from '../model/views';
 import { cardsUsableNow } from './card-play';
+import { bibleStudent } from '../content/bible-students';
+import { studyViewOf } from './bible-study';
 import { GameContext } from './game-context';
 import { canAskElders, costToEncourage, dutyOf, mustDiscard } from './player-rules';
 import { QuestionBank } from './question-bank';
@@ -59,6 +61,7 @@ export function privateViewOf(
     statuses: player.statuses,
     encouragementCost: costToEncourage(game, player),
     duty: dutyOf(game, player),
+    study: studyViewOf(game, player),
     mustDiscard: mustDiscard(game, player),
     usableNow: cardsUsableNow(game, player),
     inbox: player.inbox,
@@ -78,7 +81,12 @@ function publicStepOf({ step, stepId }: GameState): PublicStep {
   const base = { id: stepId, kind: step.kind, seconds: secondsFor(step) };
   switch (step.kind) {
     case 'question':
-      return { ...base, question: step.view, partnerId: step.partnerId };
+      return {
+        ...base,
+        question: step.view,
+        partnerId: step.partnerId,
+        student: step.studentId && bibleStudent(step.studentId).name,
+      };
     case 'groupQuestion':
       return { ...base, question: step.view };
     case 'trade':

@@ -1,3 +1,4 @@
+import { bibleStudent } from '../../../domain/content/bible-students';
 import { Journey } from '../../../domain/model/journey';
 import { SquareType } from '../../../domain/model/square';
 import { PublicPlayer } from '../../../domain/model/views';
@@ -10,6 +11,7 @@ export interface StoryLine {
 /** Tells the journey in words. What did not happen is left out. */
 export function storyLines(journey: Journey, players: PublicPlayer[]): StoryLine[] {
   const names = (ids: string[]) => namesOf(ids, players);
+  const baptized = (journey.baptized ?? []).map((id) => bibleStudent(id).name);
   const lines: [icon: SquareType, count: number, text: string][] = [
     [
       'trial',
@@ -27,6 +29,7 @@ export function storyLines(journey: Journey, players: PublicPlayer[]): StoryLine
       journey.rightAnswers,
       `Ai știut răspunsul la ${counted(journey.rightAnswers, 'întrebare', 'întrebări')}.`,
     ],
+    ['preaching', baptized.length, `Ai studiat Biblia până la botez cu: ${baptized.join(', ')}.`],
     ['encouragement', journey.encouraged.length, `Ai încurajat: ${names(journey.encouraged)}.`],
     [
       'encouragement',

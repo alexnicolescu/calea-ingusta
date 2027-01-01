@@ -1,6 +1,7 @@
 import { CardType, isTransferable } from '../../model/card';
 import { Player } from '../../model/player';
 import { gather } from '../card-play';
+import { studentFor, visitStudent } from '../bible-study';
 import { GameContext } from '../game-context';
 import {
   addCard,
@@ -11,16 +12,19 @@ import {
   giveCard,
   losePoints,
 } from '../player-rules';
+import { questionOfStudent } from '../quiz';
 import { continueTurn } from '../turn-flow';
 import { StepHandler } from './step-handler';
 
-/** One thing only at the end of a turn: care, encourage, give a card or propose a trade. */
+/** One thing only at the end of a turn: care, teach, encourage, give a card or propose a trade. */
 export const endActionStep: StepHandler<'endAction'> = {
   handle(game, _step, player, command) {
     switch (command.type) {
       case 'care':
         neglectOthers(game, player);
         return careForYourself(game);
+      case 'teachBible':
+        return teachBible(game, player);
       case 'makePeace':
         return makePeace(game, player);
       case 'encourage':
@@ -52,6 +56,16 @@ function careForYourself(game: GameContext): void {
   game.active.encouragementStreak = 0;
   game.active.turnsWithoutCare = 0;
   continueTurn(game);
+}
+
+/** It is help for somebody, and it takes the time for oneself. */
+function teachBible(game: GameContext, player: Player): void {
+  if (player.graveSin) return;
+  postponeCare(game, player);
+  player.encouragementStreak = 0;
+  player.turnsWithoutHelping = 0;
+  visitStudent(player);
+  game.goTo(questionOfStudent(game, studentFor(game, player).id));
 }
 
 /** Regains what the hurt took. It is neither care for oneself nor time taken from it. */

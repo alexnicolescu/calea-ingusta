@@ -57,7 +57,7 @@ export const LIFE_EVENTS: LifeEvent[] = [
     id: 'student-baptized',
     weight: RARE,
     title: 'Un botez',
-    text: 'Persoana cu care studiezi Biblia se botează.',
+    text: 'La congres se botează cineva căruia i-ai depus mărturie cu ani în urmă.',
     effects: [plus(2)],
   },
   {

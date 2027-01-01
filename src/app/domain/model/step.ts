@@ -34,6 +34,8 @@ export type Step =
       seconds: number;
       /** Who thinks along and wins along, chosen with the family worship card. */
       partnerId?: string;
+      /** Who asks it, in the ministry at the end of a turn. */
+      studentId?: string;
     }
   | {
       kind: 'groupQuestion';

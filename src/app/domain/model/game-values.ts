@@ -28,6 +28,8 @@ export interface GameValues {
   turnsWithoutCare: number;
   /** After so many turns of caring only for oneself a point is lost; zero for never. */
   turnsWithoutHelping: number;
+  /** After so many turns without it, a Bible study stops; zero for never. */
+  turnsWithoutStudying: number;
   /** Lost at the end by whoever has not made peace; zero for nothing. */
   upsetPoints: number;
   maxCards: number;
@@ -56,6 +58,7 @@ export const DEFAULT_VALUES: Readonly<GameValues> = {
   laterEncouragementCost: 3,
   turnsWithoutCare: 3,
   turnsWithoutHelping: 4,
+  turnsWithoutStudying: 4,
   upsetPoints: 2,
   maxCards: 3,
 };

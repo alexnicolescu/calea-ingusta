@@ -49,6 +49,7 @@ function randomCommand(state: GameState, playerId: string, random: Random): Comm
     case 'endAction':
       return pick<Command>(random, [
         { type: 'care' },
+        { type: 'teachBible' },
         { type: 'makePeace' },
         { type: 'encourage', playerId: pick(random, others).id },
         { type: 'gather', card: 'broadcasting', playerIds: others.map(({ id }) => id) },

@@ -36,7 +36,7 @@ function grade(game: GameContext, step: StepOf<'question'>, answer: Answer): voi
   game.doFirst(
     share > 0
       ? gradePart(game, game.active, step, share)
-      : gradeWrong(game, game.active, question, partnerId),
+      : gradeWrong(game, game.active, question, step),
   );
   continueTurn(game);
   if (TYPED.includes(step.view.format) && !isBlank(answer)) {
@@ -72,7 +72,7 @@ function useStudyCard(game: GameContext, step: StepOf<'question'>): void {
 
 /** A new step, so that the two have the whole time to talk it over. */
 function answerTogether(game: GameContext, step: StepOf<'question'>, partnerId: string): void {
-  if (step.partnerId || !game.otherPlayer(partnerId)) return;
+  if (step.partnerId || step.studentId || !game.otherPlayer(partnerId)) return;
   if (!takeCard(game.active, 'familyWorship')) return;
   game.active.turnsWithoutHelping = 0;
   game.goTo({ ...step, partnerId });

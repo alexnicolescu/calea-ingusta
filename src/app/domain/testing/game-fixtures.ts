@@ -29,39 +29,51 @@ export function alwaysRolling(side: number): Random {
 
 export const SAMPLE_QUESTIONS: Question[] = (
   ['bible', 'creation', 'song', 'history', 'meeting', 'preaching'] as const
-).flatMap((category) => [
-  {
-    id: `${category}-choice`,
-    category,
-    level: 'easy' as const,
-    prompt: 'Cine a construit arca?',
+)
+  .flatMap((category) => [
+    {
+      id: `${category}-choice`,
+      category,
+      level: 'easy' as const,
+      prompt: 'Cine a construit arca?',
+      learn: '',
+      sources: [],
+      format: 'choice' as const,
+      answer: 'Noe',
+      wrong: ['Moise', 'David', 'Pavel'],
+    },
+    {
+      id: `${category}-order`,
+      category,
+      level: 'medium' as const,
+      prompt: 'Pune în ordine',
+      learn: '',
+      sources: [],
+      format: 'order' as const,
+      items: ['Noe', 'Moise', 'David'],
+    },
+    {
+      id: `${category}-text`,
+      category,
+      level: 'hard' as const,
+      prompt: 'Unde a fost trimis Ilie?',
+      learn: '',
+      sources: [],
+      format: 'text' as const,
+      accepted: ['Sarepta'],
+    },
+  ])
+  .concat({
+    id: 'preaching-verse',
+    category: 'preaching',
+    level: 'easy',
+    prompt: 'Are Dumnezeu un nume?',
     learn: '',
     sources: [],
-    format: 'choice' as const,
-    answer: 'Noe',
-    wrong: ['Moise', 'David', 'Pavel'],
-  },
-  {
-    id: `${category}-order`,
-    category,
-    level: 'medium' as const,
-    prompt: 'Pune în ordine',
-    learn: '',
-    sources: [],
-    format: 'order' as const,
-    items: ['Noe', 'Moise', 'David'],
-  },
-  {
-    id: `${category}-text`,
-    category,
-    level: 'hard' as const,
-    prompt: 'Unde a fost trimis Ilie?',
-    learn: '',
-    sources: [],
-    format: 'text' as const,
-    accepted: ['Sarepta'],
-  },
-]);
+    format: 'choice',
+    answer: 'Psalmul 83:18',
+    wrong: ['Matei 5:5', 'Iacov 1:5', 'Romani 5:12'],
+  });
 
 export const SAMPLE_BANK = new QuestionBank(SAMPLE_QUESTIONS);
 

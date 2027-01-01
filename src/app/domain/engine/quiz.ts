@@ -4,7 +4,7 @@ import { stageOf } from '../content/game-lengths';
 import { pointsForLevel, secondsForLevel } from '../model/game-values';
 import { CardType } from '../model/card';
 import { Player } from '../model/player';
-import { Reward } from '../model/step';
+import { Reward, StepOf } from '../model/step';
 import { rightAnswer } from './answer-checker';
 import { GameContext } from './game-context';
 import { hasStatus } from './player-rules';
@@ -54,6 +54,25 @@ export function askQuestion(game: GameContext, player: Player, category: Questio
     reward: { ...reward, points: pointsFor(game, question) ?? reward.points },
     seconds: secondsForQuestion(game, question),
   });
+}
+
+/** What people ask in the ministry, to be answered with a verse. */
+export function questionOfStudent(game: GameContext, studentId: string): StepOf<'question'> {
+  const question = drawQuestion(game, {
+    category: 'preaching',
+    level: 'easy',
+    isAnsweredByVerse: true,
+  });
+  return {
+    kind: 'question',
+    questionId: question.id,
+    view: viewOf(question, game.random),
+    // The joy of it is the progress of the student.
+    reward: { points: 0 },
+    // There is a whole conversation around it.
+    seconds: game.values.mediumSeconds,
+    studentId,
+  };
 }
 
 export function askEverybody(game: GameContext): void {

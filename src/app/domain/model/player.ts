@@ -25,6 +25,15 @@ export interface Status {
   fresh: boolean;
 }
 
+/** Somebody who studies the Bible with a player. */
+export interface BibleStudy {
+  studentId: string;
+  /** How many steps the student has made; the last one is baptism. */
+  stage: number;
+  /** The player's own turns that ended since they last studied. */
+  turnsAway: number;
+}
+
 export interface PlayerIdentity {
   id: string;
   name: string;
@@ -55,6 +64,7 @@ export interface Player extends PlayerIdentity {
   hasPlenty: boolean;
   /** Right answers in a row on Bible and history squares. */
   studyStreak: number;
+  study?: BibleStudy;
   asksForHelp: boolean;
   missedQuestionIds: string[];
   journey: Journey;

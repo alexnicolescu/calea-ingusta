@@ -25,7 +25,8 @@ export const SQUARE_DESCRIPTIONS: Record<SquareType, string> = {
   song: 'O întrebare despre cântările noastre și versetele din spatele lor. Un răspuns corect te întărește.',
   history: 'O întrebare despre istoria organizației. Un răspuns corect te întărește.',
   meeting: 'O întrebare legată de întruniri. Câștigi puncte și o carte.',
-  preaching: 'O întrebare legată de predicare. Câștigi puncte și o carte.',
+  preaching:
+    'O întrebare legată de predicare. Câștigi puncte și o carte, iar cineva face un pas spre botez.',
   encouragement: 'Încurajezi pe cineva, fără să te coste nimic.',
   surprise: 'Ceva din viața ta: o bucurie, o greutate sau o alegere de făcut.',
   free: 'Un popas mic. Pionul nu se oprește aici, iar zarul nu îl numără.',

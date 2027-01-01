@@ -46,7 +46,7 @@ export const RULES_SLIDES: RulesSlide[] = [
     points: [
       ['Dai cu zarul', 'și pionul merge singur. Popasurile mici arată drumul și nu se numără.'],
       ['Faci ce îți cere căsuța.', 'Atinge o căsuță ca să afli ce este.'],
-      ['La sfârșit', 'ai grijă de tine sau ajuți pe cineva.'],
+      ['La sfârșit', 'ai grijă de tine, ajuți pe cineva sau ieși în predicare.'],
     ],
   },
   {
@@ -58,6 +58,10 @@ export const RULES_SLIDES: RulesSlide[] = [
       ['Întrebări:', 'dacă știi, câștigi puncte. Dacă nu, nu pierzi nimic.'],
       ['Încercări:', 'cu cât ai mai multe puncte, cu atât reziști mai ușor.'],
       ['Din viața ta:', 'bucurii, greutăți și alegeri.'],
+      [
+        'Un studiu biblic:',
+        'la Predicare, fiecare răspuns corect duce pe cineva cu un pas mai aproape de botez.',
+      ],
     ],
   },
   {

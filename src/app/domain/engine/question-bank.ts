@@ -5,7 +5,11 @@ export interface QuestionFilter {
   level: QuestionLevel;
   /** Formats that do not fit. */
   without?: Question['format'][];
+  /** Only what somebody might ask, with verses to choose from. */
+  isAnsweredByVerse?: boolean;
 }
+
+const VERSE = /\d+:\d+/;
 
 export class QuestionBank {
   private readonly byId: Map<string, Question>;
@@ -20,12 +24,22 @@ export class QuestionBank {
     return question;
   }
 
-  find({ category, level, without = [] }: QuestionFilter): Question[] {
+  find({ category, level, without = [], isAnsweredByVerse }: QuestionFilter): Question[] {
     return [...this.byId.values()].filter(
       (question) =>
         question.category === category &&
         question.level === level &&
-        !without.includes(question.format),
+        !without.includes(question.format) &&
+        (!isAnsweredByVerse || hasVerseAsAnswer(question)),
     );
   }
+}
+
+/** Those that name the verse themselves are not how people ask. */
+function hasVerseAsAnswer(question: Question): boolean {
+  return (
+    question.format === 'choice' &&
+    VERSE.test(question.answer) &&
+    !question.prompt.toLowerCase().includes('verset')
+  );
 }

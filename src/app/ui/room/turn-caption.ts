@@ -35,7 +35,7 @@ const DOING: Record<StepKind, string> = {
         @if (partnerName(); as partner) {
           și <strong>{{ partner }}</strong> răspund împreună
         } @else {
-          {{ doing() }}
+          {{ student() ? 'vorbește despre Biblie cu ' + student() : doing() }}
         }
       </p>
     </div>
@@ -103,6 +103,7 @@ export class TurnCaption {
   });
 
   protected readonly doing = computed(() => DOING[this.game().step.kind]);
+  protected readonly student = computed(() => this.game().step.student);
   protected readonly activeName = computed(
     () => this.game().players.find(({ id }) => id === this.game().activeId)?.name ?? '',
   );

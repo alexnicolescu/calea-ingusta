@@ -6,6 +6,7 @@ import { Player } from '../model/player';
 import { QuestionLevel } from '../model/question';
 import { Step, StepKind, StepOf } from '../model/step';
 import { solutionOf } from './answer-checker';
+import { studyViewOf } from './bible-study';
 import { GameContext } from './game-context';
 import { canAskElders, costToEncourage, dutyOf, mustDiscard } from './player-rules';
 import { QuestionBank } from './question-bank';
@@ -15,6 +16,7 @@ import { isStepFor } from './steps/step-registry';
 const CHANCE_TO_KNOW: Record<QuestionLevel, number> = { easy: 0.85, medium: 0.6, hard: 0.4 };
 const HELP_FROM_PARTNER = 0.2;
 const CHANCE_TO_WANT_A_CLUE = 0.6;
+const CHANCE_TO_TEACH = 0.35;
 const CHANCE_TO_ENCOURAGE = 0.25;
 const CHANCE_TO_ENCOURAGE_WHO_ASKS = 0.75;
 
@@ -26,13 +28,15 @@ const DECISIONS: { [K in StepKind]: Decision<K> } = {
       ? { type: 'useCard', card: 'elders' }
       : { type: 'roll' },
   question: (game, bot, step) => {
-    if (bot.cards.includes('familyWorship') && !step.partnerId) {
+    if (bot.cards.includes('familyWorship') && !step.partnerId && !step.studentId) {
       return { type: 'answerTogether', playerId: whomToHelp(game, bot).id };
     }
     if (step.view.clues?.left && game.random.next() < CHANCE_TO_WANT_A_CLUE) {
       return { type: 'nextClue' };
     }
-    return bot.cards.includes('study') ? { type: 'useCard', card: 'study' } : answer(game, step);
+    return bot.cards.includes('study') && !step.studentId
+      ? { type: 'useCard', card: 'study' }
+      : answer(game, step);
   },
   groupQuestion: (game, _bot, step) => answer(game, step),
   trial: (_game, bot, step) => {
@@ -51,6 +55,7 @@ const DECISIONS: { [K in StepKind]: Decision<K> } = {
     if (bot.isUpset) return { type: 'makePeace' };
     const duty = dutyOf(game, bot);
     if (duty === 'care') return { type: 'care' };
+    if (wantsToTeach(game, bot)) return { type: 'teachBible' };
     const friend = whomToHelp(game, bot);
     const card = (['broadcasting', 'hospitality'] as const).find((type) =>
       bot.cards.includes(type),
@@ -111,6 +116,11 @@ function whomToHelp(game: GameContext, bot: Player): Player {
 function guestsOf(game: GameContext, bot: Player, card: GatheringCard, friend: Player): string[] {
   const others = game.state.players.filter((player) => player !== bot && player !== friend);
   return [friend, ...shuffle(game.random, others)].slice(0, MOST_GUESTS[card]).map(({ id }) => id);
+}
+
+function wantsToTeach(game: GameContext, bot: Player): boolean {
+  if (bot.graveSin) return false;
+  return studyViewOf(game, bot)?.isFading || game.random.next() < CHANCE_TO_TEACH;
 }
 
 function canAffordToEncourage(game: GameContext, bot: Player): boolean {

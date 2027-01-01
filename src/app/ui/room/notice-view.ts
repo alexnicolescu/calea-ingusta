@@ -3,10 +3,11 @@ import { NoticeContent } from '../../domain/model/notice';
 import { LessonView } from '../shared/lesson-view';
 import { LifeCard } from './life/life-card';
 import { RollingDie } from '../shared/rolling-die';
+import { StudyProgress } from '../shared/study-progress';
 
 @Component({
   selector: 'app-notice',
-  imports: [LessonView, LifeCard, RollingDie],
+  imports: [LessonView, LifeCard, RollingDie, StudyProgress],
   host: { '[class.after-die]': '!!notice().die' },
   template: `
     @if (notice().die; as die) {
@@ -17,6 +18,9 @@ import { RollingDie } from '../shared/rolling-die';
     }
     <h2 [class]="notice().tone">{{ notice().title }}</h2>
     <p>{{ notice().text }}</p>
+    @if (notice().studyStage; as stage) {
+      <app-study-progress [stage]="stage" />
+    }
     @if (notice().lesson; as lesson) {
       <app-lesson [lesson]="lesson" />
     }

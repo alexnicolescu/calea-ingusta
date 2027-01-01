@@ -51,6 +51,10 @@
             Sfătuiește-te cu voce tare cu <strong>{{ partner }}</strong>, apoi răspunde tu pentru
             amândoi.
           </p>
+        } @else if (game().step.student; as student) {
+          <p>
+            <strong>{{ student }}</strong> te întreabă. Ce verset îi arăți?
+          </p>
         } @else if (me().cards.includes('familyWorship')) {
           <button type="button" class="button" (click)="isChoosingPartner.set(true)">
             Răspund cu cineva (Închinare în familie)
@@ -130,6 +134,8 @@
         [cost]="me().encouragementCost"
         [duty]="me().duty"
         [isUpset]="me().isUpset"
+        [study]="me().study"
+        [canTeach]="!me().graveSin"
         (done)="done.emit($event)"
       />
     }

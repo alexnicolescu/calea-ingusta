@@ -12,6 +12,8 @@ export interface Notice {
   die?: number;
   /** The life event it tells about. */
   lifeEventId?: string;
+  /** How far the Bible student has come. */
+  studyStage?: number;
 }
 
 export type NoticeContent = Omit<Notice, 'id'>;

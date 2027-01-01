@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input, output, signal } f
 import { PrivateView } from '../../domain/model/views';
 import { StatusKind } from '../../domain/model/player';
 import { PointChange } from '../shared/point-change';
+import { StudyProgress } from '../shared/study-progress';
 import { CardList } from './card-list';
 
 const STATUS_NAMES: Record<StatusKind, string> = {
@@ -16,7 +17,7 @@ const STATUS_NAMES: Record<StatusKind, string> = {
 /** Points and cards stay covered: they are visible only while the finger holds the button. */
 @Component({
   selector: 'app-my-status',
-  imports: [CardList, PointChange],
+  imports: [CardList, PointChange, StudyProgress],
   template: `
     <app-point-change [points]="me().points" [delay]="hasRolled() ? 1100 : 0" />
     @if (isOpen()) {
@@ -37,6 +38,12 @@ const STATUS_NAMES: Record<StatusKind, string> = {
         }
         @for (status of me().statuses; track status.kind) {
           <p class="soft">{{ statusNames[status.kind] }} (mutări: {{ status.turns }})</p>
+        }
+        @if (me().study; as study) {
+          <p>
+            Studiezi Biblia cu <strong>{{ study.name }}</strong>
+          </p>
+          <app-study-progress [stage]="study.stage" />
         }
         <app-card-list [cards]="me().cards" />
         @if (me().cards.length) {

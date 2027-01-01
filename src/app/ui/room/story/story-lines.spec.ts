@@ -24,4 +24,10 @@ describe('storyLines', () => {
       'Ai încurajat: Radu (de 2 ori), Ana.',
     ]);
   });
+
+  it('names those who got baptized', () => {
+    expect(textsOf({ baptized: ['tudor', 'anca'] })).toEqual([
+      'Ai studiat Biblia până la botez cu: Tudor, Anca.',
+    ]);
+  });
 });

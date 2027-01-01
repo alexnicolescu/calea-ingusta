@@ -12,6 +12,8 @@ export interface Journey {
   helpFromElders: number;
   timesReconciled: number;
   lifeEventIds: string[];
+  /** Ids of the Bible students who got baptized. */
+  baptized?: string[];
 }
 
 export function newJourney(startPoints: number): Journey {

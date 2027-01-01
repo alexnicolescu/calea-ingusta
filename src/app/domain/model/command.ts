@@ -12,6 +12,8 @@ export type Command =
   | { type: 'choose'; option: number }
   | { type: 'pickPlayer'; playerId: string }
   | { type: 'care' }
+  /** With the Bible student, or with somebody who may become one. */
+  | { type: 'teachBible' }
   /** With somebody who hurt the player. */
   | { type: 'makePeace' }
   | { type: 'encourage'; playerId: string }

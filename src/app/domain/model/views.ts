@@ -20,6 +20,8 @@ export interface PublicStep {
   /** Everybody may follow the question, but not whether a trial was endured. */
   question?: QuestionView;
   partnerId?: string;
+  /** The name of the Bible student who asks. */
+  student?: string;
 }
 
 export interface Outcome {
@@ -59,6 +61,14 @@ export interface GameView {
 
 export type PublicView = LobbyView | GameView;
 
+/** What the player knows about their Bible student. */
+export interface StudyView {
+  name: string;
+  stage: number;
+  /** The study stops unless the player studies at the end of this turn. */
+  isFading: boolean;
+}
+
 /** Care for oneself, or help for somebody else. */
 export type Duty = 'care' | 'help';
 
@@ -73,6 +83,7 @@ export interface PrivateView {
   encouragementCost: number;
   /** What the player has to do at the end of this turn in order not to grow weaker. */
   duty: Duty | null;
+  study?: StudyView;
   mustDiscard: boolean;
   /** Cards that may be used at once instead of being thrown away. */
   usableNow: CardType[];

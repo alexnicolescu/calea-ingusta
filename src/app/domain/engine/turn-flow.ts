@@ -1,6 +1,7 @@
 import { QUIET_ROUND, ROUND_EVENTS, RoundEvent } from '../content/round-events';
 import { NoticeContent } from '../model/notice';
 import { applyEffects } from './effects';
+import { ageStudy } from './bible-study';
 import { GameContext } from './game-context';
 import { ageStatuses, hasStatus, losePoints } from './player-rules';
 import { pickWeighted } from './random';
@@ -55,6 +56,7 @@ export function continueTurn(game: GameContext): void {
 
 export function endTurn(game: GameContext): void {
   const { state } = game;
+  ageStudy(game, game.active);
   ageStatuses(game.active);
   game.active.journey.points.push(game.active.points);
   game.active.hasPlenty = false;
