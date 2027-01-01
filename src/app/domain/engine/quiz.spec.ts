@@ -83,4 +83,26 @@ describe('the choice of a question', () => {
     const asked = PLACES.map((place) => askedName(before, now, place));
     expect(new Set(asked)).toEqual(new Set(expected));
   });
+
+  it('is a practical one somewhat more often than by chance', () => {
+    const practicalIds = idsOf('third');
+    const bankWithPractical = new QuestionBank(
+      LEVELS.flatMap((level) => bank.find({ category: sample.category, level })).map(
+        (question) => ({ ...question, isPractical: practicalIds.includes(question.id) }),
+      ),
+    );
+    const isPracticalAt = (chance: number) => {
+      const random = { next: () => chance };
+      const state = newGame(new GameEngine(bankWithPractical, random));
+      askQuestion(
+        new GameContext(state, random, bankWithPractical),
+        state.players[0],
+        sample.category,
+      );
+      const [step] = state.queue;
+      return step.kind === 'question' && practicalIds.includes(step.questionId);
+    };
+    // By chance alone, the third would be picked only at 0.9.
+    expect([0, 0.2, 0.3, 0.5, 0.9].map(isPracticalAt)).toEqual([true, true, false, false, true]);
+  });
 });

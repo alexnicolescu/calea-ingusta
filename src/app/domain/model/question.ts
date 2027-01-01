@@ -15,6 +15,8 @@ interface QuestionBase {
   prompt: string;
   learn: string;
   sources: Source[];
+  /** About what to do in the ministry or in daily life. */
+  isPractical?: boolean;
 }
 
 export interface ChoiceQuestion extends QuestionBase {

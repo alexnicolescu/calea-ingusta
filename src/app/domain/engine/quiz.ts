@@ -27,6 +27,8 @@ const PART_OF_TIME_TO_JUDGE = 0.75;
 const NOT_FOR_EVERYBODY: Question['format'][] = ['whoAmI', 'nameThree'];
 /** A format with many questions counts as one with so many, so that the others come up too. */
 const MOST_WEIGHT_OF_FORMAT = 40;
+/** So often, only practical questions are considered. By chance alone, they would be rare. */
+const CHANCE_OF_ONLY_PRACTICAL = 0.25;
 /** The help of the elders twice, because everybody may come to need it. */
 const MEETING_CARDS: CardType[] = [
   'elders',
@@ -209,7 +211,10 @@ function rewardFor(
 function drawQuestion(game: GameContext, filter: QuestionFilter, playerId?: string): Question {
   const retried = playerId ? takeRetry(game, filter, playerId) : undefined;
   if (retried) return retried;
-  const question = pickOfAnyFormat(game, freshest(game, game.questions.find(filter)));
+  const question = pickOfAnyFormat(
+    game,
+    oftenPractical(game, freshest(game, game.questions.find(filter))),
+  );
   game.state.usedQuestionIds.push(question.id);
   return question;
 }
@@ -221,6 +226,12 @@ function freshest({ state }: GameContext, questions: Question[]): Question[] {
   const unused = questions.filter(({ id }) => !used.has(id));
   const neverAsked = unused.filter(({ id }) => !askedBefore.has(id));
   return [neverAsked, unused, questions].find(({ length }) => length > 0) ?? [];
+}
+
+function oftenPractical({ random }: GameContext, questions: Question[]): Question[] {
+  const practical = questions.filter(({ isPractical }) => isPractical);
+  if (practical.length === 0) return questions;
+  return random.next() < CHANCE_OF_ONLY_PRACTICAL ? practical : questions;
 }
 
 function pickOfAnyFormat({ random }: GameContext, questions: Question[]): Question {
