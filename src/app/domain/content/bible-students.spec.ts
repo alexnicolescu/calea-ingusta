@@ -11,6 +11,9 @@ describe('the Bible students', () => {
 
   it('are different people, enough brothers and sisters for a full table', () => {
     expect(new Set(BIBLE_STUDENTS.map(({ id }) => id)).size).toBe(BIBLE_STUDENTS.length);
+    // By their first question they are recognised in the next games.
+    const firstQuestions = BIBLE_STUDENTS.map(({ steps }) => steps[0].questionId);
+    expect(new Set(firstQuestions).size).toBe(BIBLE_STUDENTS.length);
     for (const sex of ['brother', 'sister']) {
       expect(BIBLE_STUDENTS.filter((student) => student.sex === sex).length).toBeGreaterThan(8);
     }

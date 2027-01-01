@@ -1,3 +1,4 @@
+import { BIBLE_STUDENTS } from '../content/bible-students';
 import { CardType } from '../model/card';
 import { Command } from '../model/command';
 import { Player } from '../model/player';
@@ -664,6 +665,15 @@ describe('a Bible study', () => {
       isFading: false,
     });
     expect(players[0].points).toBe(6);
+  });
+
+  it('begins with somebody who was not met in an earlier game', () => {
+    const game = atTheEndWith();
+    const firstQuestions = BIBLE_STUDENTS.filter(({ name }) => name !== 'Sandu').map(
+      ({ steps }) => steps[0].questionId,
+    );
+    game.askedBeforeIds = firstQuestions;
+    expect(publicViewOf(play(engine, game, teach)).step.student).toBe('Sandu');
   });
 
   it('goes on with the same student, who makes a step only after a right answer', () => {

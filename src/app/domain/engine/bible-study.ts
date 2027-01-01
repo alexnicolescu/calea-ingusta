@@ -10,7 +10,7 @@ import { pick } from './random';
 const POINTS_FOR_TEACHER = 2;
 const POINTS_FOR_EVERYBODY = 1;
 
-/** The student whom the player teaches, or somebody new who may become one. */
+/** The student whom the player teaches, or somebody new, if possible not from an earlier game. */
 export function studentFor(game: GameContext, player: Player): BibleStudent {
   if (player.study) return bibleStudent(player.study.studentId);
   const { players } = game.state;
@@ -19,7 +19,12 @@ export function studentFor(game: GameContext, player: Player): BibleStudent {
   );
   const ofSameSex = BIBLE_STUDENTS.filter(({ sex }) => sex === player.pawn.sex);
   const unknown = ofSameSex.filter(({ id }) => !known.has(id));
-  return pick(game.random, unknown.length > 0 ? unknown : ofSameSex);
+  const metBefore = new Set(game.state.askedBeforeIds);
+  const neverMet = unknown.filter(({ steps }) => !metBefore.has(steps[0].questionId));
+  return pick(
+    game.random,
+    [neverMet, unknown, ofSameSex].find(({ length }) => length > 0)!,
+  );
 }
 
 /** What the student wants to know next. The same question again, until it is answered. */
