@@ -39,7 +39,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Când mi-e teamă, îmi pun încrederea în tine.',
     missing: 'încrederea',
     wrong: ['speranța', 'viața', 'bucuria'],
-    learn: 'Și David a simțit teamă, dar știa la cine să meargă',
+    learn:
+      'Versetul 13 spune: „Căci tu m-ai scăpat de la moarte și mi-ai ferit piciorul de poticnire”',
   },
   {
     reference: 'Isaia 41:10',
@@ -47,7 +48,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Nu te teme, căci eu sunt cu tine!',
     missing: 'cu tine',
     wrong: ['aproape', 'în ajutor', 'Dumnezeu'],
-    learn: 'Iehova spune asta și azi celor care îl iubesc',
+    learn: 'Versetul spune și: „Eu te voi întări și te voi ajuta”',
   },
   {
     reference: 'Isaia 40:29',
@@ -55,7 +56,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'El îi dă putere celui obosit',
     missing: 'obosit',
     wrong: ['tânăr', 'sărac', 'harnic'],
-    learn: 'Iehova îi întărește pe cei care speră în el',
+    learn: 'Versetul continuă: „și îi mărește forța celui ce nu mai are putere”',
   },
   {
     reference: 'Plângerile 3:26',
@@ -63,7 +64,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Este bine să aștepți în tăcere salvarea de la Iehova!',
     missing: 'în tăcere',
     wrong: ['cu lacrimi', 'cu teamă', 'cu bucurie'],
-    learn: 'Răbdarea arată încredere',
+    learn:
+      'Versetul 25 spune: „Iehova este bun cu cel ce speră în el, cu cel ce îl caută fără încetare”',
   },
   {
     reference: 'Maleahi 3:7',
@@ -71,7 +73,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Întoarceți-vă la mine, iar eu mă voi întoarce la voi',
     missing: 'Întoarceți-vă',
     wrong: ['Uitați-vă', 'Rugați-vă', 'Gândiți-vă'],
-    learn: 'Iehova îi primește cu drag pe cei care se întorc',
+    learn: 'Iehova le spunea asta unor oameni care se abătuseră de la dispozițiile lui',
   },
   {
     reference: 'Hagai 1:5',
@@ -79,7 +81,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Gândiți-vă bine la ceea ce faceți!',
     missing: 'ceea ce faceți',
     wrong: ['ceea ce spuneți', 'ceea ce vedeți', 'ceea ce cereți'],
-    learn: 'Din când în când, e bine să ne verificăm prioritățile',
+    learn: 'Oamenii locuiau în case frumoase, iar casa lui Iehova zăcea în ruine (Hagai 1:4)',
   },
   {
     reference: 'Proverbele 3:5',
@@ -87,7 +89,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Încrede-te în Iehova din toată inima ta',
     missing: 'inima',
     wrong: ['puterea', 'mintea', 'viața'],
-    learn: 'Iehova ne arată calea dacă ținem cont de el',
+    learn: 'Versetul continuă: „și nu te bizui pe priceperea ta”',
   },
   {
     reference: 'Proverbele 17:17',
@@ -95,7 +97,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Un prieten adevărat iubește tot timpul',
     missing: 'tot timpul',
     wrong: ['fără cuvinte', 'la bucurie', 'din obligație'],
-    learn: 'La necaz este ca un frate',
+    learn: 'Versetul continuă: „și este un frate care s-a născut pentru ziua necazului”',
   },
   {
     reference: 'Romani 12:21',
@@ -103,7 +105,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Nu te lăsa învins de rău',
     missing: 'învins',
     wrong: ['cuprins', 'atras', 'mâniat'],
-    learn: 'Trebuie să învingem răul prin bine',
+    learn: 'Versetul continuă: „ci învinge răul prin bine”',
   },
   {
     reference: 'Proverbele 15:1',
@@ -111,7 +113,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Un răspuns blând îndepărtează furia',
     missing: 'blând',
     wrong: ['scurt', 'isteț', 'tăcut'],
-    learn: 'Cum vorbim contează mult când cineva e supărat',
+    learn: 'Versetul continuă: „dar un cuvânt aspru stârnește mânia”',
   },
   {
     reference: 'Proverbele 18:10',
@@ -119,7 +121,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Numele lui Iehova este un turn tare.',
     missing: 'un turn',
     wrong: ['un zid', 'un scut', 'un munte'],
-    learn: 'Cel drept fuge în el și găsește ocrotire',
+    learn: 'Versetul continuă: „Cel drept fuge în el și găsește ocrotire”',
   },
   {
     reference: 'Psalmul 119:105',
@@ -127,7 +129,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Cuvântul tău este o lampă pentru piciorul meu',
     missing: 'o lampă',
     wrong: ['o hartă', 'o punte', 'un toiag'],
-    learn: 'Biblia ne arată cum să ne purtăm în fiecare zi',
+    learn: 'Versetul continuă: „și o lumină pe calea mea”',
   },
   {
     reference: 'Coloseni 3:13',
@@ -135,7 +137,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Continuați să vă suportați unii pe alții',
     missing: 'suportați',
     wrong: ['salutați', 'învățați', 'vizitați'],
-    learn: 'Pavel ne îndeamnă și să ne iertăm cu mărinimie',
+    learn: 'Versetul continuă: „și să vă iertați cu mărinimie unii pe alții”',
   },
   {
     reference: 'Matei 6:33',
@@ -143,7 +145,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Continuați să căutați mai întâi Regatul',
     missing: 'Regatul',
     wrong: ['adevărul', 'pacea', 'înțelepciunea'],
-    learn: 'Tatăl nostru știe de ce avem nevoie',
+    learn: 'Versetul continuă: „și dreptatea Sa și toate aceste lucruri vă vor fi adăugate”',
   },
   {
     reference: 'Iacov 1:19',
@@ -151,7 +153,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Orice om trebuie să fie prompt la ascultare',
     missing: 'ascultare',
     wrong: ['muncă', 'rugăciune', 'iertare'],
-    learn: 'Trebuie să fim înceți la vorbire și la mânie',
+    learn: 'Versetul continuă: „încet la vorbire, încet la mânie”',
   },
   {
     reference: 'Galateni 6:9',
@@ -159,7 +161,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Să nu renunțăm deci să facem ce este bine',
     missing: 'bine',
     wrong: ['drept', 'frumos', 'necesar'],
-    learn: 'La timpul potrivit vom secera, dacă nu obosim',
+    learn: 'Versetul continuă: „căci la timpul potrivit vom secera, dacă nu vom cădea de oboseală”',
   },
   {
     reference: '1 Corinteni 13:8',
@@ -167,7 +169,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Iubirea nu dă greș niciodată.',
     missing: 'nu dă greș',
     wrong: ['nu obosește', 'nu se plânge', 'nu se teme'],
-    learn: 'Iubirea este mai mare decât credința și speranța',
+    learn:
+      'Versetul 13 spune: „credința, speranța și iubirea. Dar cea mai mare dintre ele este iubirea”',
   },
   {
     reference: 'Filipeni 4:6',
@@ -175,7 +178,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Nu vă îngrijorați pentru nimic',
     missing: 'îngrijorați',
     wrong: ['certați', 'grăbiți', 'supărați'],
-    learn: 'Pavel ne îndeamnă să-i spunem totul lui Dumnezeu în rugăciune',
+    learn: 'Versetul spune și: „faceți-i cunoscute lui Dumnezeu cererile voastre”',
   },
   {
     reference: '1 Tesaloniceni 5:11',
@@ -183,7 +186,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Continuați să vă încurajați unii pe alții',
     missing: 'încurajați',
     wrong: ['ascultați', 'întrebați', 'însoțiți'],
-    learn: 'Avem nevoie unii de alții',
+    learn: 'Versetul continuă: „și să vă zidiți unii pe alții, așa cum de fapt și faceți”',
   },
   {
     reference: 'Psalmul 55:22',
@@ -191,7 +194,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Aruncă-ți povara asupra lui Iehova',
     missing: 'povara',
     wrong: ['speranța', 'mânia', 'privirea'],
-    learn: 'El promite că ne va susține',
+    learn: 'Versetul continuă: „și el te va susține”',
   },
   {
     reference: '1 Corinteni 15:33',
@@ -199,7 +202,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Tovărășiile rele strică obiceiurile bune',
     missing: 'obiceiurile',
     wrong: ['gândurile', 'cuvintele', 'planurile'],
-    learn: 'Prietenii ne influențează mai mult decât credem',
+    learn: 'Versetul spune și: „Nu vă lăsați înșelați”',
   },
   {
     reference: 'Efeseni 4:26',
@@ -207,7 +210,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Nu lăsați să apună soarele peste mânia voastră',
     missing: 'soarele',
     wrong: ['luna', 'ziua', 'steaua'],
-    learn: 'Cu cât ne împăcăm mai repede, cu atât este mai ușor',
+    learn: 'Versetul 27 spune: „și nu-i dați Diavolului ocazia să vă influențeze!”',
   },
   {
     reference: 'Proverbele 14:29',
@@ -215,7 +218,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Cel încet la mânie are mult discernământ',
     missing: 'discernământ',
     wrong: ['timp', 'curaj', 'succes'],
-    learn: 'Câteva clipe de tăcere pot opri o ceartă',
+    learn: 'Versetul continuă: „dar cel nerăbdător își arată nebunia”',
   },
   {
     reference: 'Psalmul 46:9',
@@ -223,7 +226,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'El pune capăt războaielor pe tot pământul',
     missing: 'războaielor',
     wrong: ['lacrimilor', 'bolilor', 'furtunilor'],
-    learn: 'O promisiune frumoasă pentru cei triști din cauza războaielor',
+    learn: 'Versetul continuă: „Frânge arcul, zdrobește sulița și arde în foc carele de război”',
   },
   {
     reference: 'Psalmul 34:8',
@@ -231,7 +234,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Gustați și vedeți ce bun este Iehova!',
     missing: 'Gustați',
     wrong: ['Ascultați', 'Gândiți', 'Căutați'],
-    learn: 'David a scris asta după ce Iehova l-a salvat',
+    learn: 'Versetul continuă: „Fericit este omul care se refugiază în el”',
   },
   {
     reference: 'Matei 5:44',
@@ -239,7 +242,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Continuați să-i iubiți pe dușmanii voștri',
     missing: 'dușmanii',
     wrong: ['vecinii', 'părinții', 'conducătorii'],
-    learn: 'Isus ne-a îndemnat și să ne rugăm pentru ei',
+    learn: 'Versetul continuă: „și să vă rugați pentru cei care vă persecută”',
   },
   {
     reference: 'Iacov 4:8',
@@ -247,7 +250,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Apropiați-vă de Dumnezeu, și el se va apropia de voi!',
     missing: 'Apropiați-vă',
     wrong: ['Temeți-vă', 'Bucurați-vă', 'Minunați-vă'],
-    learn: 'Oricine poate fi prietenul lui Dumnezeu',
+    learn:
+      'Iacov ne îndeamnă și să ne supunem lui Dumnezeu și să ne împotrivim Diavolului (Iacov 4:7)',
   },
   {
     reference: 'Psalmul 34:18',
@@ -255,7 +259,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Iehova este lângă cei cu inima frântă',
     missing: 'inima frântă',
     wrong: ['mâinile goale', 'ochii închiși', 'pașii mici'],
-    learn: 'Versetul îi mângâie pe cei triști',
+    learn: 'Versetul continuă: „îi salvează pe cei cu spiritul zdrobit”',
   },
   {
     reference: 'Iosua 1:9',
@@ -263,7 +267,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Nu te teme și nu te înspăimânta',
     missing: 'înspăimânta',
     wrong: ['grăbi', 'opri', 'mânia'],
-    learn: 'Iehova îl încuraja pe Iosua, noul conducător',
+    learn: 'Versetul continuă: „căci Iehova, Dumnezeul tău, va fi cu tine oriunde vei merge”',
   },
   {
     reference: 'Luca 1:37',
@@ -279,7 +283,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Iehova însuși va lupta pentru voi',
     missing: 'va lupta',
     wrong: ['va vorbi', 'va merge', 'va munci'],
-    learn: 'Moise le-a dat curaj israeliților la Marea Roșie',
+    learn: 'Versetul continuă: „iar voi veți sta liniștiți!”',
   },
   {
     reference: 'Ioan 11:25',
@@ -287,7 +291,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Eu sunt învierea și viața',
     missing: 'învierea',
     wrong: ['calea', 'lumina', 'pacea'],
-    learn: 'Isus a mângâiat-o așa pe Marta, al cărei frate murise',
+    learn:
+      'Versetul continuă: „Cine manifestă credință în mine, chiar dacă moare, va reveni la viață”',
   },
   {
     reference: 'Iacov 1:22',
@@ -295,7 +300,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Fiți împlinitori ai cuvântului',
     missing: 'împlinitori',
     wrong: ['ascultători', 'păzitori', 'cititori'],
-    learn: 'Ce citim ne ajută când și facem',
+    learn: 'Versetul continuă: „nu doar ascultători, amăgindu-vă singuri cu raționamente false”',
   },
   {
     reference: 'Romani 12:17',
@@ -303,7 +308,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Nu întoarceți nimănui rău pentru rău',
     missing: 'nimănui',
     wrong: ['vecinului', 'dușmanului', 'fratelui'],
-    learn: 'Cineva trebuie să oprească cearta, și putem fi noi',
+    learn: 'Versetul continuă: „Țineți cont de ceea ce toți oamenii consideră că este bine”',
   },
   {
     reference: '2 Timotei 3:16',
@@ -311,7 +316,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Toată Scriptura este inspirată de Dumnezeu',
     missing: 'inspirată',
     wrong: ['păzită', 'iubită', 'vestită'],
-    learn: 'De aceea îi putem urma sfaturile cu încredere',
+    learn:
+      'Versetul continuă: „și de folos ca să învețe, să mustre, să îndrepte lucrurile, să disciplineze în dreptate”',
   },
   {
     reference: 'Marcu 5:36',
@@ -327,7 +333,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Niciun cuvânt stricat să nu vă iasă din gură',
     missing: 'stricat',
     wrong: ['aspru', 'grăbit', 'fals'],
-    learn: 'Cuvintele bune îi zidesc pe cei ce ne ascultă',
+    learn: 'Versetul continuă: „ci doar cuvinte bune, care zidesc după cum este nevoie”',
   },
   {
     reference: 'Isaia 65:21',
@@ -335,7 +341,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Vor construi case și vor locui în ele',
     missing: 'case',
     wrong: ['orașe', 'corturi', 'ziduri'],
-    learn: 'În lumea nouă, fiecare se va bucura de munca lui',
+    learn: 'Versetul continuă: „vor sădi vii și le vor mânca rodul”',
   },
   {
     reference: 'Psalmul 46:1',
@@ -343,7 +349,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Dumnezeu este refugiul și puterea noastră',
     missing: 'refugiul',
     wrong: ['lumina', 'bucuria', 'speranța'],
-    learn: 'La greu, nu suntem singuri',
+    learn: 'Versetul continuă: „un ajutor ușor de găsit în timpuri de necaz”',
   },
   {
     reference: 'Psalmul 147:3',
@@ -351,7 +357,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Îi vindecă pe cei cu inima frântă',
     missing: 'Îi vindecă',
     wrong: ['Îi cheamă', 'Îi ascultă', 'Îi numără'],
-    learn: 'Iehova leagă rănile pe care nu le vede nimeni',
+    learn: 'Versetul continuă: „și le pansează rănile”',
   },
   {
     reference: 'Psalmul 103:14',
@@ -359,7 +365,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Căci el știe bine cum suntem făcuți',
     missing: 'făcuți',
     wrong: ['numiți', 'îmbrăcați', 'văzuți'],
-    learn: 'Iehova nu ne cere mai mult decât putem',
+    learn: 'Versetul continuă: „își aduce aminte că suntem țărână”',
   },
   {
     reference: 'Proverbele 16:24',
@@ -367,7 +373,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Cuvintele plăcute sunt un fagure de miere',
     missing: 'miere',
     wrong: ['albine', 'ceară', 'lumină'],
-    learn: 'Câteva cuvinte frumoase pot schimba ziua cuiva',
+    learn: 'Versetul continuă: „dulci pentru suflet și vindecare pentru oase”',
   },
   {
     reference: 'Proverbele 21:5',
@@ -375,7 +381,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Planurile celui harnic duc sigur la reușită',
     missing: 'harnic',
     wrong: ['bogat', 'puternic', 'grăbit'],
-    learn: 'Merită să te gândești bine înainte să începi',
+    learn: 'Versetul continuă: „dar toți cei pripiți ajung sigur săraci”',
   },
   {
     reference: 'Proverbele 16:3',
@@ -383,7 +389,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Încredințează-i lui Iehova tot ce faci',
     missing: 'tot ce faci',
     wrong: ['tot ce ai', 'tot ce știi', 'tot ce speri'],
-    learn: 'Te poți ruga și pentru lucrurile mici ale zilei',
+    learn: 'Versetul continuă: „și îți vor reuși planurile”',
   },
   {
     reference: 'Ioel 2:13',
@@ -391,7 +397,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Sfâșiați-vă inima, nu veșmintele',
     missing: 'inima',
     wrong: ['vorbele', 'amintirile', 'cărțile'],
-    learn: 'Iehova se uită la ce simțim, nu la ce se vede din afară',
+    learn:
+      'Versetul continuă: „și întoarceți-vă la Iehova, Dumnezeul vostru, căci el este plin de compasiune”',
   },
   {
     reference: '1 Ioan 4:8',
@@ -399,7 +406,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Dumnezeu este iubire',
     missing: 'iubire',
     wrong: ['lumină', 'putere', 'dreptate'],
-    learn: 'Tot ce face Iehova pornește de aici',
+    learn: 'Versetul spune și: „Cine nu iubește n-a ajuns să-l cunoască pe Dumnezeu”',
   },
   {
     reference: 'Psalmul 23:1',
@@ -407,7 +414,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Iehova este Păstorul meu',
     missing: 'Păstorul',
     wrong: ['refugiul', 'lumina', 'regele'],
-    learn: 'Un păstor bun își cunoaște fiecare oaie',
+    learn: 'Versetul continuă: „nu voi duce lipsă de nimic”',
   },
   {
     reference: 'Iosua 24:15',
@@ -415,7 +422,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Eu și casa mea îi vom sluji lui Iehova',
     missing: 'sluji',
     wrong: ['cânta', 'mulțumi', 'vorbi'],
-    learn: 'O hotărâre pe care o familie o ia împreună',
+    learn: 'Versetul spune și: „alegeți astăzi cui vreți să-i slujiți”',
   },
   {
     reference: 'Matei 11:30',
@@ -423,7 +430,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Jugul meu este plăcut și sarcina mea, ușoară',
     missing: 'ușoară',
     wrong: ['scurtă', 'sfântă', 'nouă'],
-    learn: 'Isus îi cheamă la el pe cei obosiți',
+    learn:
+      'Versetul 28 spune: „Veniți la mine, voi toți care trudiți și sunteți împovărați, iar eu vă voi înviora!”',
   },
   {
     reference: 'Filipeni 4:13',
@@ -431,7 +439,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Pentru toate lucrurile am forță datorită celui care îmi dă putere',
     missing: 'putere',
     wrong: ['sfaturi', 'speranță', 'pace'],
-    learn: 'Pavel a scris asta când era închis',
+    learn: 'Versetul 12 spune: „Știu să trăiesc și cu puțin, știu să trăiesc și cu mult”',
   },
   {
     reference: 'Proverbele 3:6',
@@ -439,7 +447,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Ține seama de el în toate căile tale',
     missing: 'căile',
     wrong: ['zilele', 'cuvintele', 'grijile'],
-    learn: 'Înainte să hotărăști, întreabă-te ce i-ar plăcea lui Iehova',
+    learn: 'Versetul continuă: „și el îți va netezi cărările”',
   },
   {
     reference: 'Proverbele 10:19',
@@ -447,7 +455,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'În mulțimea cuvintelor nu se poate să nu fie greșeală',
     missing: 'greșeală',
     wrong: ['tristețe', 'adevăr', 'folos'],
-    learn: 'Uneori, cel mai bun răspuns este tăcerea',
+    learn: 'Versetul continuă: „dar cel care își înfrânează buzele este prevăzător”',
   },
   {
     reference: 'Proverbele 11:25',
@@ -455,7 +463,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Omul generos va prospera',
     missing: 'generos',
     wrong: ['harnic', 'liniștit', 'cinstit'],
-    learn: 'Cine dă cu drag primește și el',
+    learn: 'Versetul continuă: „și cel care îi înviorează pe alții va fi și el înviorat”',
   },
   {
     reference: 'Proverbele 12:25',
@@ -463,7 +471,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Îngrijorarea doboară inima omului',
     missing: 'Îngrijorarea',
     wrong: ['Mândria', 'Minciuna', 'Oboseala'],
-    learn: 'O vorbă bună o poate înveseli din nou',
+    learn: 'Versetul continuă: „dar un cuvânt bun o înveselește”',
   },
   {
     reference: 'Proverbele 15:22',
@@ -471,7 +479,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Planurile eșuează când nu există sfat',
     missing: 'sfat',
     wrong: ['timp', 'curaj', 'răbdare'],
-    learn: 'Nu este o rușine să ceri părerea cuiva cu experiență',
+    learn: 'Versetul continuă: „dar se împlinesc când sunt mulți sfătuitori”',
   },
   {
     reference: 'Proverbele 19:11',
@@ -479,7 +487,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Perspicacitatea îl face pe om încet la mânie',
     missing: 'Perspicacitatea',
     wrong: ['Tăcerea', 'Vârsta', 'Oboseala'],
-    learn: 'Când înțelegem de ce a greșit cineva, ne supărăm mai puțin',
+    learn: 'Versetul continuă: „și este frumos din partea lui să treacă cu vederea o greșeală”',
   },
   {
     reference: 'Proverbele 22:3',
@@ -487,7 +495,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Cel prevăzător vede pericolul și se ascunde',
     missing: 'prevăzător',
     wrong: ['curajos', 'înalt', 'vesel'],
-    learn: 'Este înțelept să te oprești la timp',
+    learn: 'Versetul continuă: „dar cei fără experiență merg mai departe și suferă consecințele”',
   },
   {
     reference: 'Proverbele 29:25',
@@ -495,7 +503,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Frica de oameni este o cursă',
     missing: 'oameni',
     wrong: ['întuneric', 'foame', 'boală'],
-    learn: 'Cel ce se încrede în Iehova este ocrotit',
+    learn: 'Versetul continuă: „dar cine se încrede în Iehova va fi ocrotit”',
   },
   {
     reference: 'Proverbele 17:9',
@@ -503,7 +511,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Cine iartă o greșeală caută iubirea',
     missing: 'iartă',
     wrong: ['observă', 'repetă', 'plătește'],
-    learn: 'Dacă tot vorbim despre ea, prietenii se îndepărtează',
+    learn: 'Versetul continuă: „dar cine amintește mereu de ea desparte prieteni apropiați”',
   },
   {
     reference: 'Proverbele 28:13',
@@ -511,7 +519,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Cine își acoperă faptele rele nu va avea succes',
     missing: 'succes',
     wrong: ['prieteni', 'liniște', 'timp'],
-    learn: 'Celui ce le mărturisește și nu le mai face i se arată îndurare',
+    learn:
+      'Versetul continuă: „dar celui ce le mărturisește și nu le mai face i se va arăta îndurare”',
   },
   {
     reference: 'Romani 12:12',
@@ -519,7 +528,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Bucurați-vă în speranță',
     missing: 'speranță',
     wrong: ['tăcere', 'grupuri', 'lucrare'],
-    learn: 'Ce așteptăm ne ajută să trecem prin ce trăim',
+    learn: 'Versetul continuă: „Suportați în necazuri. Perseverați în rugăciune”',
   },
   {
     reference: 'Matei 6:34',
@@ -527,7 +536,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Nu vă îngrijorați niciodată pentru ziua de mâine',
     missing: 'mâine',
     wrong: ['ieri', 'odihnă', 'azi'],
-    learn: 'Ia fiecare zi pe rând',
+    learn: 'Versetul continuă: „căci ziua de mâine va avea îngrijorările ei”',
   },
   {
     reference: 'Coloseni 3:23',
@@ -535,7 +544,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Orice lucru faceți, să-l faceți din tot sufletul',
     missing: 'din tot sufletul',
     wrong: ['în mare grabă', 'fără ajutor', 'cu glas tare'],
-    learn: 'Și munca obișnuită o putem face ca pentru Iehova',
+    learn: 'Versetul continuă: „ca pentru Iehova, nu ca pentru oameni”',
   },
   {
     reference: 'Proverbele 20:3',
@@ -543,7 +552,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Este o onoare pentru om să evite cearta',
     missing: 'cearta',
     wrong: ['gluma', 'munca', 'tăcerea'],
-    learn: 'Nu pierzi nimic dacă nu ai ultimul cuvânt',
+    learn: 'Versetul continuă: „dar nebunul se lasă prins în ea”',
   },
   {
     reference: 'Proverbele 27:6',
@@ -551,7 +560,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Rănile făcute de un prieten dovedesc fidelitate',
     missing: 'prieten',
     wrong: ['medic', 'străin', 'vecin'],
-    learn: 'Cine ține la tine îți spune și ce nu îți place să auzi',
+    learn: 'Versetul continuă: „dar sărutările unui dușman sunt nenumărate”',
   },
   {
     reference: 'Proverbele 12:18',
@@ -559,7 +568,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Vorbirea necugetată este ca străpungerea unei săbii',
     missing: 'necugetată',
     wrong: ['repetată', 'șoptită', 'lungă'],
-    learn: 'Limba celor înțelepți vindecă',
+    learn: 'Versetul continuă: „dar limba înțelepților este vindecare”',
   },
   {
     reference: 'Psalmul 37:5',
@@ -567,7 +576,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Încredințează-i lui Iehova calea ta',
     missing: 'calea',
     wrong: ['casa', 'munca', 'ziua'],
-    learn: 'Apoi încrede-te în el, iar el va acționa',
+    learn: 'Versetul continuă: „bizuie-te pe el, iar el va acționa în folosul tău”',
   },
   {
     reference: 'Psalmul 119:165',
@@ -575,7 +584,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Cei ce iubesc legea ta au belșug de pace',
     missing: 'pace',
     wrong: ['bani', 'prieteni', 'hrană'],
-    learn: 'Cuvântul lui Iehova ne liniștește',
+    learn: 'Versetul continuă: „nimic nu-i poate face să se poticnească”',
   },
   {
     reference: '1 Ioan 3:20',
@@ -583,7 +592,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Dumnezeu este mai mare decât inima noastră',
     missing: 'mai mare',
     wrong: ['mai blând', 'mai aproape', 'mai sus'],
-    learn: 'Când ne simțim vinovați, el știe totul despre noi',
+    learn: 'Versetul continuă: „și cunoaște totul”',
   },
   {
     reference: 'Matei 7:7',
@@ -591,7 +600,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Continuați să cereți și vi se va da',
     missing: 'cereți',
     wrong: ['așteptați', 'lucrați', 'ascultați'],
-    learn: 'Isus ne îndeamnă să nu ne oprim din rugăciune',
+    learn:
+      'Versetul continuă: „continuați să căutați și veți găsi, continuați să bateți și vi se va deschide”',
   },
   {
     reference: 'Faptele 10:34',
@@ -599,7 +609,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Dumnezeu nu este părtinitor',
     missing: 'părtinitor',
     wrong: ['grăbit', 'aspru', 'departe'],
-    learn: 'El primește oameni din orice popor',
+    learn:
+      'Versetul 35 spune: „în orice națiune, omul care se teme de el și face ce este drept este primit de el”',
   },
   {
     reference: 'Revelația 21:4',
@@ -607,7 +618,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'El va șterge orice lacrimă din ochii lor',
     missing: 'lacrimă',
     wrong: ['umbră', 'urmă', 'teamă'],
-    learn: 'Nici moartea, nici durerea nu vor mai fi',
+    learn:
+      'Versetul continuă: „și moartea nu va mai fi. Nici jale, nici strigăt, nici durere nu vor mai fi”',
   },
   {
     reference: 'Revelația 21:5',
@@ -615,7 +627,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Iată! Eu fac toate lucrurile noi!',
     missing: 'noi',
     wrong: ['mari', 'ușoare', 'simple'],
-    learn: 'O promite chiar Iehova',
+    learn: 'Versetul spune și: „Scrie, pentru că aceste cuvinte sunt fidele și adevărate!”',
   },
   {
     reference: 'Psalmul 37:29',
@@ -623,7 +635,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Cei drepți vor stăpâni pământul',
     missing: 'pământul',
     wrong: ['cerul', 'marea', 'orașul'],
-    learn: 'Vor trăi pe el pentru totdeauna',
+    learn: 'Versetul continuă: „și vor trăi pentru totdeauna pe el”',
   },
   {
     reference: 'Ioan 13:35',
@@ -631,7 +643,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Prin aceasta vor ști toți că sunteți discipolii mei',
     missing: 'discipolii',
     wrong: ['prietenii', 'frații', 'martorii'],
-    learn: 'Isus vorbea despre iubirea dintre noi',
+    learn: 'Versetul continuă: „dacă aveți iubire între voi”',
   },
   {
     reference: 'Proverbele 14:23',
@@ -639,7 +651,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Orice muncă grea aduce foloase',
     missing: 'foloase',
     wrong: ['prieteni', 'bani', 'laude'],
-    learn: 'Dacă doar vorbim despre ce vom face, nu se schimbă nimic',
+    learn: 'Versetul continuă: „dar unde sunt doar vorbe se ajunge la lipsuri”',
   },
   {
     reference: 'Proverbele 14:30',
@@ -647,7 +659,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'O inimă calmă este viață pentru trup',
     missing: 'calmă',
     wrong: ['bogată', 'tânără', 'veselă'],
-    learn: 'Liniștea ne face bine și la sănătate',
+    learn: 'Versetul continuă: „dar invidia este putrezire pentru oase”',
   },
   {
     reference: 'Proverbele 14:15',
@@ -655,7 +667,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Cel naiv crede orice cuvânt',
     missing: 'naiv',
     wrong: ['sărac', 'trist', 'bolnav'],
-    learn: 'Înainte să dai mai departe o știre, verifică dacă e adevărată',
+    learn: 'Versetul continuă: „dar cel prevăzător ia seama la pașii săi”',
   },
   {
     reference: 'Proverbele 16:8',
@@ -663,7 +675,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Mai bine puțin cu dreptate',
     missing: 'cu dreptate',
     wrong: ['cu prieteni', 'cu grabă', 'cu laude'],
-    learn: 'Un câștig cinstit ne lasă conștiința curată',
+    learn: 'Versetul continuă: „decât un câștig mare cu nedreptate”',
   },
   {
     reference: 'Proverbele 16:18',
@@ -671,7 +683,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Mândria merge înaintea căderii',
     missing: 'Mândria',
     wrong: ['Lenea', 'Frica', 'Mânia'],
-    learn: 'Cine ascultă un sfat se poate opri la timp',
+    learn: 'Versetul continuă: „și spiritul trufaș înaintea poticnirii”',
   },
   {
     reference: 'Proverbele 16:31',
@@ -679,7 +691,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Părul cărunt este o coroană de frumusețe',
     missing: 'coroană',
     wrong: ['haină', 'lumină', 'floare'],
-    learn: 'Cei în vârstă merită respect și timpul nostru',
+    learn: 'Versetul continuă: „când se găsește pe calea dreptății”',
   },
   {
     reference: 'Proverbele 27:1',
@@ -687,7 +699,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Nu te lăuda cu ziua de mâine',
     missing: 'ziua de mâine',
     wrong: ['munca ta', 'casa ta', 'prietenii tăi'],
-    learn: 'Nu știm ce ne aduce o zi, dar știm cui îi cerem ajutor',
+    learn: 'Versetul continuă: „fiindcă nu știi ce va aduce ea”',
   },
   {
     reference: 'Proverbele 27:2',
@@ -695,7 +707,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Să te laude altul, nu gura ta',
     missing: 'altul',
     wrong: ['prietenul', 'tatăl', 'regele'],
-    learn: 'Ce facem bine se vede și fără să spunem noi',
+    learn: 'Versetul continuă: „altcineva, nu buzele tale”',
   },
   {
     reference: 'Proverbele 12:22',
@@ -703,7 +715,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Iehova detestă buzele mincinoase',
     missing: 'mincinoase',
     wrong: ['tăcute', 'grăbite', 'triste'],
-    learn: 'Cei care spun adevărul îi aduc bucurie',
+    learn: 'Versetul continuă: „dar își găsește plăcerea în cei ce acționează cu fidelitate”',
   },
   {
     reference: 'Proverbele 15:28',
@@ -711,7 +723,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Inima celui drept se gândește înainte de a răspunde',
     missing: 'se gândește',
     wrong: ['se bucură', 'se teme', 'se oprește'],
-    learn: 'Câteva secunde pot face un răspuns mult mai bun',
+    learn: 'Versetul continuă: „dar gura celor răi împroașcă lucruri rele”',
   },
   {
     reference: 'Psalmul 37:3',
@@ -719,7 +731,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Încrede-te în Iehova și fă binele',
     missing: 'fă binele',
     wrong: ['așteaptă în tăcere', 'cântă cu bucurie', 'nu te teme'],
-    learn: 'Când nu știi ce să faci, poți oricum să faci un bine cuiva',
+    learn: 'Versetul continuă: „locuiește pe pământ și poartă-te cu fidelitate”',
   },
   {
     reference: 'Psalmul 37:4',
@@ -727,7 +739,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Iehova să-ți fie desfătarea',
     missing: 'desfătarea',
     wrong: ['scutul', 'lumina', 'păstorul'],
-    learn: 'Și el îți va îndeplini dorințele inimii',
+    learn: 'Versetul continuă: „iar el îți va împlini dorințele inimii”',
   },
   {
     reference: 'Psalmul 37:8',
@@ -735,7 +747,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Renunță la mânie și îndepărtează furia',
     missing: 'mânie',
     wrong: ['muncă', 'somn', 'drum'],
-    learn: 'Cu cât renunțăm mai repede, cu atât e mai ușor',
+    learn: 'Versetul continuă: „nu te tulbura și nu face răul”',
   },
   {
     reference: 'Psalmul 37:23',
@@ -743,7 +755,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Iehova călăuzește pașii omului',
     missing: 'pașii',
     wrong: ['ochii', 'mâinile', 'gândurile'],
-    learn: 'Nu trebuie să vezi tot drumul, ci doar pasul următor',
+    learn: 'Versetul continuă: „când își găsește plăcerea în căile lui”',
   },
   {
     reference: 'Psalmul 37:24',
@@ -751,7 +763,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Chiar dacă el va cădea, nu va fi doborât de tot',
     missing: 'va cădea',
     wrong: ['va obosi', 'va greși', 'va pleca'],
-    learn: 'Iehova îl ține de mână',
+    learn: 'Versetul continuă: „căci Iehova îl susține cu mâna Sa”',
   },
   {
     reference: 'Psalmul 145:9',
@@ -759,7 +771,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Iehova este bun cu toți',
     missing: 'bun',
     wrong: ['drept', 'sincer', 'aproape'],
-    learn: 'Vedem asta în fiecare zi: soare, ploaie, hrană',
+    learn: 'Versetul continuă: „și îndurarea sa se vede clar în toate lucrările sale”',
   },
   {
     reference: 'Psalmul 145:14',
@@ -767,7 +779,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Iehova îi sprijină pe toți cei ce cad',
     missing: 'îi sprijină',
     wrong: ['îi vede', 'îi cheamă', 'îi numără'],
-    learn: 'Și pe cel care a căzut de mai multe ori',
+    learn: 'Versetul continuă: „și îi ridică pe toți cei încovoiați”',
   },
   {
     reference: 'Psalmul 145:18',
@@ -775,7 +787,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Iehova este aproape de toți cei ce-l cheamă',
     missing: 'aproape',
     wrong: ['mândru', 'sigur', 'departe'],
-    learn: 'Nu contează unde ești când te rogi',
+    learn: 'Versetul continuă: „de toți cei ce-l cheamă în adevăr”',
   },
   {
     reference: 'Psalmul 94:14',
@@ -783,7 +795,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Căci Iehova nu-și va părăsi poporul',
     missing: 'părăsi',
     wrong: ['uita', 'certa', 'număra'],
-    learn: 'Nu suntem lăsați singuri în vremuri grele',
+    learn: 'Versetul continuă: „nici nu-și va lăsa moștenirea”',
   },
   {
     reference: 'Psalmul 94:18',
@@ -791,7 +803,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Iubirea ta loială, o, Iehova, m-a susținut',
     missing: 'm-a susținut',
     wrong: ['m-a trezit', 'm-a luminat', 'm-a chemat'],
-    learn: 'Psalmistul simțea că îi alunecă piciorul',
+    learn:
+      'Versetul 19 spune: „Când îngrijorările m-au copleșit, mi-ai adus mângâiere și m-ai alinat”',
   },
   {
     reference: 'Psalmul 94:22',
@@ -799,7 +812,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Dar Iehova va fi pentru mine un refugiu sigur',
     missing: 'refugiu',
     wrong: ['drum', 'prieten', 'semn'],
-    learn: 'Putem fugi la el cu orice problemă',
+    learn: 'Versetul continuă: „Dumnezeul meu este stânca mea de refugiu”',
   },
   {
     reference: 'Isaia 30:15',
@@ -807,7 +820,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Dacă vă păstrați calmul și aveți încredere, veți fi puternici',
     missing: 'calmul',
     wrong: ['rândul', 'drumul', 'prietenii'],
-    learn: 'Când ne liniștim, gândim limpede',
+    learn: 'Versetul spune și: „Dacă vă întoarceți la mine și stați liniștiți, veți fi salvați”',
   },
   {
     reference: 'Isaia 30:18',
@@ -815,7 +828,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Fericiți sunt toți cei care îl așteaptă!',
     missing: 'așteaptă',
     wrong: ['văd', 'cheamă', 'aud'],
-    learn: 'Iehova știe care este cel mai bun moment',
+    learn: 'Versetul spune și: „Dar Iehova așteaptă cu răbdare ca să vă arate favoare”',
   },
   {
     reference: 'Eclesiastul 7:1',
@@ -823,7 +836,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Mai mult valorează un nume bun decât uleiul bun',
     missing: 'un nume bun',
     wrong: ['un prieten', 'un sfat bun', 'o casă mare'],
-    learn: 'Ne facem un nume bun din lucruri mici, făcute zi de zi',
+    learn: 'Nota de subsol explică: un nume bun înseamnă o reputație bună',
   },
   {
     reference: 'Eclesiastul 7:8',
@@ -831,7 +844,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Mai bun este sfârșitul unui lucru decât începutul lui',
     missing: 'sfârșitul',
     wrong: ['prețul', 'mijlocul', 'numele'],
-    learn: 'Merită să ducem la capăt ce am început',
+    learn: 'Versetul continuă: „Mai bine să fii răbdător decât să ai spiritul trufaș”',
   },
   {
     reference: 'Eclesiastul 7:9',
@@ -839,7 +852,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Nu te grăbi să te mânii',
     missing: 'mânii',
     wrong: ['lauzi', 'întorci', 'odihnești'],
-    learn: 'Poate nu știm încă toată povestea',
+    learn: 'Versetul continuă: „căci mânia locuiește în sânul celor fără minte”',
   },
   {
     reference: 'Eclesiastul 7:21',
@@ -847,7 +860,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Nu pune la inimă toate cuvintele pe care le spun oamenii',
     missing: 'cuvintele',
     wrong: ['darurile', 'visele', 'semnele'],
-    learn: 'Și noi am spus uneori lucruri pe care nu le gândeam cu adevărat',
+    learn:
+      'Versetul 22 spune: „căci știi bine în inima ta de câte ori i-ai vorbit și tu de rău pe alții”',
   },
   {
     reference: 'Romani 12:2',
@@ -855,7 +869,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Nu vă mai lăsați modelați de acest sistem',
     missing: 'modelați',
     wrong: ['înveseliți', 'obosiți', 'conduși'],
-    learn: 'Ne putem schimba felul de a gândi',
+    learn: 'Versetul continuă: „ci transformați-vă prin înnoirea minții voastre”',
   },
   {
     reference: 'Romani 12:9',
@@ -863,7 +877,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Iubirea voastră să fie fără ipocrizie',
     missing: 'ipocrizie',
     wrong: ['margini', 'teamă', 'grabă'],
-    learn: 'Oamenii simt când ne pasă cu adevărat',
+    learn: 'Versetul continuă: „Să aveți oroare de rău; alipiți-vă de ce este bine”',
   },
   {
     reference: 'Romani 12:10',
@@ -871,7 +885,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Fiți plini de afecțiune tandră unii față de alții',
     missing: 'afecțiune tandră',
     wrong: ['mare curaj', 'multe daruri', 'multe cuvinte'],
-    learn: 'O îmbrățișare sau un mesaj pot însemna mult',
+    learn: 'Versetul continuă: „În a vă arăta onoare unii altora, fiți primii”',
   },
   {
     reference: 'Romani 12:15',
@@ -879,7 +893,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Plângeți cu cei ce plâng',
     missing: 'Plângeți',
     wrong: ['Vorbiți', 'Mergeți', 'Rugați-vă'],
-    learn: 'Nu avem nevoie de cuvinte mari, doar să fim acolo',
+    learn: 'Versetul spune și: „Bucurați-vă cu cei ce se bucură”',
   },
   {
     reference: 'Romani 12:18',
@@ -887,7 +901,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Fiți în pace cu toți oamenii',
     missing: 'în pace',
     wrong: ['la masă', 'în vorbă', 'în lucrare'],
-    learn: 'Atât cât depinde de noi',
+    learn: 'Versetul spune și: „Dacă este posibil, atât cât depinde de voi”',
   },
   {
     reference: 'Filipeni 4:4',
@@ -895,7 +909,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Bucurați-vă întotdeauna în Domnul!',
     missing: 'Bucurați-vă',
     wrong: ['Odihniți-vă', 'Rugați-vă', 'Adunați-vă'],
-    learn: 'Pavel a scris despre bucurie în timp ce era închis',
+    learn: 'Versetul continuă: „Încă o dată spun: Bucurați-vă!”',
   },
   {
     reference: 'Filipeni 4:5',
@@ -903,7 +917,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Rezonabilitatea voastră să fie cunoscută de toți oamenii!',
     missing: 'Rezonabilitatea',
     wrong: ['Înțelepciunea', 'Răbdarea', 'Credința'],
-    learn: 'Uneori e mai bine să cedăm într-un lucru mic',
+    learn: 'Versetul continuă: „Domnul este aproape”',
   },
   {
     reference: 'Filipeni 4:11',
@@ -911,7 +925,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Am învățat ca, în orice situație, să fiu mulțumit',
     missing: 'mulțumit',
     wrong: ['pregătit', 'curajos', 'atent'],
-    learn: 'Pavel spune că a învățat asta, deci putem învăța și noi',
+    learn: 'Versetul 12 spune: „Știu să trăiesc și cu puțin, știu să trăiesc și cu mult”',
   },
   {
     reference: 'Coloseni 3:2',
@@ -919,7 +933,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Gândiți-vă întotdeauna la lucrurile de sus',
     missing: 'de sus',
     wrong: ['de mâine', 'din trecut', 'din jur'],
-    learn: 'Ce ne umple mintea ne schimbă și ziua',
+    learn: 'Versetul continuă: „nu la lucrurile de pe pământ!”',
   },
   {
     reference: 'Coloseni 3:9',
@@ -927,7 +941,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Nu vă mințiți unii pe alții',
     missing: 'mințiți',
     wrong: ['certați', 'lăudați', 'grăbiți'],
-    learn: 'Încrederea se câștigă greu și se pierde ușor',
+    learn: 'Versetul continuă: „Dezbrăcați-vă de vechea personalitate cu practicile ei”',
   },
   {
     reference: 'Coloseni 4:2',
@@ -935,7 +949,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Perseverați în rugăciune',
     missing: 'rugăciune',
     wrong: ['muncă', 'iubire', 'tăcere'],
-    learn: 'Te poți ruga și pe drum, și la serviciu',
+    learn: 'Versetul continuă: „rămânând treji în această privință și aducând mulțumiri”',
   },
   {
     reference: 'Coloseni 4:6',
@@ -943,7 +957,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Vorbirea voastră să fie întotdeauna plăcută, dreasă cu sare',
     missing: 'sare',
     wrong: ['miere', 'ulei', 'lapte'],
-    learn: 'Același adevăr se primește mai ușor când este spus frumos',
+    learn: 'Versetul continuă: „și astfel veți ști cum să-i răspundeți fiecăruia”',
   },
   {
     reference: '2 Corinteni 4:16',
@@ -951,7 +965,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Omul care suntem în interior se înnoiește din zi în zi',
     missing: 'se înnoiește',
     wrong: ['se odihnește', 'se bucură', 'se cercetează'],
-    learn: 'Chiar dacă trupul obosește, credința poate crește',
+    learn: 'Versetul spune și: „Prin urmare, noi nu renunțăm”',
   },
   {
     reference: '2 Corinteni 4:18',
@@ -959,7 +973,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Lucrurile care nu se văd sunt veșnice',
     missing: 'veșnice',
     wrong: ['ascunse', 'ușoare', 'aproape'],
-    learn: 'Speranța noastră ține mai mult decât necazul de azi',
+    learn: 'Versetul spune și: „Căci lucrurile care se văd sunt trecătoare”',
   },
   {
     reference: 'Evrei 10:24',
@@ -967,7 +981,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Să ne interesăm unii de alții',
     missing: 'interesăm',
     wrong: ['temem', 'plângem', 'ferim'],
-    learn: 'O întrebare simplă: „Ce mai faci, de fapt?”',
+    learn: 'Versetul continuă: „ca să ne îndemnăm la iubire și la fapte bune”',
   },
   {
     reference: 'Evrei 10:36',
@@ -975,7 +989,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Aveți nevoie de perseverență',
     missing: 'perseverență',
     wrong: ['odihnă', 'curaj', 'sfaturi'],
-    learn: 'Pași mici, dar fără să ne oprim',
+    learn:
+      'Versetul continuă: „astfel încât, după ce ați făcut voința lui Dumnezeu, să primiți împlinirea promisiunii”',
   },
   {
     reference: 'Evrei 13:5',
@@ -983,7 +998,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Niciodată nu te voi lăsa și niciodată nu te voi părăsi',
     missing: 'părăsi',
     wrong: ['uita', 'certa', 'opri'],
-    learn: 'O promisiune a lui Iehova pentru fiecare dintre noi',
+    learn: 'Versetul spune și: „Modul vostru de viață să fie fără iubire de bani”',
   },
   {
     reference: '1 Petru 3:9',
@@ -991,7 +1006,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Nu plătiți cu rău pentru rău',
     missing: 'plătiți',
     wrong: ['așteptați', 'vorbiți', 'dormiți'],
-    learn: 'Petru ne îndeamnă să binecuvântăm în loc să ne răzbunăm',
+    learn: 'Versetul continuă: „sau cu insultă pentru insultă, ci răspundeți cu o binecuvântare”',
   },
   {
     reference: 'Iacov 3:2',
@@ -999,7 +1014,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Pentru că toți ne poticnim de multe ori',
     missing: 'ne poticnim',
     wrong: ['ne temem', 'ne rugăm', 'ne întristăm'],
-    learn: 'De aceea avem răbdare unii cu alții',
+    learn: 'Versetul continuă: „Dacă cineva nu se poticnește în cuvânt, este un om perfect”',
   },
   {
     reference: 'Psalmul 27:1',
@@ -1007,7 +1022,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Iehova este lumina și salvarea mea',
     missing: 'lumina',
     wrong: ['bogăția', 'casa', 'umbra'],
-    learn: 'Cu el alături, de cine să ne temem?',
+    learn: 'Versetul continuă: „De cine să-mi fie frică?”',
   },
   {
     reference: 'Psalmul 27:14',
@@ -1015,7 +1030,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Speră în Iehova, fii curajos și inima să-ți fie tare!',
     missing: 'curajos',
     wrong: ['grăbit', 'tăcut', 'vesel'],
-    learn: 'David o spune de două ori: speră în Iehova',
+    learn: 'Versetul continuă: „Da, speră în Iehova!”',
   },
   {
     reference: 'Psalmul 32:8',
@@ -1023,7 +1038,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Te voi sfătui în timp ce ochii mei vor fi asupra ta',
     missing: 'sfătui',
     wrong: ['certa', 'aștepta', 'întreba'],
-    learn: 'Iehova ne arată calea pe care trebuie să mergem',
+    learn:
+      'Versetul spune și: „Îți voi da perspicacitate și te voi învăța calea pe care trebuie să mergi”',
   },
   {
     reference: 'Psalmul 62:8',
@@ -1031,7 +1047,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Vărsați-vă inima înaintea lui!',
     missing: 'inima',
     wrong: ['lacrimile', 'apa', 'cupa'],
-    learn: 'Îi putem spune lui Iehova exact ce simțim',
+    learn: 'Versetul continuă: „Dumnezeu este un refugiu pentru noi”',
   },
   {
     reference: 'Psalmul 86:5',
@@ -1039,7 +1055,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Căci tu, o, Iehova, ești bun și gata să ierți',
     missing: 'ierți',
     wrong: ['pleci', 'întrebi', 'uiți'],
-    learn: 'Nu trebuie să-l convingem să ne ierte, este gata s-o facă',
+    learn: 'Versetul continuă: „ești bogat în iubire loială față de toți cei ce te cheamă”',
   },
   {
     reference: 'Psalmul 118:6',
@@ -1047,7 +1063,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Iehova este de partea mea; nu mă voi teme',
     missing: 'teme',
     wrong: ['opri', 'grăbi', 'schimba'],
-    learn: 'Un gând bun înaintea unei zile grele',
+    learn: 'Versetul continuă: „Ce poate să-mi facă omul?”',
   },
   {
     reference: 'Psalmul 121:2',
@@ -1055,7 +1071,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Ajutorul meu vine de la Iehova',
     missing: 'Ajutorul',
     wrong: ['Câștigul', 'Norocul', 'Răspunsul'],
-    learn: 'El a făcut cerul și pământul, deci ne poate ajuta',
+    learn: 'Versetul continuă: „Făuritorul cerului și al pământului”',
   },
   {
     reference: 'Psalmul 143:10',
@@ -1063,7 +1079,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Învață-mă să fac voința ta',
     missing: 'voința',
     wrong: ['munca', 'casa', 'legea'],
-    learn: 'O rugăciune scurtă, bună pentru orice zi',
+    learn: 'Versetul continuă: „căci tu ești Dumnezeul meu!”',
   },
   {
     reference: 'Proverbele 3:27',
@@ -1071,7 +1087,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Nu te reține să le faci bine celor ce au nevoie',
     missing: 'bine',
     wrong: ['loc', 'semn', 'cadouri'],
-    learn: 'Când putem ajuta, să n-o lăsăm pe mâine',
+    learn: 'Versetul continuă: „când stă în puterea ta să o faci”',
   },
   {
     reference: 'Proverbele 11:2',
@@ -1079,7 +1095,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Înțelepciunea este cu cei modești',
     missing: 'modești',
     wrong: ['bogați', 'puternici', 'grăbiți'],
-    learn: 'Cine își cunoaște limitele cere ajutor la timp',
+    learn: 'Versetul spune și: „Când vine înfumurarea, vine și dezonoarea”',
   },
   {
     reference: 'Proverbele 15:13',
@@ -1087,7 +1103,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'O inimă veselă înseninează fața',
     missing: 'fața',
     wrong: ['ziua', 'casa', 'cerul'],
-    learn: 'Un zâmbet se vede și de la distanță',
+    learn: 'Versetul continuă: „dar durerea inimii zdrobește spiritul”',
   },
   {
     reference: 'Proverbele 15:17',
@@ -1095,7 +1111,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Mai bine o mâncare de legume și iubire, decât un taur îngrășat și ură',
     missing: 'legume',
     wrong: ['carne', 'pește', 'fructe'],
-    learn: 'Mai important decât ce este pe masă e cum ne purtăm la masă',
+    learn:
+      'Versetul 16 spune: „Mai bine puțin cu teamă de Iehova, decât multă bogăție cu neliniște”',
   },
   {
     reference: 'Proverbele 17:22',
@@ -1103,7 +1120,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'O inimă veselă este un bun medicament',
     missing: 'medicament',
     wrong: ['prieten', 'sfat', 'drum'],
-    learn: 'Bucuria ne dă putere și în zilele grele',
+    learn: 'Versetul continuă: „dar un spirit zdrobit îl secătuiește pe om de puteri”',
   },
   {
     reference: 'Proverbele 18:24',
@@ -1111,7 +1128,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Există un prieten mai apropiat decât un frate',
     missing: 'frate',
     wrong: ['vecin', 'coleg', 'părinte'],
-    learn: 'Putem fi și noi un asemenea prieten',
+    learn: 'Versetul spune și: „Există prieteni care sunt gata să se distrugă unul pe altul”',
   },
   {
     reference: 'Proverbele 19:17',
@@ -1119,7 +1136,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Cine se îndură de cel sărman îl împrumută pe Iehova',
     missing: 'sărman',
     wrong: ['bogat', 'tânăr', 'înalt'],
-    learn: 'Iehova îl răsplătește pe cel care ajută',
+    learn: 'Versetul continuă: „și El îl va răsplăti pentru fapta lui”',
   },
   {
     reference: 'Proverbele 24:16',
@@ -1127,7 +1144,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Cel drept, chiar dacă ar cădea de șapte ori, se va ridica',
     missing: 'ridica',
     wrong: ['opri', 'ascunde', 'supăra'],
-    learn: 'Important este să nu rămânem jos',
+    learn: 'Versetul continuă: „dar pe cei răi nenorocirea îi va face să se poticnească”',
   },
   {
     reference: 'Proverbele 25:11',
@@ -1135,7 +1152,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Ca niște mere de aur în coșulețe de argint, așa este un cuvânt spus la momentul potrivit',
     missing: 'mere',
     wrong: ['flori', 'monede', 'păsări'],
-    learn: 'Contează nu doar ce spunem, ci și când',
+    learn: 'Proverbele 15:23 spune: „cât de bun este un cuvânt spus la momentul oportun!”',
   },
   {
     reference: 'Proverbele 25:25',
@@ -1143,7 +1160,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Ca apa rece pentru un suflet obosit, așa este o veste bună dintr-o țară îndepărtată',
     missing: 'apa',
     wrong: ['umbra', 'pâinea', 'zăpada'],
-    learn: 'O scrisoare sau un mesaj pot face la fel',
+    learn: 'Proverbele 15:30 spune: „o veste bună întărește oasele”',
   },
   {
     reference: 'Proverbele 27:17',
@@ -1151,7 +1168,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Așa cum fierul ascute fierul, tot așa un om ascute fața prietenului său',
     missing: 'fierul ascute fierul',
     wrong: ['piatra ascute piatra', 'focul aprinde focul', 'lemnul șlefuiește lemnul'],
-    learn: 'Prietenii buni ne ajută să devenim mai buni',
+    learn:
+      'Versetul 9 vorbește despre bucuria adusă de „un prieten care dă un sfat cu sinceritate”',
   },
   {
     reference: 'Proverbele 13:20',
@@ -1159,7 +1177,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Cine umblă cu înțelepții devine înțelept',
     missing: 'înțelepții',
     wrong: ['bogații', 'tinerii', 'străinii'],
-    learn: 'Ne asemănăm cu cei cu care petrecem timpul',
+    learn: 'Versetul continuă: „dar cine se întovărășește cu cei fără minte o duce rău”',
   },
   {
     reference: 'Eclesiastul 4:9',
@@ -1167,7 +1185,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Mai bine doi decât unu',
     missing: 'doi',
     wrong: ['trei', 'zece', 'mulți'],
-    learn: 'O treabă grea e mai ușoară cu cineva alături',
+    learn: 'Versetul 10 spune: „dacă unul cade, celălalt îl poate ajuta să se ridice”',
   },
   {
     reference: 'Eclesiastul 11:4',
@@ -1175,7 +1193,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Cine se uită după vânt nu va semăna',
     missing: 'vânt',
     wrong: ['păsări', 'vecin', 'bani'],
-    learn: 'Dacă așteptăm momentul perfect, nu mai începem',
+    learn: 'Versetul continuă: „și cine se uită după nori nu va secera”',
   },
   {
     reference: 'Eclesiastul 11:6',
@@ -1183,7 +1201,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Dimineața seamănă-ți sămânța',
     missing: 'sămânța',
     wrong: ['via', 'florile', 'grădina'],
-    learn: 'Nu știm care vorbă bună va prinde rădăcini',
+    learn: 'Versetul continuă: „și până seara nu lăsa mâna să ți se odihnească”',
   },
   {
     reference: 'Isaia 6:8',
@@ -1191,7 +1209,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Iată-mă! Trimite-mă!',
     missing: 'Trimite-mă',
     wrong: ['Așteaptă-mă', 'Ascultă-mă', 'Ajută-mă'],
-    learn: 'Isaia s-a oferit imediat, fără să întrebe unde',
+    learn: 'Versetul spune și: „Pe cine să trimit și cine va merge pentru noi?”',
   },
   {
     reference: 'Isaia 26:3',
@@ -1199,7 +1217,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Le vei da o pace fără sfârșit, pentru că își pun încrederea în tine',
     missing: 'pace',
     wrong: ['bogăție', 'casă', 'masă'],
-    learn: 'Încrederea în Iehova ne liniștește',
+    learn: 'Versetul spune și: „Tu îi vei ocroti pe cei care se bizuie întru totul pe tine”',
   },
   {
     reference: 'Isaia 40:31',
@@ -1207,7 +1225,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Cei ce speră în Iehova își înnoiesc puterea',
     missing: 'puterea',
     wrong: ['casa', 'haina', 'numele'],
-    learn: 'Când obosim, îi putem cere putere',
+    learn: 'Versetul spune și: „Aleargă și nu se istovesc, umblă și nu obosesc”',
   },
   {
     reference: 'Isaia 41:13',
@@ -1215,7 +1233,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Nu te teme! Eu te voi ajuta!',
     missing: 'ajuta',
     wrong: ['aștepta', 'striga', 'întreba'],
-    learn: 'Iehova spune că ne ia de mâna dreaptă',
+    learn: 'Versetul spune și: „Căci eu, Iehova, Dumnezeul tău, te iau de mâna dreaptă”',
   },
   {
     reference: 'Isaia 48:17',
@@ -1223,7 +1241,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Eu, Iehova, sunt Dumnezeul tău, Cel care te învață ce-ți este de folos',
     missing: 'învață',
     wrong: ['întreabă', 'trimite', 'plătește'],
-    learn: 'Sfaturile lui sunt spre binele nostru',
+    learn: 'Versetul continuă: „Cel care te îndrumă pe calea pe care trebuie să umbli”',
   },
   {
     reference: 'Ieremia 17:7',
@@ -1231,7 +1249,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Binecuvântat este omul care-și pune încrederea în Iehova',
     missing: 'încrederea',
     wrong: ['averea', 'haina', 'semnătura'],
-    learn: 'Oamenii ne pot dezamăgi, Iehova nu',
+    learn: 'Versetul continuă: „a cărui încredere este în Iehova”',
   },
   {
     reference: 'Mica 6:8',
@@ -1239,7 +1257,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Să umbli modest cu Dumnezeul tău',
     missing: 'modest',
     wrong: ['repede', 'singur', 'departe'],
-    learn: 'Iehova nu cere lucruri greu de făcut',
+    learn: 'Versetul spune și: „Doar să practici dreptatea, să prețuiești loialitatea”',
   },
   {
     reference: 'Mica 7:7',
@@ -1247,7 +1265,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Dumnezeul meu mă va auzi',
     missing: 'auzi',
     wrong: ['certa', 'uita', 'întreba'],
-    learn: 'Mica spunea asta într-o vreme foarte grea',
+    learn: 'Versetul spune și: „Îl voi aștepta cu răbdare pe Dumnezeul salvării mele”',
   },
   {
     reference: 'Neemia 8:10',
@@ -1255,7 +1273,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Bucuria lui Iehova este fortăreața voastră',
     missing: 'fortăreața',
     wrong: ['cântarea', 'grădina', 'haina'],
-    learn: 'Neemia i-a încurajat așa pe cei întristați',
+    learn: 'Poporul plângea la auzirea cuvintelor Legii (Neemia 8:9)',
   },
   {
     reference: 'Matei 5:9',
@@ -1263,7 +1281,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Fericiți sunt cei împăciuitori',
     missing: 'împăciuitori',
     wrong: ['bogați', 'puternici', 'învățați'],
-    learn: 'Să faci primul pas spre împăcare este un lucru mare',
+    learn: 'Versetul continuă: „căci ei vor fi numiți «fii ai lui Dumnezeu»!”',
   },
   {
     reference: 'Matei 5:16',
@@ -1271,7 +1289,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Tot așa să strălucească și lumina voastră înaintea oamenilor',
     missing: 'lumina',
     wrong: ['haina', 'casa', 'fața'],
-    learn: 'Faptele bune îi fac pe oameni să se gândească la Dumnezeu',
+    learn:
+      'Versetul continuă: „pentru ca ei să vadă faptele voastre bune și să-i dea glorie Tatălui vostru”',
   },
   {
     reference: 'Matei 6:8',
@@ -1279,7 +1298,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Tatăl vostru știe de ce aveți nevoie chiar înainte de a-i cere',
     missing: 'cere',
     wrong: ['mulțumi', 'scrie', 'vedea'],
-    learn: 'Și totuși îi place să vorbim cu el',
+    learn: 'Versetul 7 spune: „Când vă rugați, să nu spuneți aceleași lucruri la nesfârșit”',
   },
   {
     reference: 'Matei 6:21',
@@ -1287,7 +1306,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Unde este comoara ta, acolo va fi și inima ta',
     missing: 'comoara',
     wrong: ['casa', 'munca', 'haina'],
-    learn: 'Ne putem întreba la ce ne gândim cel mai des',
+    learn: 'Versetul 20 spune: „strângeți-vă comori în cer”',
   },
   {
     reference: 'Matei 7:12',
@@ -1295,7 +1314,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Tot ce vreți să vă facă vouă oamenii faceți-le și voi lor',
     missing: 'faceți-le',
     wrong: ['cereți-le', 'spuneți-le', 'arătați-le'],
-    learn: 'O regulă simplă pentru acasă, școală și serviciu',
+    learn: 'Versetul continuă: „Aceasta înseamnă, de fapt, Legea și Profeții”',
   },
   {
     reference: 'Matei 19:26',
@@ -1303,7 +1322,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Pentru Dumnezeu toate sunt posibile',
     missing: 'posibile',
     wrong: ['egale', 'scumpe', 'grele'],
-    learn: 'Ce nu putem noi, poate Iehova',
+    learn: 'Versetul spune și: „Pentru oameni lucrul acesta este imposibil”',
   },
   {
     reference: 'Luca 6:38',
@@ -1311,7 +1330,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Fiți darnici și vi se va da',
     missing: 'darnici',
     wrong: ['harnici', 'atenți', 'liniștiți'],
-    learn: 'Putem dărui și timp, nu doar lucruri',
+    learn: 'Versetul continuă: „Căci cu măsura cu care măsurați vi se va măsura înapoi”',
   },
   {
     reference: 'Luca 16:10',
@@ -1319,7 +1338,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Cine este fidel în lucruri mici este fidel și în lucruri mari',
     missing: 'mici',
     wrong: ['multe', 'noi', 'vechi'],
-    learn: 'Încrederea se câștigă din lucruri mărunte',
+    learn:
+      'Versetul continuă: „și cine este nedrept în lucruri mici este nedrept și în lucruri mari”',
   },
   {
     reference: 'Ioan 14:1',
@@ -1327,7 +1347,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Să nu vi se tulbure inima',
     missing: 'inima',
     wrong: ['apa', 'somnul', 'ziua'],
-    learn: 'Isus i-a liniștit pe apostoli în ultima seară cu ei',
+    learn: 'Versetul continuă: „Manifestați credință în Dumnezeu, manifestați credință și în mine”',
   },
   {
     reference: 'Ioan 14:27',
@@ -1335,7 +1355,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Vă las pacea; vă dau pacea mea',
     missing: 'las',
     wrong: ['cer', 'vând', 'arăt'],
-    learn: 'Isus le-a lăsat discipolilor un cadou pe care nu-l dă lumea',
+    learn: 'Versetul continuă: „Nu v-o dau cum o dă lumea”',
   },
   {
     reference: 'Ioan 15:13',
@@ -1343,7 +1363,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Nimeni nu are iubire mai mare decât cel care își dă viața pentru prietenii săi',
     missing: 'prietenii',
     wrong: ['vecinii', 'robii', 'părinții'],
-    learn: 'Exact asta a făcut Isus pentru noi',
+    learn: 'Versetul 14 spune: „Voi sunteți prietenii mei dacă faceți ce vă poruncesc”',
   },
   {
     reference: 'Faptele 20:35',
@@ -1351,7 +1371,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Este mai multă fericire în a da decât în a primi',
     missing: 'fericire',
     wrong: ['muncă', 'grijă', 'răbdare'],
-    learn: 'Gândește-te la cineva căruia îi poți face azi o bucurie',
+    learn: 'Versetul spune și: „trebuie să-i ajutați pe cei slabi”',
   },
   {
     reference: 'Romani 1:16',
@@ -1359,7 +1379,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Căci nu îmi este rușine cu vestea bună',
     missing: 'rușine',
     wrong: ['teamă', 'greu', 'dor'],
-    learn: 'Când avem emoții în predicare, ne ajută cuvintele lui Pavel',
+    learn: 'Versetul continuă: „ea este puterea lui Dumnezeu pentru salvarea oricui are credință”',
   },
   {
     reference: 'Romani 8:31',
@@ -1367,7 +1387,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Dacă Dumnezeu este cu noi, cine va fi împotriva noastră?',
     missing: 'cu noi',
     wrong: ['departe', 'supărat', 'în cer'],
-    learn: 'Pavel trecuse prin multe necazuri când a scris asta',
+    learn:
+      'Versetul 32 spune: „Întrucât el nu l-a cruțat nici chiar pe Fiul său, ci l-a dat pentru noi toți”',
   },
   {
     reference: 'Romani 12:11',
@@ -1375,7 +1396,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Fiți harnici, nu leneși',
     missing: 'harnici',
     wrong: ['grăbiți', 'veseli', 'bogați'],
-    learn: 'Și munca făcută bine vorbește despre credința noastră',
+    learn: 'Versetul continuă: „Fiți înflăcărați de spirit. Slujiți-i lui Iehova ca sclavi”',
   },
   {
     reference: '1 Corinteni 10:13',
@@ -1383,7 +1404,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Dumnezeu însă este fidel și nu va lăsa să fiți ispitiți peste ceea ce puteți îndura',
     missing: 'îndura',
     wrong: ['câștiga', 'cumpăra', 'învăța'],
-    learn: 'El pregătește și calea de ieșire',
+    learn:
+      'Versetul continuă: „ci, când va veni ispita, el va pregăti și calea de ieșire, ca s-o puteți suporta”',
   },
   {
     reference: '1 Corinteni 13:4',
@@ -1391,7 +1413,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Iubirea este răbdătoare și bună',
     missing: 'răbdătoare',
     wrong: ['grăbită', 'scumpă', 'tăcută'],
-    learn: 'Începe chiar cu cei de acasă',
+    learn: 'Versetul continuă: „Iubirea nu este invidioasă, nu se laudă, nu se îngâmfă”',
   },
   {
     reference: '1 Corinteni 16:14',
@@ -1399,7 +1421,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Faceți totul cu iubire!',
     missing: 'iubire',
     wrong: ['grabă', 'teamă', 'noroc'],
-    learn: 'Încearcă azi, chiar și la lucrurile mici',
+    learn: 'Versetul 13 spune: „Stați treji, rămâneți neclintiți în credință”',
   },
   {
     reference: '2 Corinteni 9:7',
@@ -1407,7 +1429,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Dumnezeu îl iubește pe cel ce dă cu bucurie',
     missing: 'bucurie',
     wrong: ['părere de rău', 'ezitare', 'grabă'],
-    learn: 'Nu contează cât dăm, ci cu ce inimă',
+    learn:
+      'Versetul spune și: „Fiecare să facă așa cum a hotărât în inima lui, nu cu părere de rău sau din constrângere”',
   },
   {
     reference: 'Galateni 6:2',
@@ -1415,7 +1438,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Continuați să vă purtați poverile unii altora',
     missing: 'poverile',
     wrong: ['hainele', 'numele', 'cărțile'],
-    learn: 'Uneori, o vizită scurtă ușurează mult',
+    learn: 'Versetul continuă: „iar astfel veți împlini legea lui Cristos”',
   },
   {
     reference: 'Efeseni 4:32',
@@ -1423,7 +1446,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Fiți buni unii cu alții, plini de o tandră compasiune',
     missing: 'buni',
     wrong: ['aspri', 'grăbiți', 'egali'],
-    learn: 'Așa ne ajută și pe noi Iehova',
+    learn: 'Versetul continuă: „iertându-vă cu mărinimie unii pe alții”',
   },
   {
     reference: 'Filipeni 2:3',
@@ -1431,7 +1454,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Cu umilință, considerați că ceilalți vă sunt superiori',
     missing: 'superiori',
     wrong: ['datori', 'străini', 'supuși'],
-    learn: 'Fiecare om știe ceva ce noi nu știm',
+    learn: 'Versetul spune și: „Nu faceți nimic din spirit de ceartă sau din înfumurare”',
   },
   {
     reference: 'Filipeni 2:4',
@@ -1439,7 +1462,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Fiți preocupați nu doar de propriile interese, ci și de interesele altora',
     missing: 'altora',
     wrong: ['voastre', 'banilor', 'regilor'],
-    learn: 'O întrebare bună: „Cu ce te pot ajuta?”',
+    learn: 'Versetul 3 spune: „cu umilință, considerați că ceilalți vă sunt superiori”',
   },
   {
     reference: '1 Tesaloniceni 5:14',
@@ -1447,7 +1470,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Să le vorbiți consolator celor deprimați',
     missing: 'consolator',
     wrong: ['repede', 'aspru', 'tare'],
-    learn: 'Nu trebuie să avem toate răspunsurile, ci să fim acolo',
+    learn: 'Versetul continuă: „să-i sprijiniți pe cei slabi și să fiți răbdători față de toți”',
   },
   {
     reference: '1 Tesaloniceni 5:18',
@@ -1455,7 +1478,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Aduceți mulțumiri pentru orice lucru!',
     missing: 'mulțumiri',
     wrong: ['jertfe', 'flori', 'dovezi'],
-    learn: 'Gândește-te la trei lucruri bune de azi',
+    learn: 'Versetul continuă: „Aceasta este voința lui Dumnezeu cu privire la voi”',
   },
   {
     reference: '2 Timotei 1:7',
@@ -1463,7 +1486,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Dumnezeu nu ne-a dat un spirit de lașitate',
     missing: 'lașitate',
     wrong: ['iubire', 'putere', 'curaj'],
-    learn: 'El ne dă putere, iubire și judecată sănătoasă',
+    learn: 'Versetul continuă: „ci de putere, de iubire și de judecată sănătoasă”',
   },
   {
     reference: 'Evrei 6:10',
@@ -1471,7 +1494,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Dumnezeu nu este nedrept ca să uite lucrarea voastră',
     missing: 'uite',
     wrong: ['vadă', 'ceară', 'strice'],
-    learn: 'Iehova vede și ce nu observă nimeni altcineva',
+    learn: 'Versetul continuă: „și iubirea pe care ați arătat-o pentru numele său”',
   },
   {
     reference: 'Evrei 13:6',
@@ -1479,7 +1502,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Iehova este ajutorul meu; nu mă voi teme',
     missing: 'ajutorul',
     wrong: ['oaspetele', 'slujitorul', 'fratele'],
-    learn: 'Putem spune asta cu curaj',
+    learn: 'Versetul continuă: „Ce poate să-mi facă omul?”',
   },
   {
     reference: 'Evrei 13:16',
@@ -1487,7 +1510,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Nu uitați să faceți binele și să împărțiți cu alții ce aveți',
     missing: 'împărțiți',
     wrong: ['vindeți', 'numărați', 'schimbați'],
-    learn: 'Lui Dumnezeu îi plac astfel de jertfe',
+    learn: 'Versetul continuă: „căci lui Dumnezeu îi plac astfel de jertfe”',
   },
   {
     reference: 'Iacov 1:5',
@@ -1495,7 +1518,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Dacă vreunuia dintre voi îi lipsește înțelepciunea, să i-o ceară neîncetat lui Dumnezeu',
     missing: 'înțelepciunea',
     wrong: ['mâncarea', 'averea', 'somnul'],
-    learn: 'El dă cu generozitate și nu ne reproșează nimic',
+    learn:
+      'Versetul continuă: „căci el le dă tuturor cu generozitate și fără să reproșeze, și ea îi va fi dată”',
   },
   {
     reference: 'Iacov 1:17',
@@ -1503,7 +1527,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Orice dar bun și orice cadou perfect vin de sus',
     missing: 'de sus',
     wrong: ['de la regi', 'din piață', 'de la mare'],
-    learn: 'Merită să-i mulțumim lui Iehova pentru ele',
+    learn: 'Versetul continuă: „coborând de la Tatăl luminilor cerești”',
   },
   {
     reference: '1 Petru 4:8',
@@ -1511,7 +1535,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Iubirea acoperă o mulțime de păcate',
     missing: 'acoperă',
     wrong: ['numără', 'povestește', 'adună'],
-    learn: 'Cine iubește trece cu vederea greșelile mici',
+    learn:
+      'Versetul spune și: „Mai presus de toate, să aveți o iubire profundă unii față de alții”',
   },
   {
     reference: '1 Petru 4:9',
@@ -1519,7 +1544,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Fiți ospitalieri unii cu alții, fără să vă plângeți',
     missing: 'ospitalieri',
     wrong: ['sinceri', 'atenți', 'grăbiți'],
-    learn: 'Un ceai simplu este de ajuns',
+    learn:
+      'Versetul 10 spune: „În măsura în care fiecare a primit un dar, folosiți-l, slujindu-vă unii altora”',
   },
   {
     reference: '1 Petru 5:7',
@@ -1527,7 +1553,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Aruncați-vă toate îngrijorările asupra lui, pentru că el se interesează de voi',
     missing: 'îngrijorările',
     wrong: ['hainele', 'plasele', 'pietrele'],
-    learn: 'Nicio grijă nu este prea mică pentru Iehova',
+    learn:
+      'Versetul 6 spune: „umiliți-vă sub mâna puternică a lui Dumnezeu, pentru ca el să vă înalțe la timpul potrivit”',
   },
   {
     reference: '1 Ioan 3:18',
@@ -1535,7 +1562,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Noi nu trebuie să iubim doar cu vorba sau cu gura, ci și cu fapta și cu adevărul!',
     missing: 'fapta',
     wrong: ['privirea', 'gândul', 'banii'],
-    learn: 'Un ajutor la timp spune mai mult decât multe cuvinte',
+    learn: 'Ioan vorbea despre cel care își vede fratele în nevoie, dar nu-l ajută (1 Ioan 3:17)',
   },
   {
     reference: '1 Ioan 5:3',
@@ -1543,7 +1570,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Poruncile sale nu sunt grele',
     missing: 'grele',
     wrong: ['multe', 'noi', 'scrise'],
-    learn: 'Iehova știe cât putem duce',
+    learn:
+      'Versetul spune și: „Căci iată ce înseamnă iubirea pentru Dumnezeu: să respectăm poruncile sale”',
   },
   {
     reference: '1 Ioan 5:14',
@@ -1551,6 +1579,6 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Indiferent ce am cere în armonie cu voința sa, El ne ascultă',
     missing: 'ascultă',
     wrong: ['întreabă', 'plătește', 'ceartă'],
-    learn: 'De aceea ne putem ruga cu încredere',
+    learn: 'Dacă știm că ne ascultă, știm și că vom primi ce i-am cerut (1 Ioan 5:15)',
   },
 ];
