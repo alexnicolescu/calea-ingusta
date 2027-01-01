@@ -58,6 +58,7 @@ export const RULES_SLIDES: RulesSlide[] = [
       ['Întrebări:', 'dacă știi, câștigi puncte. Dacă nu, nu pierzi nimic.'],
       ['Încercări:', 'cu cât ai mai multe puncte, cu atât reziști mai ușor.'],
       ['Din viața ta:', 'bucurii, greutăți și alegeri.'],
+      ['Textul zilei:', 'ține-l minte, pentru că te întrebăm mai târziu din el.'],
       [
         'Un studiu biblic:',
         'la Predicare, fiecare răspuns corect duce pe cineva cu un pas mai aproape de botez.',

@@ -1,3 +1,4 @@
+import { DAILY_TEXTS } from '../content/daily-texts';
 import { loadQuestions } from '../content/questions/load-questions';
 import { MAX_PLAYERS } from '../content/game-lengths';
 import { QUIET_ROUND } from '../content/round-events';
@@ -81,7 +82,7 @@ describe('whole games with the real questions', () => {
 
   beforeAll(async () => {
     questions = await loadQuestions();
-    bank = new QuestionBank(questions);
+    bank = new QuestionBank(questions, DAILY_TEXTS);
   });
 
   it('has enough questions for every category and level', () => {

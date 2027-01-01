@@ -1,5 +1,6 @@
 import { QUIET_ROUND, ROUND_EVENTS, RoundEvent } from '../content/round-events';
 import { NoticeContent } from '../model/notice';
+import { askAboutDailyText, showDailyText } from './daily-text';
 import { applyEffects } from './effects';
 import { ageStudy } from './bible-study';
 import { GameContext } from './game-context';
@@ -25,7 +26,9 @@ export function startRound(game: GameContext): void {
     const summary = applyEffects(game, player, event.effects);
     if (summary) game.notify(player, { tone: 'good', title: event.name, text: summary });
   }
+  showDailyText(game);
   startTurn(game);
+  askAboutDailyText(game);
 }
 
 /** Only a quiet round may come twice in a row. */

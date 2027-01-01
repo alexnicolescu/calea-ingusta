@@ -78,13 +78,17 @@ export function questionOfStudent(game: GameContext, studentId: string): StepOf<
 export function askEverybody(game: GameContext): void {
   const category = pick(game.random, CATEGORIES);
   const question = drawQuestion(game, { category, level: 'easy', without: NOT_FOR_EVERYBODY });
-  game.doFirst({
+  game.doFirst(groupQuestionAbout(game, question));
+}
+
+export function groupQuestionAbout(game: GameContext, question: Question): StepOf<'groupQuestion'> {
+  return {
     kind: 'groupQuestion',
     questionId: question.id,
     view: viewOf(question, game.random),
     seconds: secondsForQuestion(game, question),
     answers: {},
-  });
+  };
 }
 
 export function lessonOf(questions: QuestionBank, questionId: string): Lesson {
@@ -156,7 +160,10 @@ function secondsForQuestion({ values }: GameContext, { format, level }: Question
 
 export function rememberMissed(game: GameContext, player: Player, questionId: string): void {
   if (!player.missedQuestionIds.includes(questionId)) player.missedQuestionIds.push(questionId);
-  game.state.retries.push({ questionId, missedBy: player.id });
+  // A daily text makes sense only for those who have seen it shortly before.
+  if (!game.questions.isDailyText(questionId)) {
+    game.state.retries.push({ questionId, missedBy: player.id });
+  }
 }
 
 export function forgetMissed(game: GameContext, player: Player, questionId: string): void {

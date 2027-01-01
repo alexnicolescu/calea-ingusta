@@ -1,5 +1,6 @@
 import { DestroyRef, inject, Injectable } from '@angular/core';
 import { Subscription } from 'rxjs';
+import { DAILY_TEXTS } from '../domain/content/daily-texts';
 import { DEFAULT_DIFFICULTY } from '../domain/content/difficulties';
 import { boardSizeFor, suggestedBoardSize } from '../domain/content/squares';
 import { loadQuestions } from '../domain/content/questions/load-questions';
@@ -150,7 +151,7 @@ export class GameHost {
 
   private async loadEngine(): Promise<void> {
     if (this.engine) return;
-    this.questions = new QuestionBank(await loadQuestions());
+    this.questions = new QuestionBank(await loadQuestions(), DAILY_TEXTS);
     this.engine = new GameEngine(this.questions);
     this.botPlayer = new BotPlayer(this.questions);
   }

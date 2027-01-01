@@ -75,6 +75,8 @@ export interface GameState {
   usedQuestionIds: string[];
   /** From earlier games; they come back only when nothing else is left. */
   askedBeforeIds?: string[];
+  /** The text that will be asked about. */
+  dailyTextId?: string;
   /** Questions that somebody finds wrong. */
   reportedQuestionIds: string[];
   /** Missed questions, which come back later for somebody else. */

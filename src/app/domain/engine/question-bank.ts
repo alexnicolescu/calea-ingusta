@@ -1,3 +1,4 @@
+import { DailyText, dailyTextId, questionAbout } from '../content/daily-texts';
 import { Question, QuestionCategory, QuestionLevel } from '../model/question';
 
 export interface QuestionFilter {
@@ -14,8 +15,12 @@ const VERSE = /\d+:\d+/;
 export class QuestionBank {
   private readonly byId: Map<string, Question>;
 
-  constructor(questions: Question[]) {
-    this.byId = new Map(questions.map((question) => [question.id, question]));
+  constructor(
+    private readonly questions: Question[],
+    readonly dailyTexts: DailyText[] = [],
+  ) {
+    const all = [...questions, ...dailyTexts.map(questionAbout)];
+    this.byId = new Map(all.map((question) => [question.id, question]));
   }
 
   get(id: string): Question {
@@ -24,8 +29,12 @@ export class QuestionBank {
     return question;
   }
 
+  isDailyText(id: string): boolean {
+    return this.dailyTexts.some((text) => dailyTextId(text) === id);
+  }
+
   find({ category, level, without = [], isAnsweredByVerse }: QuestionFilter): Question[] {
-    return [...this.byId.values()].filter(
+    return this.questions.filter(
       (question) =>
         question.category === category &&
         question.level === level &&

@@ -9,10 +9,9 @@ import { Die } from '../shared/die';
 import { LessonView } from '../shared/lesson-view';
 import { QuestionForm } from './question-form';
 
-const DOING: Record<StepKind, string> = {
+const DOING: Record<Exclude<StepKind, 'groupQuestion'>, string> = {
   roll: 'este la rând',
   question: 'răspunde la o întrebare',
-  groupQuestion: 'a adus o întrebare pentru toți',
   trial: 'trece printr-o încercare',
   choice: 'are de ales',
   pickPlayer: 'se gândește la cineva',
@@ -31,11 +30,15 @@ const DOING: Record<StepKind, string> = {
         <app-die [side]="side" />
       }
       <p>
-        <strong>{{ activeName() }}</strong>
-        @if (partnerName(); as partner) {
-          și <strong>{{ partner }}</strong> răspund împreună
+        @if (doing(); as doing) {
+          <strong>{{ activeName() }}</strong>
+          @if (partnerName(); as partner) {
+            și <strong>{{ partner }}</strong> răspund împreună
+          } @else {
+            {{ student() ? 'vorbește despre Biblie cu ' + student() : doing }}
+          }
         } @else {
-          {{ student() ? 'vorbește despre Biblie cu ' + student() : doing() }}
+          Întrebare pentru toți
         }
       </p>
     </div>
@@ -102,7 +105,10 @@ export class TurnCaption {
     };
   });
 
-  protected readonly doing = computed(() => DOING[this.game().step.kind]);
+  protected readonly doing = computed(() => {
+    const { kind } = this.game().step;
+    return kind === 'groupQuestion' ? null : DOING[kind];
+  });
   protected readonly student = computed(() => this.game().step.student);
   protected readonly activeName = computed(
     () => this.game().players.find(({ id }) => id === this.game().activeId)?.name ?? '',

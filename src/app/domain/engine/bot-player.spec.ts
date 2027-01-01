@@ -1,3 +1,4 @@
+import { DAILY_TEXTS } from '../content/daily-texts';
 import { loadQuestions } from '../content/questions/load-questions';
 import { GameState } from '../model/game-state';
 import { activePlayer, newGame, SAMPLE_BANK, seededRandom } from '../testing/game-fixtures';
@@ -48,7 +49,7 @@ describe('BotPlayer', () => {
   });
 
   it('plays whole games by the rules, without ever running out of time', async () => {
-    const bank = new QuestionBank(await loadQuestions());
+    const bank = new QuestionBank(await loadQuestions(), DAILY_TEXTS);
     for (let seed = 1; seed <= 12; seed++) {
       const random = seededRandom(seed);
       const state = playWithBotsOnly(new GameEngine(bank, random), new BotPlayer(bank, random));
