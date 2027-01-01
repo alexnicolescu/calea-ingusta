@@ -112,8 +112,8 @@ export class Board {
   protected readonly landWidth = computed(() => fittedWidth(this.layout(), this.window()));
   private readonly nearScale = computed(() => nearestScale(this.layout(), this.window()));
   protected readonly canZoom = computed(() => this.nearScale() > 1);
-  /** The player wants to see the whole board. */
-  protected readonly isWhole = signal(false);
+  /** The board is seen whole, until the player asks to come near the pawn on turn. */
+  protected readonly isWhole = signal(true);
 
   /** Follows the pawn on turn. */
   protected readonly camera = computed(() => {
