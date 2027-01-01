@@ -73,6 +73,8 @@ export interface GameState {
   /** Steps that still follow in the current turn. */
   queue: Step[];
   usedQuestionIds: string[];
+  /** From earlier games; they come back only when nothing else is left. */
+  askedBeforeIds?: string[];
   /** Questions that somebody finds wrong. */
   reportedQuestionIds: string[];
   /** Missed questions, which come back later for somebody else. */
@@ -89,4 +91,5 @@ export interface NewGame {
   hostId: string;
   setup: GameSetup;
   players: PlayerIdentity[];
+  askedBeforeIds?: string[];
 }

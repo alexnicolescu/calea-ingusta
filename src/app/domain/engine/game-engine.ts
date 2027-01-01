@@ -21,7 +21,7 @@ export class GameEngine {
     private readonly random: Random = systemRandom,
   ) {}
 
-  create({ hostId, setup, players }: NewGame): GameState {
+  create({ hostId, setup, players, askedBeforeIds = [] }: NewGame): GameState {
     const road = createRoad(setup.boardSize, this.random);
     const board = createBoard(road, this.random);
     const [min, max] = roundRange(setup.length, players.length);
@@ -45,6 +45,7 @@ export class GameEngine {
       stepId: 0,
       queue: [],
       usedQuestionIds: [],
+      askedBeforeIds,
       reportedQuestionIds: [],
       retries: [],
       closedQuestion: null,

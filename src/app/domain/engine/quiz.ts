@@ -182,12 +182,18 @@ function rewardFor(
 function drawQuestion(game: GameContext, filter: QuestionFilter, playerId?: string): Question {
   const retried = playerId ? takeRetry(game, filter, playerId) : undefined;
   if (retried) return retried;
-  const all = game.questions.find(filter);
-  const used = new Set(game.state.usedQuestionIds);
-  const fresh = all.filter((question) => !used.has(question.id));
-  const question = pickOfAnyFormat(game, fresh.length > 0 ? fresh : all);
+  const question = pickOfAnyFormat(game, freshest(game, game.questions.find(filter)));
   game.state.usedQuestionIds.push(question.id);
   return question;
+}
+
+/** New to these players if possible, otherwise at least new in this game. */
+function freshest({ state }: GameContext, questions: Question[]): Question[] {
+  const used = new Set(state.usedQuestionIds);
+  const askedBefore = new Set(state.askedBeforeIds);
+  const unused = questions.filter(({ id }) => !used.has(id));
+  const neverAsked = unused.filter(({ id }) => !askedBefore.has(id));
+  return [neverAsked, unused, questions].find(({ length }) => length > 0) ?? [];
 }
 
 function pickOfAnyFormat({ random }: GameContext, questions: Question[]): Question {

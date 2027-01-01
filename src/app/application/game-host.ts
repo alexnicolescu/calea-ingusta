@@ -19,6 +19,10 @@ import { readStored, removeStored, writeStored } from './stored-signal';
 const GRACE_SECONDS = 6;
 const SECONDS_UNTIL_SKIPPED = 60;
 
+const ASKED_KEY = 'asked-questions';
+/** Those of many games; older ones may come back. */
+const MOST_REMEMBERED = 800;
+
 /** Bots wait, so that people can see the pawn walk and read the question. */
 const BOT_SECONDS = 3;
 const BOT_SECONDS_FOR_STEP: Partial<Record<StepKind, number>> = {
@@ -86,7 +90,8 @@ export class GameHost {
     const boardSize = boardSizeFor(roomSetup.boardSize, players.length);
     const setup = { ...roomSetup, boardSize };
     await this.clearGameOf(players);
-    await this.run(this.engine.create({ hostId: this.hostId, setup, players }));
+    const askedBeforeIds = readStored<string[]>(ASKED_KEY) ?? [];
+    await this.run(this.engine.create({ hostId: this.hostId, setup, players, askedBeforeIds }));
   }
 
   pause(): void {
@@ -204,6 +209,7 @@ export class GameHost {
 
   private accept(state: GameState): void {
     if (state.stepId !== this.state?.stepId) this.stepStart = Date.now();
+    if (state.usedQuestionIds.length !== this.state?.usedQuestionIds.length) rememberAsked(state);
     this.state = state;
     writeStored(this.storageKey, state);
     this.publish(state);
@@ -236,6 +242,13 @@ export class GameHost {
   private get storageKey(): string {
     return `host/${this.code}`;
   }
+}
+
+/** On this device, so that the next games bring other questions. */
+function rememberAsked({ askedBeforeIds = [], usedQuestionIds }: GameState): void {
+  const used = new Set(usedQuestionIds);
+  const earlier = askedBeforeIds.filter((id) => !used.has(id));
+  writeStored(ASKED_KEY, [...earlier, ...used].slice(-MOST_REMEMBERED));
 }
 
 function peopleOf(state: GameState): Player[] {

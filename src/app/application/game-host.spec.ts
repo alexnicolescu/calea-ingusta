@@ -113,6 +113,27 @@ describe('GameHost', () => {
     expect((await game()).lastMove).toBeNull();
   });
 
+  it('remembers on this phone what was asked, so that the next game asks something else', async () => {
+    const asked = () => JSON.parse(localStorage.getItem('calea-ingusta/asked-questions') ?? '[]');
+    const saved = () => JSON.parse(localStorage.getItem(`calea-ingusta/host/${CODE}`)!);
+    const host = await startGame();
+    const game = {
+      ...saved(),
+      askedBeforeIds: ['old', 'again'],
+      usedQuestionIds: ['again', 'new'],
+    };
+    localStorage.setItem(`calea-ingusta/host/${CODE}`, JSON.stringify(game));
+    usePhone();
+    const reopened = TestBed.inject(GameHost);
+    await reopened.open(CODE, HOST_ID);
+    expect(asked()).toEqual(['old', 'again', 'new']);
+
+    await reopened.playAgain();
+    await reopened.start(DEFAULT_SETUP, PLAYERS);
+    expect(saved().askedBeforeIds).toEqual(['old', 'again', 'new']);
+    host.finish();
+  });
+
   it('keeps the time that was left while the game is paused', async () => {
     vi.useFakeTimers();
     try {

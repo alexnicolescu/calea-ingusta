@@ -1,9 +1,10 @@
 import { DEFAULT_DIFFICULTY, DIFFICULTIES } from '../content/difficulties';
 import { Difficulty } from '../model/game-state';
-import { QuestionCategory } from '../model/question';
-import { alwaysRolling, newGame, SAMPLE_BANK } from '../testing/game-fixtures';
+import { QuestionCategory, QuestionLevel } from '../model/question';
+import { alwaysRolling, newGame, SAMPLE_BANK, SAMPLE_QUESTIONS } from '../testing/game-fixtures';
 import { GameContext } from './game-context';
 import { GameEngine } from './game-engine';
+import { QuestionBank } from './question-bank';
 import { askQuestion } from './quiz';
 
 const CATEGORIES: QuestionCategory[] = [
@@ -14,6 +15,7 @@ const CATEGORIES: QuestionCategory[] = [
   'meeting',
   'preaching',
 ];
+const LEVELS: QuestionLevel[] = ['easy', 'medium', 'hard'];
 const PLACES = [1, 2, 3, 4, 5, 6];
 
 /** The longest short game of three players has 14 rounds. */
@@ -46,5 +48,39 @@ describe('the difficulty of a game', () => {
       );
       expect(asked).toEqual(DIFFICULTIES[name].stages);
     });
+  });
+});
+
+describe('the choice of a question', () => {
+  const [sample] = SAMPLE_QUESTIONS;
+  const names = ['first', 'second', 'third'];
+  /** The same names in each level, because the level is left to chance. */
+  const idsOf = (name: string) => LEVELS.map((level) => `${level} ${name}`);
+  const bank = new QuestionBank(
+    LEVELS.flatMap((level) => names.map((name) => ({ ...sample, level, id: `${level} ${name}` }))),
+  );
+
+  function askedName(before: string[], now: string[], place: number) {
+    const random = alwaysRolling(place);
+    const state = newGame(new GameEngine(bank, random));
+    state.askedBeforeIds = before.flatMap(idsOf);
+    state.usedQuestionIds = now.flatMap(idsOf);
+    askQuestion(new GameContext(state, random, bank), state.players[0], sample.category);
+    const [step] = state.queue;
+    return step.kind === 'question' ? step.questionId.split(' ')[1] : null;
+  }
+
+  it.each([
+    ['one that was never asked', ['first'], ['second'], ['third']],
+    [
+      'one from an earlier game, when none is new',
+      ['first', 'second'],
+      ['third'],
+      ['first', 'second'],
+    ],
+    ['any, when all came up in this game', [], names, names],
+  ])('prefers %s', (_, before, now, expected) => {
+    const asked = PLACES.map((place) => askedName(before, now, place));
+    expect(new Set(asked)).toEqual(new Set(expected));
   });
 });
