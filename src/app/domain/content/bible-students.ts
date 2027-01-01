@@ -709,4 +709,393 @@ export const BIBLE_STUDENTS: BibleStudent[] = [
       },
     ],
   },
+  {
+    id: 'ovidiu',
+    name: 'Ovidiu',
+    sex: 'brother',
+    steps: [
+      {
+        questionId: 'preaching-easy-15',
+        stage: 'Studiază',
+        text: 'Ovidiu, taximetrist, are mereu o întrebare nouă. Studiați în mașină, între două curse.',
+      },
+      {
+        questionId: 'preaching-easy-74',
+        stage: 'Reia studiul',
+        text: 'Ovidiu n-a mai răspuns două luni. I-ai trimis un mesaj prietenos și v-ați văzut din nou.',
+      },
+      {
+        questionId: 'preaching-easy-17',
+        stage: 'Vine la întruniri',
+        text: 'Ovidiu închide aplicația de taxi în serile cu întruniri.',
+      },
+      {
+        questionId: 'preaching-easy-22',
+        stage: 'Predică',
+        text: 'Ovidiu a devenit vestitor nebotezat. Ține o Biblie lângă scaun, pentru cine întreabă.',
+      },
+      {
+        questionId: 'preaching-easy-49',
+        stage: 'Botez',
+        text: 'Ovidiu s-a botezat. Bine că n-ai renunțat la el atunci când nu răspundea.',
+      },
+    ],
+  },
+  {
+    id: 'cornel',
+    name: 'Cornel',
+    sex: 'brother',
+    steps: [
+      {
+        questionId: 'preaching-easy-12',
+        stage: 'Studiază',
+        text: 'Cornel, bucătar, credea că toate religiile sunt la fel. Ați început să comparați ce spune Biblia.',
+      },
+      {
+        questionId: 'preaching-easy-68',
+        stage: 'Lasă sărbătorile',
+        text: 'Rudele s-au supărat când Cornel a renunțat la sărbătorile fără bază biblică. El i-a invitat la masă în altă zi.',
+      },
+      {
+        questionId: 'preaching-easy-73',
+        stage: 'Vine la întruniri',
+        text: 'Cornel vine la întruniri, iar după aceea toți îi cer rețete.',
+      },
+      {
+        questionId: 'preaching-easy-32',
+        stage: 'Predică',
+        text: 'Cornel a gătit pentru voluntari după o inundație. Acum este vestitor nebotezat.',
+      },
+      {
+        questionId: 'preaching-easy-122',
+        stage: 'Botez',
+        text: 'Cornel s-a botezat, iar două dintre rudele supărate au venit să-l vadă.',
+      },
+    ],
+  },
+  {
+    id: 'stefan',
+    name: 'Ștefan',
+    sex: 'brother',
+    steps: [
+      {
+        questionId: 'preaching-easy-59',
+        stage: 'Studiază',
+        text: 'Ștefan, de 19 ani, joacă pe calculator până noaptea târziu. A acceptat să studiați câte puțin.',
+      },
+      {
+        questionId: 'preaching-easy-17',
+        stage: 'Își face timp',
+        text: 'Ștefan a șters două jocuri și doarme, în sfârșit, noaptea.',
+      },
+      {
+        questionId: 'preaching-easy-111',
+        stage: 'Vine la întruniri',
+        text: 'La întrunire, Ștefan a cunoscut alți tineri. Duminică merg împreună pe munte.',
+      },
+      {
+        questionId: 'preaching-easy-11',
+        stage: 'Predică',
+        text: 'Ștefan a devenit vestitor nebotezat și i-a vorbit despre Biblie unui coleg de joc.',
+      },
+      {
+        questionId: 'preaching-easy-85',
+        stage: 'Botez',
+        text: 'Ștefan s-a botezat. Mama lui spune că are alt băiat.',
+      },
+    ],
+  },
+  {
+    id: 'vasile',
+    name: 'Vasile',
+    sex: 'brother',
+    steps: [
+      {
+        questionId: 'preaching-easy-55',
+        stage: 'Studiază',
+        text: 'Vasile, fermier, stă într-un sat îndepărtat. Studiați la telefon, seara, după ce hrănește animalele.',
+      },
+      {
+        questionId: 'preaching-easy-7',
+        stage: 'Ascultă întrunirile',
+        text: 'Vasile ascultă întrunirile la telefon, pentru că sala este la 40 de kilometri.',
+      },
+      {
+        questionId: 'preaching-easy-88',
+        stage: 'Vine la întruniri',
+        text: 'Vasile a venit prima dată la sală cu o ladă de mere pentru toți.',
+      },
+      {
+        questionId: 'preaching-easy-10',
+        stage: 'Predică',
+        text: 'Vasile a devenit vestitor nebotezat. În satul lui nu mai predicase nimeni de ani de zile.',
+      },
+      {
+        questionId: 'preaching-easy-121',
+        stage: 'Botez',
+        text: 'Vasile s-a botezat, iar jumătate din sat a vrut să știe ce s-a întâmplat.',
+      },
+    ],
+  },
+  {
+    id: 'mircea',
+    name: 'Mircea',
+    sex: 'brother',
+    steps: [
+      {
+        questionId: 'preaching-easy-18',
+        stage: 'Scrie o scrisoare',
+        text: 'Mircea era închis când a cerut o Biblie. V-ați scris luni la rând.',
+      },
+      {
+        questionId: 'preaching-easy-28',
+        stage: 'Studiază',
+        text: 'Mircea s-a căit sincer de ce a făcut. Acum studiați față în față, la vizite.',
+      },
+      {
+        questionId: 'preaching-easy-85',
+        stage: 'Se schimbă',
+        text: 'Gardienii au observat că Mircea nu se mai bate și îi liniștește pe alții.',
+      },
+      {
+        questionId: 'preaching-easy-42',
+        stage: 'Vine la întruniri',
+        text: 'Mircea a fost eliberat. În prima duminică era deja la ușa sălii.',
+      },
+      {
+        questionId: 'preaching-easy-93',
+        stage: 'Predică',
+        text: 'Mircea a devenit vestitor nebotezat și le spune altora că se pot schimba.',
+      },
+      {
+        questionId: 'preaching-easy-70',
+        stage: 'Botez',
+        text: 'Mircea s-a botezat. A durat ani, dar a meritat fiecare scrisoare.',
+      },
+    ],
+  },
+  {
+    id: 'adi',
+    name: 'Adi',
+    sex: 'brother',
+    steps: [
+      {
+        questionId: 'preaching-easy-112',
+        stage: 'Studiază',
+        text: 'Adi este surd. Ai învățat câteva semne și ai rugat un frate care știe limba semnelor să vă ajute.',
+      },
+      {
+        questionId: 'preaching-easy-94',
+        stage: 'Se roagă',
+        text: 'Adi a înțeles că Iehova îl ascultă și când se roagă prin semne.',
+      },
+      {
+        questionId: 'preaching-easy-27',
+        stage: 'Vine la întruniri',
+        text: 'Adi vine la congregația în limba semnelor. Acolo înțelege totul, pentru prima dată.',
+      },
+      {
+        questionId: 'preaching-easy-50',
+        stage: 'Predică',
+        text: 'Adi a devenit vestitor nebotezat și caută alți surzi prin tot orașul.',
+      },
+      {
+        questionId: 'preaching-easy-78',
+        stage: 'Botez',
+        text: 'Adi s-a botezat, iar toată sala l-a aplaudat cu mâinile ridicate.',
+      },
+    ],
+  },
+  {
+    id: 'georgeta',
+    name: 'Georgeta',
+    sex: 'sister',
+    steps: [
+      {
+        questionId: 'preaching-easy-6',
+        stage: 'Studiază',
+        text: 'Georgeta, contabilă, voia să fie mai multă pace acasă. Studiați cât soțul ei este la serviciu.',
+      },
+      {
+        questionId: 'preaching-easy-64',
+        stage: 'Are răbdare',
+        text: 'Soțul Georgetei s-a împotrivit. Ea a continuat să-i vorbească frumos și nu s-a certat cu el.',
+      },
+      {
+        questionId: 'preaching-easy-67',
+        stage: 'Vine la întruniri',
+        text: 'Într-o zi ploioasă, soțul Georgetei a dus-o chiar el cu mașina la întrunire.',
+      },
+      {
+        questionId: 'preaching-easy-113',
+        stage: 'Predică',
+        text: 'Georgeta a devenit vestitoare nebotezată. Soțul ei îi pregătește cina în serile acelea.',
+      },
+      {
+        questionId: 'preaching-easy-98',
+        stage: 'Botez',
+        text: 'Georgeta s-a botezat, iar soțul ei a venit cu flori.',
+      },
+    ],
+  },
+  {
+    id: 'alexandra',
+    name: 'Alexandra',
+    sex: 'sister',
+    steps: [
+      {
+        questionId: 'preaching-easy-45',
+        stage: 'Studiază',
+        text: 'Alexandra, avocată, avea agenda plină. Ați început cu un sfert de oră, la telefon.',
+      },
+      {
+        questionId: 'preaching-easy-90',
+        stage: 'Studiază mai des',
+        text: 'Alexandra a cerut ea însăși să studiați de două ori pe săptămână.',
+      },
+      {
+        questionId: 'preaching-easy-43',
+        stage: 'Vine la întruniri',
+        text: 'Alexandra a refuzat un client bogat, ca să nu lipsească mereu de la întruniri.',
+      },
+      {
+        questionId: 'preaching-easy-34',
+        stage: 'Predică',
+        text: 'Alexandra a devenit vestitoare nebotezată. Știe să pună întrebări bune.',
+      },
+      {
+        questionId: 'preaching-easy-122',
+        stage: 'Botez',
+        text: 'Alexandra s-a botezat. Spune că a fost cea mai bună hotărâre din viața ei.',
+      },
+    ],
+  },
+  {
+    id: 'rodica',
+    name: 'Rodica',
+    sex: 'sister',
+    steps: [
+      {
+        questionId: 'preaching-easy-53',
+        stage: 'Studiază',
+        text: 'Rodica, învățătoare, își corectează singură răspunsurile și vrea să fie totul perfect.',
+      },
+      {
+        questionId: 'preaching-easy-100',
+        stage: 'Vine la întruniri',
+        text: 'Rodica venea la întruniri, dar stătea mereu lângă ușă, gata să plece.',
+      },
+      {
+        questionId: 'preaching-easy-11',
+        stage: 'Dă un comentariu',
+        text: 'Rodica a ridicat mâna cu inima cât un purice. Acum abia așteaptă să răspundă din nou.',
+      },
+      {
+        questionId: 'preaching-easy-57',
+        stage: 'Predică',
+        text: 'Rodica a devenit vestitoare nebotezată și a înțeles că nu trebuie să fie perfectă.',
+      },
+      {
+        questionId: 'preaching-easy-20',
+        stage: 'Botez',
+        text: 'Rodica s-a botezat, fără să-și mai facă griji că greșește ceva.',
+      },
+    ],
+  },
+  {
+    id: 'ileana',
+    name: 'Ileana',
+    sex: 'sister',
+    steps: [
+      {
+        questionId: 'preaching-easy-21',
+        stage: 'Studiază',
+        text: 'Ileana, de 86 de ani, locuiește într-un cămin. Îi citești cu voce tare, pentru că vede greu.',
+      },
+      {
+        questionId: 'preaching-easy-115',
+        stage: 'Ascultă întrunirile',
+        text: 'Ileana ascultă întrunirile la telefon, împreună cu colega ei de cameră.',
+      },
+      {
+        questionId: 'preaching-easy-37',
+        stage: 'Predică',
+        text: 'Ileana le vorbește despre Regat tuturor de la cămin, chiar și bucătăreselor.',
+      },
+      {
+        questionId: 'preaching-easy-124',
+        stage: 'Botez',
+        text: 'Ileana s-a botezat în cada de la cămin, ajutată de două surori. Strălucea de bucurie.',
+      },
+    ],
+  },
+  {
+    id: 'bianca',
+    name: 'Bianca',
+    sex: 'sister',
+    steps: [
+      {
+        questionId: 'preaching-easy-77',
+        stage: 'Studiază',
+        text: 'Bianca, vânzătoare de flori, și-a pierdut mama. Ați început să vorbiți la cimitir.',
+      },
+      {
+        questionId: 'preaching-easy-21',
+        stage: 'Prinde speranță',
+        text: 'Bianca a pus lângă poza mamei ei versetul despre înviere.',
+      },
+      {
+        questionId: 'preaching-easy-63',
+        stage: 'Lasă țigara',
+        text: 'Bianca se apuca din nou de fumat la fiecare supărare. Când îi e greu, te sună acum pe tine.',
+      },
+      {
+        questionId: 'preaching-easy-58',
+        stage: 'Vine la întruniri',
+        text: 'Bianca a plâns la prima cântare. Trei surori s-au așezat lângă ea.',
+      },
+      {
+        questionId: 'preaching-easy-69',
+        stage: 'Predică',
+        text: 'Bianca a devenit vestitoare nebotezată și îi mângâie pe cei care au pierdut pe cineva.',
+      },
+      {
+        questionId: 'preaching-easy-4',
+        stage: 'Botez',
+        text: 'Bianca s-a botezat. Abia așteaptă să-i povestească totul mamei ei.',
+      },
+    ],
+  },
+  {
+    id: 'denisa',
+    name: 'Denisa',
+    sex: 'sister',
+    steps: [
+      {
+        questionId: 'preaching-easy-68',
+        stage: 'Studiază',
+        text: 'Denisa, ospătăriță, se simțea goală după fiecare petrecere. A vrut să afle dacă există ceva mai bun.',
+      },
+      {
+        questionId: 'preaching-easy-111',
+        stage: 'Își alege prietenii',
+        text: 'Gașca veche n-a mai sunat-o. Denisa a fost tristă o vreme, dar n-a rămas singură.',
+      },
+      {
+        questionId: 'preaching-easy-95',
+        stage: 'Vine la întruniri',
+        text: 'Denisa a fost invitată la masă de trei familii în prima lună.',
+      },
+      {
+        questionId: 'preaching-easy-83',
+        stage: 'Predică',
+        text: 'Denisa a devenit vestitoare nebotezată. O prietenă veche a întrebat-o de ce e atât de liniștită.',
+      },
+      {
+        questionId: 'preaching-easy-116',
+        stage: 'Botez',
+        text: 'Denisa s-a botezat, iar prietena ei a venit și a cerut și ea un studiu.',
+      },
+    ],
+  },
 ];
