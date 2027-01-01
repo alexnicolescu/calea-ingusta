@@ -1,11 +1,7 @@
-import {
-  BIBLE_STUDENTS,
-  BibleStudent,
-  bibleStudent,
-  STUDY_STAGES,
-} from '../content/bible-students';
+import { BIBLE_STUDENTS, BibleStudent, bibleStudent } from '../content/bible-students';
 import { textFor } from '../model/pawn';
 import { Player } from '../model/player';
+import { StudyProgress } from '../model/notice';
 import { StudyView } from '../model/views';
 import { GameContext } from './game-context';
 import { gainPoints, hasStatus } from './player-rules';
@@ -13,11 +9,6 @@ import { pick } from './random';
 
 const POINTS_FOR_TEACHER = 2;
 const POINTS_FOR_EVERYBODY = 1;
-
-export interface StudyProgress {
-  text: string;
-  stage: number;
-}
 
 /** The student whom the player teaches, or somebody new who may become one. */
 export function studentFor(game: GameContext, player: Player): BibleStudent {
@@ -31,19 +22,26 @@ export function studentFor(game: GameContext, player: Player): BibleStudent {
   return pick(game.random, unknown.length > 0 ? unknown : ofSameSex);
 }
 
+/** What the student wants to know next. The same question again, until it is answered. */
+export function nextQuestionOf(student: BibleStudent, { study }: Player): string {
+  return student.steps[study?.stage ?? 0].questionId;
+}
+
 /** Each right answer in the ministry helps the student with one step, up to baptism. */
 export function helpStudent(
   game: GameContext,
   player: Player,
   student = studentFor(game, player),
-): StudyProgress | undefined {
+): { text: string; progress: StudyProgress } | undefined {
   if (player.graveSin) return undefined;
+  const { steps } = student;
   const stage = (player.study?.stage ?? 0) + 1;
+  const progress = { stage, stages: stagesOf(student) };
+  const { text } = steps[stage - 1];
   player.study = { studentId: student.id, stage, turnsAway: 0 };
-  if (stage < STUDY_STAGES.length) return { stage, text: textOfStage(student, stage) };
+  if (stage < steps.length) return { text, progress };
   const gained = celebrateBaptism(game, player, student);
-  const text = `${student.name} s-a botezat! Ați ajuns împreună până aici`;
-  return { stage, text: `${text}${gained ? ` (+${gained})` : ''}.` };
+  return { text: gained ? `${text} (+${gained})` : text, progress };
 }
 
 /** Even without the right answer, the student was not forgotten. */
@@ -67,13 +65,18 @@ export function ageStudy(game: GameContext, player: Player): void {
 
 export function studyViewOf(game: GameContext, { study }: Player): StudyView | undefined {
   const limit = game.values.turnsWithoutStudying;
-  return (
-    study && {
-      name: bibleStudent(study.studentId).name,
-      stage: study.stage,
-      isFading: limit > 0 && study.turnsAway >= limit,
-    }
-  );
+  if (!study) return undefined;
+  const student = bibleStudent(study.studentId);
+  return {
+    name: student.name,
+    stage: study.stage,
+    stages: stagesOf(student),
+    isFading: limit > 0 && study.turnsAway >= limit,
+  };
+}
+
+function stagesOf({ steps }: BibleStudent): string[] {
+  return steps.map(({ stage }) => stage);
 }
 
 /** @returns the points that the teacher gained */
@@ -94,21 +97,4 @@ function celebrateBaptism(
     });
   }
   return gainPoints(game, teacher, POINTS_FOR_TEACHER);
-}
-
-function textOfStage({ name, sex, about }: BibleStudent, stage: number): string {
-  switch (stage) {
-    case 1:
-      return `${about} Începeți să studiați Biblia împreună.`;
-    case 2:
-      return `${name} a venit la întrunire și s-a simțit ca acasă.`;
-    default:
-      return textFor(
-        {
-          brother: `${name} a devenit vestitor nebotezat și ați ieșit împreună în predicare.`,
-          sister: `${name} a devenit vestitoare nebotezată și ați ieșit împreună în predicare.`,
-        },
-        sex,
-      );
-  }
 }

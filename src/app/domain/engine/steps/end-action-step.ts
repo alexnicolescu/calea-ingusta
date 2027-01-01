@@ -1,7 +1,7 @@
 import { CardType, isTransferable } from '../../model/card';
 import { Player } from '../../model/player';
 import { gather } from '../card-play';
-import { studentFor, visitStudent } from '../bible-study';
+import { nextQuestionOf, studentFor, visitStudent } from '../bible-study';
 import { GameContext } from '../game-context';
 import {
   addCard,
@@ -65,7 +65,8 @@ function teachBible(game: GameContext, player: Player): void {
   player.encouragementStreak = 0;
   player.turnsWithoutHelping = 0;
   visitStudent(player);
-  game.goTo(questionOfStudent(game, studentFor(game, player).id));
+  const student = studentFor(game, player);
+  game.goTo(questionOfStudent(game, nextQuestionOf(student, player), student.id));
 }
 
 /** Regains what the hurt took. It is neither care for oneself nor time taken from it. */

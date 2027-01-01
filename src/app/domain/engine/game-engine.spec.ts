@@ -307,6 +307,14 @@ describe('trials', () => {
     expect(activePlayer(state).cards).toEqual([]);
   });
 
+  it('are easier, once, for whoever remembered the daily text', () => {
+    const game = gameAt(trial('minor', 10));
+    activePlayer(game).keepsDailyText = true;
+    const state = play(middling, game, { type: 'roll' });
+    expect(activePlayer(state).points).toBe(7);
+    expect(activePlayer(state).keepsDailyText).toBe(false);
+  });
+
   it('after a grave sin nothing can be gained until the elders help', () => {
     const game = gameAt(trial('grave', 9));
     const fallen = play(unlucky, game, { type: 'roll' });
@@ -355,6 +363,7 @@ describe('trials towards the end', () => {
 
   it('are announced to everybody when they become harder', () => {
     const game = { ...gameAt({ kind: 'endAction' }), queue: [], round: 5, activeIndex: 2 };
+    game.setup.values.trialRise = 2;
     const titles = play(engine, game, { type: 'care' }).players.map(({ inbox }) =>
       inbox.map(({ title }) => title),
     );
@@ -651,6 +660,7 @@ describe('a Bible study', () => {
     expect(privateViewOf({ ...asked, players }, players[0].id, SAMPLE_BANK).study).toEqual({
       name: student,
       stage: 1,
+      stages: expect.arrayContaining(['Studiază', 'Botez']),
       isFading: false,
     });
     expect(players[0].points).toBe(6);
@@ -661,18 +671,21 @@ describe('a Bible study', () => {
       studentId: 'tudor',
       stage: 2,
     });
-    expect(answerWith(studying(1), 'Matei 5:5').players[0].study).toEqual({
-      studentId: 'tudor',
-      stage: 1,
-      turnsAway: 0,
-    });
+    const missed = answerWith(studying(1), 'Matei 5:5');
+    expect(missed.players[0].study).toEqual({ studentId: 'tudor', stage: 1, turnsAway: 0 });
+    // Next time, the student asks the same.
+    const again = { ...missed, activeIndex: 0, step: { kind: 'endAction' as const } };
+    const [asked, askedAgain] = [studying(1), again].map(
+      (game) => play(engine, game, teach).step as StepOf<'question'>,
+    );
+    expect(askedAgain.questionId).toBe(asked.questionId);
   });
 
   it('also goes on after a right answer on a preaching square', () => {
     const game = gameAt({ ...question, questionId: 'preaching-choice' });
     const state = play(engine, game, { type: 'answer', answer: 'Noe' });
     expect(activePlayer(state).study?.stage).toBe(1);
-    expect(state.step).toMatchObject({ notice: { studyStage: 1 } });
+    expect(state.step).toMatchObject({ notice: { study: { stage: 1 } } });
   });
 
   it('ends with a baptism, to the joy of everybody', () => {

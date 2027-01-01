@@ -50,7 +50,7 @@ export const DEFAULT_VALUES: Readonly<GameValues> = {
   minorSinPoints: 2,
   minorThreshold: 11,
   graveThreshold: 14,
-  trialRise: 2,
+  trialRise: 3,
   weakBelow: 5,
   eldersPoints: 2,
   firstEncouragementCost: 1,

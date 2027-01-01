@@ -1,7 +1,7 @@
 import { Journey } from './journey';
 import { CardType } from './card';
 import { ClosedQuestion, Dispute, GameSetup, GameState, RoomSetup } from './game-state';
-import { Notice } from './notice';
+import { Notice, StudyProgress } from './notice';
 import { PlayerIdentity, Status } from './player';
 import { Lesson, QuestionView } from './question';
 import { Step, StepKind } from './step';
@@ -62,9 +62,8 @@ export interface GameView {
 export type PublicView = LobbyView | GameView;
 
 /** What the player knows about their Bible student. */
-export interface StudyView {
+export interface StudyView extends StudyProgress {
   name: string;
-  stage: number;
   /** The study stops unless the player studies at the end of this turn. */
   isFading: boolean;
 }
@@ -84,6 +83,7 @@ export interface PrivateView {
   /** What the player has to do at the end of this turn in order not to grow weaker. */
   duty: Duty | null;
   study?: StudyView;
+  keepsDailyText: boolean;
   mustDiscard: boolean;
   /** Cards that may be used at once instead of being thrown away. */
   usableNow: CardType[];

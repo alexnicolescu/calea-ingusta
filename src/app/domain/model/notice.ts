@@ -2,6 +2,13 @@ import { Lesson } from './question';
 
 export type NoticeTone = 'good' | 'bad' | 'info';
 
+/** How far a Bible student has come. */
+export interface StudyProgress {
+  /** How many of the stages are behind. */
+  stage: number;
+  stages: string[];
+}
+
 export interface Notice {
   id: number;
   tone: NoticeTone;
@@ -12,8 +19,7 @@ export interface Notice {
   die?: number;
   /** The life event it tells about. */
   lifeEventId?: string;
-  /** How far the Bible student has come. */
-  studyStage?: number;
+  study?: StudyProgress;
 }
 
 export type NoticeContent = Omit<Notice, 'id'>;

@@ -34,7 +34,7 @@ export function gradeRight(
     player.hasPlenty = true;
     gains.push('La sfârșitul mutării poți încuraja pe cineva fără să te coste nimic');
   }
-  const progress =
+  const help =
     category === 'preaching'
       ? helpStudent(game, player, studentId ? bibleStudent(studentId) : undefined)
       : undefined;
@@ -55,8 +55,8 @@ export function gradeRight(
     notice: {
       tone: 'good',
       title: 'Corect!',
-      text: [gains.join(' · '), progress?.text].filter(Boolean).join('. '),
-      studyStage: progress?.stage,
+      text: [gains.join(' · '), help?.text].filter(Boolean).join('. '),
+      study: help?.progress,
       lesson: lessonOf(game.questions, questionId),
     },
   };

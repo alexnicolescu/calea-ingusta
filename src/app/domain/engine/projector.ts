@@ -62,6 +62,7 @@ export function privateViewOf(
     encouragementCost: costToEncourage(game, player),
     duty: dutyOf(game, player),
     study: studyViewOf(game, player),
+    keepsDailyText: player.keepsDailyText ?? false,
     mustDiscard: mustDiscard(game, player),
     usableNow: cardsUsableNow(game, player),
     inbox: player.inbox,

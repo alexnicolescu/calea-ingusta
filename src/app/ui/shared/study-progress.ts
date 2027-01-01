@@ -1,15 +1,15 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { STUDY_STAGES } from '../../domain/content/bible-students';
+import { StudyProgress as Progress } from '../../domain/model/notice';
 
 /** How far a Bible student has come on the way to baptism. */
 @Component({
   selector: 'app-study-progress',
   template: `
     <ol>
-      @for (name of stages; track name) {
+      @for (name of progress().stages; track name) {
         <li
-          [class.done]="$index < stage()"
-          [attr.aria-current]="$index === stage() - 1 ? 'step' : null"
+          [class.done]="$index < progress().stage"
+          [attr.aria-current]="$index === progress().stage - 1 ? 'step' : null"
         >
           {{ name }}
         </li>
@@ -42,6 +42,5 @@ import { STUDY_STAGES } from '../../domain/content/bible-students';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StudyProgress {
-  readonly stage = input.required<number>();
-  protected readonly stages = STUDY_STAGES;
+  readonly progress = input.required<Progress>();
 }

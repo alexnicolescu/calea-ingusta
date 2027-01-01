@@ -14,6 +14,7 @@ export interface TrialAttempt {
   die: number;
   points: number;
   friendBonus: number;
+  textBonus: number;
   total: number;
   passed: boolean;
 }

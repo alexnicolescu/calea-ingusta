@@ -56,13 +56,14 @@ export function askQuestion(game: GameContext, player: Player, category: Questio
   });
 }
 
-/** What people ask in the ministry, to be answered with a verse. */
-export function questionOfStudent(game: GameContext, studentId: string): StepOf<'question'> {
-  const question = drawQuestion(game, {
-    category: 'preaching',
-    level: 'easy',
-    isAnsweredByVerse: true,
-  });
+/** What somebody asks in the ministry, to be answered with a verse. */
+export function questionOfStudent(
+  game: GameContext,
+  questionId: string,
+  studentId: string,
+): StepOf<'question'> {
+  const question = game.questions.get(questionId);
+  game.state.usedQuestionIds.push(questionId);
   return {
     kind: 'question',
     questionId: question.id,

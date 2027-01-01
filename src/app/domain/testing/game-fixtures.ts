@@ -1,3 +1,4 @@
+import { BIBLE_STUDENTS } from '../content/bible-students';
 import { Question } from '../model/question';
 import { Command } from '../model/command';
 import { DEFAULT_VALUES } from '../model/game-values';
@@ -29,53 +30,56 @@ export function alwaysRolling(side: number): Random {
 
 export const SAMPLE_QUESTIONS: Question[] = (
   ['bible', 'creation', 'song', 'history', 'meeting', 'preaching'] as const
-)
-  .flatMap((category) => [
-    {
-      id: `${category}-choice`,
-      category,
-      level: 'easy' as const,
-      prompt: 'Cine a construit arca?',
-      learn: '',
-      sources: [],
-      format: 'choice' as const,
-      answer: 'Noe',
-      wrong: ['Moise', 'David', 'Pavel'],
-    },
-    {
-      id: `${category}-order`,
-      category,
-      level: 'medium' as const,
-      prompt: 'Pune în ordine',
-      learn: '',
-      sources: [],
-      format: 'order' as const,
-      items: ['Noe', 'Moise', 'David'],
-    },
-    {
-      id: `${category}-text`,
-      category,
-      level: 'hard' as const,
-      prompt: 'Unde a fost trimis Ilie?',
-      learn: '',
-      sources: [],
-      format: 'text' as const,
-      accepted: ['Sarepta'],
-    },
-  ])
-  .concat({
-    id: 'preaching-verse',
-    category: 'preaching',
-    level: 'easy',
-    prompt: 'Are Dumnezeu un nume?',
+).flatMap((category) => [
+  {
+    id: `${category}-choice`,
+    category,
+    level: 'easy' as const,
+    prompt: 'Cine a construit arca?',
     learn: '',
     sources: [],
-    format: 'choice',
-    answer: 'Psalmul 83:18',
-    wrong: ['Matei 5:5', 'Iacov 1:5', 'Romani 5:12'],
-  });
+    format: 'choice' as const,
+    answer: 'Noe',
+    wrong: ['Moise', 'David', 'Pavel'],
+  },
+  {
+    id: `${category}-order`,
+    category,
+    level: 'medium' as const,
+    prompt: 'Pune în ordine',
+    learn: '',
+    sources: [],
+    format: 'order' as const,
+    items: ['Noe', 'Moise', 'David'],
+  },
+  {
+    id: `${category}-text`,
+    category,
+    level: 'hard' as const,
+    prompt: 'Unde a fost trimis Ilie?',
+    learn: '',
+    sources: [],
+    format: 'text' as const,
+    accepted: ['Sarepta'],
+  },
+]);
 
-export const SAMPLE_BANK = new QuestionBank(SAMPLE_QUESTIONS);
+/** Everything that the Bible students ask, with one and the same answer. */
+const QUESTIONS_OF_STUDENTS = [
+  ...new Set(BIBLE_STUDENTS.flatMap(({ steps }) => steps.map(({ questionId }) => questionId))),
+].map((id): Question => ({
+  id,
+  category: 'preaching',
+  level: 'easy',
+  prompt: 'Are Dumnezeu un nume?',
+  learn: '',
+  sources: [],
+  format: 'choice',
+  answer: 'Psalmul 83:18',
+  wrong: ['Matei 5:5', 'Iacov 1:5', 'Romani 5:12'],
+}));
+
+export const SAMPLE_BANK = new QuestionBank([...SAMPLE_QUESTIONS, ...QUESTIONS_OF_STUDENTS]);
 
 export function identities(count: number): PlayerIdentity[] {
   return Array.from({ length: count }, (_, index) => ({

@@ -39,11 +39,14 @@ const STATUS_NAMES: Record<StatusKind, string> = {
         @for (status of me().statuses; track status.kind) {
           <p class="soft">{{ statusNames[status.kind] }} (mutări: {{ status.turns }})</p>
         }
+        @if (me().keepsDailyText) {
+          <p class="soft">Îți amintești textul zilei: +1 la zar la următoarea încercare</p>
+        }
         @if (me().study; as study) {
           <p>
             Studiezi Biblia cu <strong>{{ study.name }}</strong>
           </p>
-          <app-study-progress [stage]="study.stage" />
+          <app-study-progress [progress]="study" />
         }
         <app-card-list [cards]="me().cards" />
         @if (me().cards.length) {

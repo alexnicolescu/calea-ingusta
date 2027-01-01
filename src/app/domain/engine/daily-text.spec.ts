@@ -38,12 +38,18 @@ describe('the daily text', () => {
   it('is asked about later, before the first turn of a round', () => {
     const asked = startOf(4, { dailyTextId: question.id });
     expect(asked.step).toMatchObject({ kind: 'groupQuestion', questionId: question.id });
-    const before = asked.players.map(({ points }) => points);
     const [first, second, third] = asked.players;
     let state = play(engine, asked, { type: 'answer', answer: text.missing }, first.id);
     state = play(engine, state, { type: 'answer', answer: text.missing }, second.id);
     state = play(engine, state, { type: 'answer', answer: text.wrong[0] }, third.id);
-    expect(state.players.map(({ points }, index) => points - before[index])).toEqual([1, 1, 0]);
+    expect(state.players.map(({ points }) => points)).toEqual(
+      asked.players.map(({ points }) => points),
+    );
+    expect(state.players.map(({ keepsDailyText }) => !!keepsDailyText)).toEqual([
+      true,
+      true,
+      false,
+    ]);
     expect(state.step.kind).toBe('roll');
     expect(state.activeIndex).toBe(0);
     expect(state.dailyTextId).toBeUndefined();

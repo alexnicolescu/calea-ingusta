@@ -26,6 +26,9 @@ const HELP: Partial<Record<CardType, string>> = {
         @if (attempt.friendBonus) {
           + prieten {{ attempt.friendBonus }}
         }
+        @if (attempt.textBonus) {
+          + textul zilei {{ attempt.textBonus }}
+        }
         = {{ attempt.total }}, iar pragul este {{ step().threshold }}.
         @if (attempt.total >= step().threshold) {
           Dar cu 1 la zar cedezi mereu.
@@ -46,6 +49,9 @@ const HELP: Partial<Record<CardType, string>> = {
         Pragul este {{ step().threshold }}. Se adună zarul și spiritualitatea ta. Cu 6 la zar
         reziști mereu, iar cu 1 cedezi mereu.
       </p>
+      @if (keepsDailyText()) {
+        <p class="text">Îți amintești textul zilei: ai +1.</p>
+      }
       @for (card of helpful(); track card.type) {
         <div class="row">
           <app-card-picture [class]="card.type" [type]="card.type" />
@@ -81,6 +87,12 @@ const HELP: Partial<Record<CardType, string>> = {
         opacity: 0;
       }
     }
+    .text {
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--paper);
+      font-weight: 700;
+    }
     app-card-picture {
       flex: 0 0 64px;
       overflow: hidden;
@@ -102,6 +114,7 @@ const HELP: Partial<Record<CardType, string>> = {
 export class TrialForm {
   readonly step = input.required<StepOf<'trial'>>();
   readonly cards = input.required<CardType[]>();
+  readonly keepsDailyText = input(false);
   readonly done = output<Command>();
 
   protected readonly helpful = computed(() =>

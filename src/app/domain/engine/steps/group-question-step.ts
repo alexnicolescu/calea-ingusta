@@ -1,3 +1,4 @@
+import { Player } from '../../model/player';
 import { StepOf } from '../../model/step';
 import { shareOf, solutionOf } from '../answer-checker';
 import { GameContext } from '../game-context';
@@ -37,11 +38,20 @@ function finish(game: GameContext, step: StepOf<'groupQuestion'>): void {
     game.notify(player, {
       tone: share > 0 ? 'good' : 'info',
       title: titleFor(share),
-      text: share > 0 ? `+${gainPoints(game, player, GROUP_QUESTION_POINTS)}` : 'Iată ce învățăm:',
+      text: share > 0 ? reward(game, player, question.id) : 'Iată ce învățăm:',
       lesson,
     });
   }
   continueTurn(game);
+}
+
+/** @returns what the player gained */
+function reward(game: GameContext, player: Player, questionId: string): string {
+  if (!game.questions.isDailyText(questionId)) {
+    return `+${gainPoints(game, player, GROUP_QUESTION_POINTS)}`;
+  }
+  player.keepsDailyText = true;
+  return 'Îl ții minte: +1 la zar la următoarea încercare.';
 }
 
 function titleFor(share: number): string {

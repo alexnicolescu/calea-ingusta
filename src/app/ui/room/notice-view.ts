@@ -18,8 +18,8 @@ import { StudyProgress } from '../shared/study-progress';
     }
     <h2 [class]="notice().tone">{{ notice().title }}</h2>
     <p>{{ notice().text }}</p>
-    @if (notice().studyStage; as stage) {
-      <app-study-progress [stage]="stage" />
+    @if (notice().study; as study) {
+      <app-study-progress [progress]="study" />
     }
     @if (notice().lesson; as lesson) {
       <app-lesson [lesson]="lesson" />

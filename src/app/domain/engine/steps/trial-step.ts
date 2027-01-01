@@ -10,6 +10,7 @@ import { StepHandler } from './step-handler';
 const DIE_SIDE_THAT_ALWAYS_YIELDS = 1;
 const DIE_SIDE_THAT_ALWAYS_ENDURES = 6;
 const FRIEND_BONUS = 1;
+const DAILY_TEXT_BONUS = 1;
 
 export const trialStep: StepHandler<'trial'> = {
   handle(game, step, player, command) {
@@ -28,13 +29,28 @@ export const trialStep: StepHandler<'trial'> = {
 function attempt(game: GameContext, step: StepOf<'trial'>, player: Player): void {
   const friendBonus =
     step.failedAttempt?.friendBonus ?? (takeCard(player, 'friend') ? FRIEND_BONUS : 0);
+  const textBonus = step.failedAttempt?.textBonus ?? (takeDailyText(player) ? DAILY_TEXT_BONUS : 0);
   const die = rollDie(game.random);
-  const total = die + player.points + friendBonus;
+  const total = die + player.points + friendBonus + textBonus;
   const passed = endures(die, total, step.threshold);
-  const result: TrialAttempt = { die, points: player.points, friendBonus, total, passed };
+  const result: TrialAttempt = {
+    die,
+    points: player.points,
+    friendBonus,
+    textBonus,
+    total,
+    passed,
+  };
   if (passed) endure(game, step, player, result);
   else if (player.cards.includes('prayer')) game.goTo({ ...step, failedAttempt: result });
   else yieldToTrial(game, { ...step, failedAttempt: result }, player, die);
+}
+
+/** @returns whether the player had it in mind */
+function takeDailyText(player: Player): boolean {
+  const keepsIt = player.keepsDailyText ?? false;
+  player.keepsDailyText = false;
+  return keepsIt;
 }
 
 function endures(die: number, total: number, threshold: number): boolean {
@@ -91,11 +107,12 @@ function yieldToTrial(
 }
 
 function describe(
-  { die, points, friendBonus, total, passed }: TrialAttempt,
+  { die, points, friendBonus, textBonus, total, passed }: TrialAttempt,
   threshold: number,
 ): string {
   const friend = friendBonus ? ` + prieten ${friendBonus}` : '';
-  const sum = `Zar ${die} + spiritualitate ${points}${friend} = ${total}, pragul era ${threshold}`;
+  const text = textBonus ? ` + textul zilei ${textBonus}` : '';
+  const sum = `Zar ${die} + spiritualitate ${points}${friend}${text} = ${total}, pragul era ${threshold}`;
   if (passed === total >= threshold) return sum;
   return `${sum}, dar cu ${die} la zar ${passed ? 'reziști' : 'cedezi'} mereu`;
 }

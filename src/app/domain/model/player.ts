@@ -28,7 +28,7 @@ export interface Status {
 /** Somebody who studies the Bible with a player. */
 export interface BibleStudy {
   studentId: string;
-  /** How many steps the student has made; the last one is baptism. */
+  /** How many steps of their story the student has made. */
   stage: number;
   /** The player's own turns that ended since they last studied. */
   turnsAway: number;
@@ -65,6 +65,8 @@ export interface Player extends PlayerIdentity {
   /** Right answers in a row on Bible and history squares. */
   studyStreak: number;
   study?: BibleStudy;
+  /** Remembered the daily text, which helps once, in the next trial. */
+  keepsDailyText?: boolean;
   asksForHelp: boolean;
   missedQuestionIds: string[];
   journey: Journey;

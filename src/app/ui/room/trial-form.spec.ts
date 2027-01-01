@@ -30,7 +30,7 @@ describe('TrialForm', () => {
   });
 
   it('shows what the friend card added, and offers the prayer card', () => {
-    const attempt = { die: 3, points: 5, friendBonus: 1, total: 9, passed: false };
+    const attempt = { die: 3, points: 5, textBonus: 0, friendBonus: 1, total: 9, passed: false };
     const text = textOf(['prayer'], attempt);
     expect(text).toContain('Zar 3 + spiritualitate 5 + prieten 1 = 9');
     expect(text).toContain('Folosesc cartea Rugăciune');
