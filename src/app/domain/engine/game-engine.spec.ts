@@ -1,4 +1,4 @@
-import { BIBLE_STUDENTS } from '../content/bible-students';
+import { BIBLE_STUDENTS, bibleStudent } from '../content/bible-students';
 import { CardType } from '../model/card';
 import { Command } from '../model/command';
 import { Player } from '../model/player';
@@ -661,7 +661,7 @@ describe('a Bible study', () => {
     expect(privateViewOf({ ...asked, players }, players[0].id, SAMPLE_BANK).study).toEqual({
       name: student,
       stage: 1,
-      stages: expect.arrayContaining(['Studiază', 'Botez']),
+      stages: expect.arrayContaining(['Botez']),
       isFading: false,
     });
     expect(players[0].points).toBe(6);
@@ -699,7 +699,8 @@ describe('a Bible study', () => {
   });
 
   it('ends with a baptism, to the joy of everybody', () => {
-    const { players } = answerWith(studying(3), 'Psalmul 83:18');
+    const lastStage = bibleStudent('tudor').steps.length - 1;
+    const { players } = answerWith(studying(lastStage), 'Psalmul 83:18');
     expect(players.map(({ points }) => points)).toEqual([8, 7, 7]);
     expect(players[0].study).toBeUndefined();
     expect(players[0].journey.baptized).toEqual(['tudor']);

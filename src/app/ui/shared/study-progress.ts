@@ -18,14 +18,15 @@ import { StudyProgress as Progress } from '../../domain/model/notice';
   `,
   styles: `
     ol {
-      display: flex;
-      gap: 6px;
+      /* Up to six steps, on two rows where the names would not fit on one. */
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+      gap: 8px 6px;
       margin: 0;
       padding: 0;
       list-style: none;
     }
     li {
-      flex: 1;
       padding-top: 6px;
       border-top: 8px solid var(--paper-dark);
       color: var(--ink-soft);
