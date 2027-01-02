@@ -6,6 +6,10 @@ import { loadQuestions } from './load-questions';
 
 const MIN_ITEMS_TO_ORDER = 3;
 
+/** An answer much longer than the wrong choices can be guessed without knowing it. */
+const MAX_TIMES_LONGER = 1.5;
+const LETTERS_THAT_DO_NOT_SHOW = 5;
+
 /** Catches slips made while adding or correcting questions. */
 describe('the question files', () => {
   let questions: Question[];
@@ -31,6 +35,17 @@ describe('the question files', () => {
         (question.format !== 'choice' && question.format !== 'oddOneOut') ||
         (question.wrong.length === 3 && new Set([question.answer, ...question.wrong]).size === 4),
     );
+  });
+
+  it('have an answer that does not stand out by its length', () => {
+    check((question) => {
+      if (question.format !== 'choice' && question.format !== 'oddOneOut') return true;
+      const longestWrong = Math.max(...question.wrong.map(({ length }) => length));
+      return (
+        question.answer.length <= longestWrong * MAX_TIMES_LONGER ||
+        question.answer.length <= longestWrong + LETTERS_THAT_DO_NOT_SHOW
+      );
+    });
   });
 
   it('have enough different items to put in order', () => {

@@ -24,6 +24,8 @@ many are waiting and how many are new or changed. Tell her again at the end.
 - Choose what to add with `npm run questions -- gaps` (and `gaps <book>`): prefer what is missing.
 - Before adding one, run `npm run questions -- similar "prompt and answer"`; leave out what was asked
   already, also as true/false or on a map.
+- Write the wrong choices as long and as believable as the right one, and surely wrong: a test fails when
+  the right one stands out by its length.
 - The daily texts (`content/daily-texts.ts`) follow all these rules. Their ids have spaces: quote them.
 - `old 50` gives those read the longest ago, for when she wants them read again.
 - Say „ilustrare”, not „pildă” or „parabolă”.

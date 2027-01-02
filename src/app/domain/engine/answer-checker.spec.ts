@@ -1,5 +1,5 @@
 import { Question } from '../model/question';
-import { isCorrect } from './answer-checker';
+import { isCorrect, shareOf } from './answer-checker';
 
 function textQuestion(...accepted: string[]): Question {
   return {
@@ -27,6 +27,40 @@ describe('isCorrect', () => {
   it('does not accept a different name', () => {
     expect(isCorrect(textQuestion('Sorec'), 'Hebron')).toBe(false);
     expect(isCorrect(textQuestion('Sorec'), '')).toBe(false);
+  });
+
+  it.each([
+    ['Gat', 'în Gat'],
+    ['Betleem', 'în orașul Betleem'],
+    ['Tiatira', 'din Tiatira'],
+    ['Ierusalim', 'la Ierusalim'],
+    ['Potifar', 'lui Potifar'],
+    ['Tabor', 'pe muntele Tabor'],
+    ['papirus', 'din papirus'],
+    ['Muntele Sinai', 'Sinai'],
+    ['Psalmul 83', 'în Psalmul 83'],
+  ])('passes over the small words in front: %s, %s', (right, given) =>
+    expect(isCorrect(textQuestion(right), given)).toBe(true),
+  );
+
+  it.each([
+    ['Gat', 'în Gad'],
+    ['Tabor', 'muntele'],
+    ['Tabor', 'pe muntele Sinai'],
+    ['Psalmul 83', 'în Psalmul 38'],
+    ['un leu', 'un'],
+  ])('still wants the name itself: %s, %s', (right, given) =>
+    expect(isCorrect(textQuestion(right), given)).toBe(false),
+  );
+
+  it('tells names that are almost the same apart, also with small words in front', () => {
+    const { prompt, learn, sources } = textQuestion();
+    const question: Question = {
+      ...{ id: 'q', category: 'bible', level: 'easy', prompt, learn, sources },
+      format: 'nameThree',
+      accepted: [['Marta'], ['Maria'], ['Lazăr']],
+    };
+    expect(shareOf(question, ['lui Marta', 'lui Maria', 'lui Lazăr'])).toBe(1);
   });
 
   it('wants short names exactly', () => {

@@ -36,6 +36,15 @@ const NUMBER_WORDS: Readonly<Record<string, string>> = {
 
 const MULTIPLIERS = ['suta', 'sute', 'mie', 'mii', 'milion', 'milioane'];
 
+/** Words that may stand in front of a name without changing it: „în Gat”, „muntele Tabor”. */
+const WORDS_IN_FRONT = new Set(
+  (
+    'in din la de pe cu lui un o a al ai ale spre catre pentru ' +
+    'muntele orasul cetatea satul tara insula raul marea valea ' +
+    'regele regina profetul apostolul'
+  ).split(' '),
+);
+
 export const HOW_MANY_TO_NAME = 3;
 
 /** How far from the answer, as a part of the whole line, and how much that is still worth. */
@@ -62,7 +71,7 @@ function howManyNamed({ accepted }: NameThreeQuestion, answers: string[]): numbe
     const indexWhere = (isSame: (name: string, given: string) => boolean) =>
       accepted.findIndex((names) => names.some((name) => isSame(name, answer)));
     // Ioram and Iotam are almost the same, so whoever wrote it well comes first.
-    const exact = indexWhere((name, given) => normalize(name) === normalize(given));
+    const exact = indexWhere((name, given) => bareName(name) === bareName(given));
     return exact >= 0 ? exact : indexWhere(isSameText);
   });
   return Math.min(new Set(named.filter((index) => index >= 0)).size, HOW_MANY_TO_NAME);
@@ -147,10 +156,14 @@ function sameList(expected: Answer, answer: Answer): boolean {
   );
 }
 
-/** Forgives capitals, diacritics and small typos, but numbers have to be exact. */
+/** Forgives small words in front, capitals, diacritics and small typos, but numbers have to be exact. */
 function isSameText(expected: string, given: string): boolean {
   const right = normalize(expected);
   const text = normalize(given);
+  return isSameName(right, text) || isSameName(bareName(expected), bareName(given));
+}
+
+function isSameName(right: string, text: string): boolean {
   if (/^\d+$/.test(right)) return right === onlyNumberIn(text);
   if (/\d/.test(right)) return right === text;
   return editDistance(right, text) <= allowedTypos(right);
@@ -165,6 +178,13 @@ function onlyNumberIn(text: string): string | undefined {
     ? digits
     : words.filter((word) => word in NUMBER_WORDS).map((word) => NUMBER_WORDS[word]);
   return numbers.length === 1 ? numbers[0] : undefined;
+}
+
+/** Without the small words in front; if there is nothing else, the last of them stays. */
+function bareName(text: string): string {
+  const words = normalize(text).split(' ');
+  const first = words.findIndex((word) => !WORDS_IN_FRONT.has(word));
+  return words.slice(first).join(' ');
 }
 
 function allowedTypos(text: string): number {
