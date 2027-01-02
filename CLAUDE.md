@@ -15,6 +15,8 @@ many are waiting and how many are new or changed. Tell her again at the end.
   clues and the explanation (`learn`), where small additions slip in most easily.
 - Then, for each question that was really read: `npm run questions -- confirm <id>...`. Never confirm
   from memory, nor to make a test or a build pass.
+- A tool that summarises a page may answer „not stated” about something that is there, in a footnote or
+  a caption. Open the page itself before changing or dropping a question because of it.
 - What could not be read stays unconfirmed: say so, or leave the question out. `doubt <id>` sends
   one that players reported back to the waiting ones.
 - Do not check again what is `read` and unchanged. `next 20 history` gives what comes next, grouped
