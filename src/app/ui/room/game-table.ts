@@ -81,20 +81,10 @@ export class GameTable {
     return hasEndured ? this.game().step.id : null;
   });
 
-  private readonly footer = viewChild.required<ElementRef<HTMLElement>>('footer');
-  protected readonly sheetTop = signal<number | null>(null);
   private readonly sheet = viewChild<ElementRef<HTMLElement>>('sheet');
   private readonly stepId = computed(() => this.game().step.id);
 
   constructor() {
-    effect((onCleanup) => {
-      const footer = this.footer().nativeElement;
-      const observer = new ResizeObserver(() =>
-        this.sheetTop.set(footer.getBoundingClientRect().top),
-      );
-      observer.observe(footer);
-      onCleanup(() => observer.disconnect());
-    });
     effect(() => {
       // A new step is read from its beginning.
       this.stepId();

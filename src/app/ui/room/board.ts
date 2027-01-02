@@ -31,8 +31,8 @@ import { BoardWindow, fittedWidth, lookAt, nearestScale } from './camera';
 const DECOR_SCALE = 0.82;
 const ROLL_MILLISECONDS = 1500;
 const HOP_MILLISECONDS = 200;
-/** In pixels: even a high sheet leaves the pawn on turn in sight. */
-const LEAST_OPEN = 90;
+/** The part of the board above the usual sheets. The board stays still when one opens. */
+const ABOVE_SHEETS = 0.6;
 const CHEER_MILLISECONDS = 2600;
 
 /** Pawns on the same square stand a little apart, in rows of this many. */
@@ -52,8 +52,6 @@ const EDGE = { x: 24, top: 44, bottom: 12 };
 })
 export class Board {
   readonly game = input.required<GameView>();
-  /** Where the sheet over the board begins, from the top of the window. */
-  readonly sheetTop = input<number | null>(null);
   /** Tells when a pawn starts and stops walking. */
   readonly walking = output<boolean>();
 
@@ -133,11 +131,10 @@ export class Board {
     });
   });
 
-  private readonly size = signal({ top: 0, width: 0, height: 0 });
+  private readonly size = signal({ width: 0, height: 0 });
   private readonly window = computed<BoardWindow>(() => {
-    const { top, width, height } = this.size();
-    const open = Math.min(height, (this.sheetTop() ?? Infinity) - top);
-    return { width, height, open: Math.max(LEAST_OPEN, open) };
+    const { width, height } = this.size();
+    return { width, height, open: this.isWhole() ? height : height * ABOVE_SHEETS };
   });
   protected readonly columns = computed(() => this.layout().width / CELL);
   protected readonly landWidth = computed(() => fittedWidth(this.layout(), this.window()));
@@ -156,8 +153,8 @@ export class Board {
   constructor() {
     effect((onCleanup) => {
       const observer = new ResizeObserver(() => {
-        const { top, width, height } = this.place.getBoundingClientRect();
-        this.size.set({ top, width, height });
+        const { width, height } = this.place.getBoundingClientRect();
+        this.size.set({ width, height });
       });
       observer.observe(this.place);
       onCleanup(() => observer.disconnect());

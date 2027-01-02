@@ -174,6 +174,10 @@
 html {
   overscroll-behavior: none;
 }
+/* The menus keep their size: two fingers or a double tap only scroll them. */
+html:not(:has(app-game-table, app-screen)) {
+  touch-action: pan-x pan-y;
+}
 /* The game has the size of the screen; only what is inside it scrolls. */
 html:has(app-game-table),
 html:has(app-game-table) body {
