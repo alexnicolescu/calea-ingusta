@@ -90,7 +90,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Gândiți-vă bine la ceea ce faceți!',
     missing: 'ceea ce faceți',
     wrong: ['ceea ce spuneți', 'ceea ce vedeți', 'ceea ce cereți'],
-    learn: 'Oamenii locuiau în case frumoase, iar casa lui Iehova zăcea în ruine (Hagai 1:4)',
+    learn: 'Oamenii locuiau „în case cu lambriuri”, iar casa lui Iehova zăcea în ruine (Hagai 1:4)',
   },
   {
     reference: 'Proverbele 3:5',
@@ -414,7 +414,7 @@ export const DAILY_TEXTS: DailyText[] = [
     url: 'https://wol.jw.org/ro/wol/b/r34/lp-m/nwtsty/62/4#study=discover&v=62:4:8',
     text: 'Dumnezeu este iubire',
     missing: 'iubire',
-    wrong: ['lumină', 'putere', 'dreptate'],
+    wrong: ['răbdare', 'putere', 'dreptate'],
     learn: 'Versetul spune și: „Cine nu iubește n-a ajuns să-l cunoască pe Dumnezeu”',
   },
   {
@@ -1792,7 +1792,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Ochii tăi să privească drept',
     missing: 'drept',
     wrong: ['înapoi', 'în jos', 'peste umăr'],
-    learn: 'Versetul continuă: „privirea ta să fie îndreptată înainte”',
+    learn: 'Versetul continuă: „da, privirea ta să fie îndreptată înainte”',
   },
   {
     reference: 'Proverbele 10:12',
@@ -1931,7 +1931,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Tot ce găsește mâna ta să facă, fă cu toată puterea ta',
     missing: 'puterea',
     wrong: ['viteza', 'averea', 'vocea'],
-    learn: 'Versetul spune și de ce: în Mormânt nu mai este „nici lucrare, nici plan”',
+    learn: 'Versetul spune și de ce: în Mormânt „nu este nici lucrare, nici plan”',
   },
   {
     reference: 'Isaia 12:2',
@@ -1979,7 +1979,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Chiar dacă o femeie l-ar uita, eu nu te voi uita.',
     missing: 'femeie',
     wrong: ['stea', 'pasăre', 'cetate'],
-    learn: 'Iehova se compară aici cu o mamă care își alăptează copilul',
+    learn: 'Înainte, Iehova întreabă: „Poate o femeie să-și uite copilul pe care îl alăptează”?',
   },
   {
     reference: 'Isaia 55:6',
@@ -2060,7 +2060,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Totul este posibil pentru cel care are credință',
     missing: 'credință',
     wrong: ['avere', 'putere', 'noroc'],
-    learn: 'Isus i-a spus aceste cuvinte tatălui unui băiat chinuit de un demon (Marcu 9:17-24)',
+    learn: 'Isus i-a spus asta tatălui unui băiat pe care un spirit îl făcuse mut (Marcu 9:17)',
   },
   {
     reference: 'Luca 6:36',
@@ -2085,7 +2085,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Veți cunoaște adevărul și adevărul vă va elibera',
     missing: 'elibera',
     wrong: ['obosi', 'întrista', 'îmbogăți'],
-    learn: 'Isus le-a spus asta celor care crezuseră în el (Ioan 8:31)',
+    learn: 'Isus le-a spus asta iudeilor care îl crezuseră (Ioan 8:31)',
   },
   {
     reference: 'Ioan 16:33',
@@ -2167,7 +2167,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Continuați să vă întăriți în Domnul și în marea sa putere.',
     missing: 'întăriți',
     wrong: ['odihniți', 'grăbiți', 'lăudați'],
-    learn: 'Pavel descrie apoi armura spirituală (Efeseni 6:11-17)',
+    learn:
+      'Pavel ne îndeamnă apoi să ne îmbrăcăm cu „armura completă de la Dumnezeu” (Efeseni 6:11)',
   },
   {
     reference: 'Filipeni 1:10',
@@ -2192,7 +2193,8 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Dumnezeul meu vă va da din belșug tot ce aveți nevoie',
     missing: 'belșug',
     wrong: ['greșeală', 'grabă', 'milă'],
-    learn: 'Filipenii îl ajutaseră de mai multe ori pe Pavel (Filipeni 4:16)',
+    learn:
+      'Când Pavel era în Tesalonic, filipenii îi trimiseseră ajutor de două ori (Filipeni 4:16)',
   },
   {
     reference: 'Coloseni 3:12',
@@ -2233,7 +2235,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Devoțiunea sfântă aduce un mare câștig dacă este însoțită de mulțumire.',
     missing: 'mulțumire',
     wrong: ['avere', 'faimă', 'noroc'],
-    learn: 'Pavel a scris și el că a învățat să fie mulțumit în orice situație (Filipeni 4:11)',
+    learn: 'Tot Pavel scrie că a învățat să fie mulțumit în orice situație (Filipeni 4:11)',
   },
   {
     reference: 'Evrei 4:12',
@@ -2305,7 +2307,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Cine face voința lui Dumnezeu rămâne pentru totdeauna.',
     missing: 'totdeauna',
     wrong: ['o vreme', 'sărbătoare', 'o noapte'],
-    learn: 'Versetul începe așa: „lumea trece și dorința ei la fel”',
+    learn: 'Versetul spune și: „lumea trece și dorința ei la fel”',
   },
   {
     reference: '1 Ioan 4:19',
@@ -2337,7 +2339,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Nu mă tem de niciun rău, căci tu ești cu mine',
     missing: 'cu mine',
     wrong: ['departe', 'în cer', 'puternic'],
-    learn: 'David vorbea despre vremea când umbla „prin valea umbrei adânci”',
+    learn: 'Versetul începe așa: „Chiar dacă umblu prin valea umbrei adânci”',
   },
   {
     reference: 'Psalmul 25:9',
@@ -2401,7 +2403,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Iubirea ta loială prețuiește mai mult decât viața',
     missing: 'viața',
     wrong: ['aurul', 'odihna', 'pâinea'],
-    learn: 'David încheie așa: „buzele mele te vor glorifica”',
+    learn: 'David continuă: „buzele mele te vor glorifica”',
   },
   {
     reference: 'Psalmul 71:9',
@@ -2612,7 +2614,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Adu-ți aminte de Marele tău Creator în zilele tinereții tale',
     missing: 'tinereții',
     wrong: ['sărbătorii', 'secerișului', 'bătrâneții'],
-    learn: 'Solomon îi îndeamnă pe tineri să facă asta „înainte să vină zilele cele rele”',
+    learn: 'Versetul continuă: „înainte să vină zilele cele rele”',
   },
   {
     reference: 'Eclesiastul 12:13',
@@ -2620,7 +2622,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Teme-te de adevăratul Dumnezeu și respectă poruncile lui',
     missing: 'poruncile',
     wrong: ['visele', 'zilele', 'îngerii'],
-    learn: 'Solomon spune că aceasta este „concluzia a tot ce ai auzit”',
+    learn: 'Aceasta este „concluzia a tot ce ai auzit”, spune versetul',
   },
   {
     reference: 'Isaia 30:21',
@@ -2693,7 +2695,7 @@ export const DAILY_TEXTS: DailyText[] = [
     missing: 'Fiul',
     wrong: ['îngerul', 'profetul', 'regele'],
     learn:
-      'Motivul: „ca oricine manifestă credință în el să nu fie distrus, ci să aibă viață veșnică”',
+      'Motivul: „pentru ca oricine manifestă credință în el să nu fie distrus, ci să aibă viață veșnică”',
   },
   {
     reference: 'Ioan 13:17',
@@ -2701,7 +2703,7 @@ export const DAILY_TEXTS: DailyText[] = [
     text: 'Acum, că știți aceste lucruri, sunteți fericiți dacă le faceți.',
     missing: 'faceți',
     wrong: ['scrieți', 'auziți', 'uitați'],
-    learn: 'Isus tocmai le spălase picioarele apostolilor (Ioan 13:5)',
+    learn: 'Isus tocmai le spălase picioarele discipolilor (Ioan 13:5, 12)',
   },
   {
     reference: 'Faptele 5:29',
