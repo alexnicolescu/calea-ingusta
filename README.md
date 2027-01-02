@@ -67,5 +67,30 @@ să vadă (`projector.ts`). Punctele și cărțile celorlalți nu ajung la tine.
 | schimb durata partidelor               | `content/game-lengths.ts`                                 |
 | adaug un fel nou de pas într-o mutare  | un fișier în `engine/steps`, trecut în `step-registry.ts` |
 
+## Cât de sigure sunt întrebările
+
+Versetele sunt numai din Traducerea lumii noi, ediția de studiu. Celelalte informații sunt de pe
+jw.org și wol.jw.org, în română; din engleză numai unde nu există pagina în română, iar eticheta
+sursei se termină cu „, în engleză”.
+
+Registrul `content/questions/verification/ledger.json` ține minte starea fiecărei întrebări:
+
+| Stare     | Ce înseamnă                                                            |
+| --------- | ---------------------------------------------------------------------- |
+| `read`    | fiecare informație a fost citită în sursă, pentru întrebarea aceasta   |
+| `audited` | a trecut prin verificarea tuturor întrebărilor și nu s-a schimbat apoi |
+| `waiting` | a fost scrisă după sursă, dar nu a fost citită a doua oară lângă sursă |
+
+```bash
+npm run questions                        # câte sunt verificate
+npm run questions -- next 20 history     # ce urmează de verificat
+npm run questions -- confirm <id>...     # am citit-o în sursă
+npm run questions -- doubt <id>...       # a fost semnalată: se verifică din nou
+```
+
+Registrul păstrează și amprenta textului. Dacă o întrebare este nouă sau se schimbă după ce a fost
+verificată, `npm test` nu trece până când nu este citită din nou în sursă și confirmată. Ce este
+deja `read` și nu s-a schimbat nu se mai verifică. `confirm` se scrie numai după citirea sursei.
+
 Testele verifică fișierele cu întrebări și evenimente, regulile, telefonul gazdei și setările camerei. Joacă și partide întregi, cu 2–12 jucători și cu toate întrebările, așa că
 `npm test` prinde repede o schimbare care strică jocul.
