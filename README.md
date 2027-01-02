@@ -57,6 +57,7 @@ să vadă (`projector.ts`). Punctele și cărțile celorlalți nu ajung la tine.
 | Vreau să…                              | Fișier (în `src/app/domain`)                              |
 | -------------------------------------- | --------------------------------------------------------- |
 | adaug sau corectez o întrebare         | `content/questions/*.json`                                |
+| adaug sau corectez un text al zilei    | `content/daily-texts.ts`                                  |
 | schimb punctele, timpii sau pragurile  | `model/game-values.ts`                                    |
 | schimb cât de grele sunt întrebările   | `content/difficulties.ts`                                 |
 | schimb cum joacă boții                 | `engine/bot-player.ts`                                    |
@@ -73,7 +74,7 @@ Versetele sunt numai din Traducerea lumii noi, ediția de studiu. Celelalte info
 jw.org și wol.jw.org, în română; din engleză numai unde nu există pagina în română, iar eticheta
 sursei se termină cu „, în engleză”.
 
-Registrul `content/questions/verification/ledger.json` ține minte starea fiecărei întrebări:
+Registrul `content/questions/verification/ledger.json` ține minte starea fiecărei întrebări și a fiecărui text al zilei:
 
 | Stare     | Ce înseamnă                                                            |
 | --------- | ---------------------------------------------------------------------- |
@@ -84,6 +85,11 @@ Registrul `content/questions/verification/ledger.json` ține minte starea fiecă
 ```bash
 npm run questions                        # câte sunt verificate
 npm run questions -- next 20 history     # ce urmează de verificat
+npm run questions -- old 50              # cele verificate cel mai demult, bune de recitit
+npm run questions -- gaps                # unde sunt puține întrebări
+npm run questions -- gaps Isaia          # ce capitole din Isaia nu au nicio întrebare
+npm run questions -- similar "textul"    # ce s-a întrebat deja despre același lucru
+npm run questions -- similar             # întrebările care seamănă cel mai mult între ele
 npm run questions -- confirm <id>...     # am citit-o în sursă
 npm run questions -- doubt <id>...       # a fost semnalată: se verifică din nou
 ```
@@ -91,6 +97,12 @@ npm run questions -- doubt <id>...       # a fost semnalată: se verifică din n
 Registrul păstrează și amprenta textului. Dacă o întrebare este nouă sau se schimbă după ce a fost
 verificată, `npm test` și `npm run build` nu trec până când nu este citită din nou în sursă și confirmată. Ce este
 deja `read` și nu s-a schimbat nu se mai verifică. `confirm` se scrie numai după citirea sursei.
+
+## Testele
+
+GitHub le rulează singur la fiecare modificare trimisă; le vezi în fila **Actions**. Regulile bazei de date
+au testele lor (`rules`), pornite cu `npm run test:rules`. Acestea cer Java 21 sau mai nou, așa că local
+nu sunt obligatorii.
 
 Testele verifică fișierele cu întrebări și evenimente, regulile, telefonul gazdei și setările camerei. Joacă și partide întregi, cu 2–12 jucători și cu toate întrebările, așa că
 `npm test` prinde repede o schimbare care strică jocul.

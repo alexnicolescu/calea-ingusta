@@ -1,4 +1,4 @@
-import { ChoiceQuestion } from '../model/question';
+import type { ChoiceQuestion } from '../model/question';
 
 /** A short verse, shown to everybody and asked about some rounds later. */
 export interface DailyText {
@@ -30,6 +30,15 @@ export function questionAbout(dailyText: DailyText): ChoiceQuestion {
     learn: `„${text}” ${learn}`,
     sources: [{ label: reference, url }],
   };
+}
+
+/** What the ledger follows: the daily texts are checked in the same way as the questions. */
+export function dailyTextRecords() {
+  return DAILY_TEXTS.map((text) => ({
+    id: dailyTextId(text),
+    ...text,
+    sources: [{ label: text.reference, url: text.url }],
+  }));
 }
 
 export const DAILY_TEXTS: DailyText[] = [

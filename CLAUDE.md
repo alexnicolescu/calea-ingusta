@@ -21,7 +21,17 @@ many are waiting and how many are new or changed. Tell her again at the end.
   one that players reported back to the waiting ones.
 - Do not check again what is `read` and unchanged. `next 20 history` gives what comes next, grouped
   by source page.
-- Look for a question with the same answer and source before adding one.
+- Choose what to add with `npm run questions -- gaps` (and `gaps <book>`): prefer what is missing.
+- Before adding one, run `npm run questions -- similar "prompt and answer"`; leave out what was asked
+  already, also as true/false or on a map.
+- The daily texts (`content/daily-texts.ts`) follow all these rules. Their ids have spaces: quote them.
+- `old 50` gives those read the longest ago, for when she wants them read again.
 - Say „ilustrare”, not „pildă” or „parabolă”.
 
 `npm test` and `npm run build` fail while a question is new or changed and not confirmed.
+
+## Before pushing
+
+Run `npm test -- --watch=false` and `npm run build`, then push and look at the run on GitHub Actions. The tests
+of `database.rules.json` (`npm run test:rules`) need an emulator; where it cannot be downloaded, only
+GitHub runs them. Change the rules and their tests together.

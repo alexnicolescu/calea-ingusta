@@ -1,4 +1,5 @@
-import { Question } from '../../../model/question';
+import { Question, Source } from '../../../model/question';
+import { dailyTextRecords } from '../../daily-texts';
 import bible from '../bible.json';
 import creation from '../creation.json';
 import history from '../history.json';
@@ -8,10 +9,11 @@ import preaching from '../preaching.json';
 import song from '../song.json';
 import { CERTAINTIES, fingerprintOf, Ledger, StoredRecord, unaccounted } from './ledger';
 import ledgerFile from './ledger.json';
+import { askedBy, wordsOf } from './similarity';
 import { faultOf } from './source-rules';
 
 const ledger = ledgerFile as unknown as Ledger;
-const records = [
+const questionRecords = [
   ...bible,
   ...creation,
   ...history,
@@ -19,13 +21,14 @@ const records = [
   ...preaching,
   ...song,
 ] as unknown as StoredRecord[];
+const records: StoredRecord[] = [...questionRecords, ...dailyTextRecords()];
 
 describe('the ledger of checked questions', () => {
   /**
    * When this fails, a question is new or was changed after it was checked. Read it against its
    * source, then run: npm run questions -- confirm <id>
    */
-  it('knows every question exactly as it is now', () => {
+  it('knows every question and every daily text exactly as it is now', () => {
     expect(unaccounted(records, ledger)).toEqual([]);
   });
 
@@ -46,6 +49,21 @@ describe('the ledger of checked questions', () => {
   });
 });
 
+describe('the questions', () => {
+  /** When this fails, look for what was asked already: npm run questions -- similar "the text" */
+  it('never ask the same thing with the same words', () => {
+    const first = new Map<string, string>();
+    const repeated = questionRecords.flatMap((record) => {
+      if (record['format'] === 'trueFalse') return [];
+      const asked = [...wordsOf(askedBy(record))].sort().join(' ');
+      const before = first.get(asked);
+      first.set(asked, record.id);
+      return before ? [`${before} = ${record.id}`] : [];
+    });
+    expect(repeated).toEqual([]);
+  });
+});
+
 describe('the sources', () => {
   let questions: Question[];
 
@@ -54,7 +72,8 @@ describe('the sources', () => {
   });
 
   it('are Romanian pages or marked as English, with verses from the study edition', () => {
-    const faults = questions.flatMap(({ id, sources }) =>
+    const sourced: { id: string; sources: Source[] }[] = [...questions, ...dailyTextRecords()];
+    const faults = sourced.flatMap(({ id, sources }) =>
       sources.flatMap((source) => {
         const fault = faultOf(source);
         return fault ? [`${id}: ${fault} (${source.label})`] : [];

@@ -9,6 +9,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "test:rules": "npx -y firebase-tools@15 --project demo-calea-ingusta emulators:exec --only database \"vitest run --root rules\"",
     "questions": "node tools/questions.ts"
   },
   "private": true,
