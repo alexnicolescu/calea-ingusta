@@ -5,7 +5,17 @@ import { newGame, SAMPLE_BANK, seededRandom } from '../../../domain/testing/game
 import { DecorType } from './decor';
 import { landscapeOf, SCENES } from './scenes';
 
-const HOMES: DecorType[] = ['house', 'cottage', 'cabin', 'chalet', 'beachHouse', 'townhouse'];
+const HOMES: DecorType[] = [
+  'house',
+  'cottage',
+  'cabin',
+  'chalet',
+  'beachHouse',
+  'townhouse',
+  'clayHouse',
+  'hut',
+  'stiltHouse',
+];
 
 describe('the scenes', () => {
   it.each(LANDSCAPES)('have homes everywhere around the road in the %s', (landscape) => {

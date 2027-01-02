@@ -1,0 +1,132 @@
+:host {
+  position: absolute;
+  inset: 0;
+}
+i {
+  position: absolute;
+  top: -20px;
+  width: 9px;
+  height: 9px;
+  opacity: 0;
+  animation: fall linear infinite;
+}
+.petal {
+  border-radius: 80% 10%;
+  background: #f7bfd2;
+}
+.fallen {
+  border-radius: 80% 10%;
+  background: #d9762b;
+}
+.blown {
+  border-radius: 80% 10%;
+  background: #d9762b;
+  top: calc(var(--height) * 1%);
+  left: -20px !important;
+  animation-name: blow;
+}
+.butterfly,
+.firefly {
+  top: calc(18% + var(--height) * 0.6%);
+  animation: wander ease-in-out infinite alternate;
+}
+.butterfly {
+  width: 13px;
+  height: 10px;
+  /* Two wings. */
+  background:
+    radial-gradient(closest-side, #f6a13c 92%, transparent) 0 0 / 52% 100% no-repeat,
+    radial-gradient(closest-side, #f6a13c 92%, transparent) 100% 0 / 52% 100% no-repeat;
+}
+.butterfly:nth-of-type(even) {
+  filter: hue-rotate(160deg);
+}
+/* A few are enough. */
+.butterfly:nth-of-type(n + 6) {
+  display: none;
+}
+.firefly {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f8f59a;
+  box-shadow: 0 0 9px 4px rgb(248 245 154 / 0.5);
+}
+.flake {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+}
+.rain {
+  width: 2px;
+  height: 18px;
+  background: #cfe3ee;
+  animation-name: rain;
+}
+@keyframes fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+  8%,
+  80% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(26px, 50vh, 0) rotate(180deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-8px, 100vh, 0) rotate(360deg);
+  }
+}
+@keyframes blow {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+  10%,
+  85% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(50vw, -40px, 0) rotate(400deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(105vw, 30px, 0) rotate(800deg);
+  }
+}
+@keyframes wander {
+  0% {
+    opacity: 0.1;
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    opacity: 0.95;
+    transform: translate3d(24px, -26px, 0) rotate(14deg);
+  }
+  50% {
+    opacity: 0.4;
+    transform: translate3d(50px, 8px, 0) rotate(-12deg);
+  }
+  75% {
+    opacity: 1;
+    transform: translate3d(18px, 34px, 0) rotate(10deg);
+  }
+  100% {
+    opacity: 0.3;
+    transform: translate3d(-22px, 10px, 0) rotate(-8deg);
+  }
+}
+@keyframes rain {
+  0% {
+    opacity: 0.7;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0.4;
+    transform: translate3d(-30px, 105vh, 0);
+  }
+}

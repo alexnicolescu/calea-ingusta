@@ -8,7 +8,7 @@
   @if (game.phase === 'finished') {
     <app-finale [game]="game" />
   } @else {
-    <main class="table" [attr.data-season]="season()">
+    <main class="table" appAtmosphere [game]="game">
       <app-scenery [game]="game" />
       <app-board [game]="game" />
       <aside>

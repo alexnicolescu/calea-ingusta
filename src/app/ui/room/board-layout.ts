@@ -17,6 +17,8 @@ export interface BoardLayout {
   river: string;
   bridges: Point[];
   decor: (Point & { type: DecorType })[];
+  /** Small free places between the decor, beside the road. */
+  spots: Point[];
 }
 
 export const CELL = 64;
@@ -43,6 +45,9 @@ export function layoutFor(road: Place[], decor: DecorType[]): BoardLayout {
     headings: headingsAlong(points),
     decor: crossings.flatMap((crossed, row) =>
       row === riverAfter ? [] : decorAfter(row, crossed, columns, decor),
+    ),
+    spots: crossings.flatMap((crossed, row) =>
+      row === riverAfter ? [] : spotsAfter(row, crossed, columns),
     ),
     road: `M${points.map(({ x, y }) => `${x} ${y}`).join('L')}Z`,
   };
@@ -98,4 +103,10 @@ function decorAfter(
       x: (column + 0.5 + (index % 2 === 0 ? 0.12 : -0.15)) * CELL,
       y: (row + 1) * CELL + 9,
     }));
+}
+
+function spotsAfter(row: number, crossed: number[], columns: number): Point[] {
+  return Array.from({ length: columns - 1 }, (_, column) => column + 1)
+    .filter((column) => !crossed.includes(column) && !crossed.includes(column - 1))
+    .map((column) => ({ x: column * CELL, y: (row + 1) * CELL + 11 }));
 }

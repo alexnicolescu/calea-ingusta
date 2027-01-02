@@ -1,15 +1,21 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
-export type BuildingType =
-  | 'house'
-  | 'cottage'
-  | 'cabin'
-  | 'chalet'
-  | 'beachHouse'
-  | 'townhouse'
-  | 'shop'
-  | 'flats'
-  | 'lighthouse';
+export const BUILDINGS = [
+  'house',
+  'cottage',
+  'cabin',
+  'chalet',
+  'beachHouse',
+  'townhouse',
+  'shop',
+  'flats',
+  'lighthouse',
+  'clayHouse',
+  'hut',
+  'stiltHouse',
+  'tent',
+] as const;
+export type BuildingType = (typeof BUILDINGS)[number];
 
 /** A place where people live or work, about 30 units high and standing on its own origin. */
 @Component({
@@ -17,6 +23,11 @@ export type BuildingType =
   template: `
     @switch (type()) {
       @case ('house') {
+        <svg:g class="smoke">
+          <svg:circle cx="7" cy="-27" r="1.800" />
+          <svg:circle cx="9" cy="-31" r="2.500" />
+          <svg:circle cx="8" cy="-36" r="3.200" />
+        </svg:g>
         <svg:path d="M-11 0 V-13 H11 V0Z" fill="#fff3d9" />
         <svg:path d="M-14 -12 L0 -25 L14 -12Z" fill="#c9674a" />
         <svg:path d="M5 -24 H8.500 V-17 L5 -20.500Z" fill="#a4523a" />
@@ -28,6 +39,11 @@ export type BuildingType =
         <svg:path d="M1.500 0 V-9 H7.500 V0Z" fill="#8a5a3c" />
       }
       @case ('cottage') {
+        <svg:g class="smoke">
+          <svg:circle cx="-7" cy="-31" r="1.800" />
+          <svg:circle cx="-5" cy="-35" r="2.500" />
+          <svg:circle cx="-6" cy="-40" r="3.200" />
+        </svg:g>
         <svg:path d="M-13 0 V-12 H13 V0Z" fill="#cfe3ea" />
         <svg:path d="M-16 -11 L-10 -23 H10 L16 -11Z" fill="#5f7f96" />
         <svg:path d="M-9 -23 H-5 V-28 H-9Z" fill="#a4523a" />
@@ -40,6 +56,12 @@ export type BuildingType =
         <svg:rect x="5" y="-8.500" width="5" height="5" rx="1" class="window" />
       }
       @case ('cabin') {
+        <svg:g class="smoke">
+          <svg:circle cx="8" cy="-28" r="1.800" />
+          <svg:circle cx="10" cy="-32" r="2.500" />
+          <svg:circle cx="9" cy="-37" r="3.200" />
+        </svg:g>
+        <svg:path d="M6 -14 V-25 H10 V-14Z" fill="#8f6a55" />
         <svg:path d="M-12 0 V-12 H12 V0Z" fill="#b07a4b" />
         <svg:path d="M-12 -3 H12 M-12 -6 H12 M-12 -9 H12" stroke="#8a5a3c" stroke-width="0.900" />
         <svg:path d="M-15 -11 L0 -27 L15 -11Z" fill="#6f4a34" />
@@ -52,6 +74,12 @@ export type BuildingType =
         <svg:rect x="2" y="-8.500" width="6.500" height="5" rx="1" class="window" />
       }
       @case ('chalet') {
+        <svg:g class="smoke">
+          <svg:circle cx="9" cy="-28" r="1.800" />
+          <svg:circle cx="11" cy="-32" r="2.500" />
+          <svg:circle cx="10" cy="-37" r="3.200" />
+        </svg:g>
+        <svg:path d="M7 -14 V-25 H11 V-14Z" fill="#8f6a55" />
         <svg:path d="M-13 0 V-7 H13 V0Z" fill="#fff3d9" />
         <svg:path d="M-13 -7 V-15 H13 V-7Z" fill="#b07a4b" />
         <svg:path d="M-19 -13 L0 -25 L19 -13 L18 -11 L0 -21 L-18 -11Z" fill="#7a4f35" />
@@ -132,10 +160,49 @@ export type BuildingType =
         <svg:path d="M-6 -28 H6 V-30 H-6Z M-4.500 -35 L0 -39 L4.500 -35Z" fill="#4a5a68" />
         <svg:path d="M-2 0 V-4 a2 2 0 0 1 4 0 V0Z" fill="#8a5a3c" />
       }
+      @case ('clayHouse') {
+        <svg:path d="M-13 0 V-16 H5 V0Z" fill="#e2b98a" />
+        <svg:path d="M5 0 V-11 H14 V0Z" fill="#d3a372" />
+        <svg:path d="M-14 -16 H6 V-18.500 H-14Z M5 -11 H15 V-13 H5Z" fill="#b9854f" />
+        <svg:path
+          d="M-10 -13 v1.500 M-6 -13 v1.500 M-2 -13 v1.500 M2 -13 v1.500"
+          stroke="#8a5a3c"
+        />
+        <svg:path d="M-8 0 V-7 a2.500 2.500 0 0 1 5 0 V0Z" fill="#7a4f35" />
+        <svg:rect x="-0.500" y="-9" width="3.500" height="4" rx="1" class="window" />
+        <svg:rect x="8" y="-7.500" width="3.500" height="4" rx="1" class="window" />
+      }
+      @case ('hut') {
+        <svg:path d="M-9 0 V-11 H9 V0Z" fill="#d9a877" />
+        <svg:path d="M-9 -4 l3 -2 l3 2 l3 -2 l3 2 l3 -2 l3 2" stroke="#a9653c" fill="none" />
+        <svg:path d="M-14 -9 L0 -25 L14 -9 C6 -12 -6 -12 -14 -9Z" fill="#c9a24f" />
+        <svg:path d="M-7 -14 L-9 -10 M0 -20 V-11 M7 -14 L9 -10" stroke="#a37e35" />
+        <svg:path d="M-2.500 0 V-8 a2.500 2 0 0 1 5 0 V0Z" class="window" />
+      }
+      @case ('stiltHouse') {
+        <svg:path
+          d="M-10 0 V-7 M-3 0 V-7 M4 0 V-7 M10 0 V-7"
+          stroke="#8a5a3c"
+          stroke-width="1.800"
+        />
+        <svg:path d="M-12 -7 V-17 H12 V-7Z" fill="#c99a63" />
+        <svg:path d="M-14 -6 H14 V-8 H-14Z" fill="#8a5a3c" />
+        <svg:path d="M-18 -15 C-10 -18 -5 -23 0 -28 C5 -23 10 -18 18 -15Z" fill="#8f5a3d" />
+        <svg:rect x="-9" y="-14" width="5" height="4.500" rx="0.800" class="window" />
+        <svg:path d="M1 -8 V-15 H7 V-8Z" fill="#6f4a34" />
+        <svg:path d="M4 -7 L9 0" stroke="#8a5a3c" stroke-width="1.600" />
+      }
+      @case ('tent') {
+        <svg:path d="M-17 0 L-9 -15 L0 -19 L9 -15 L17 0Z" fill="#7a5a4a" />
+        <svg:path d="M-9 -15 L0 -19 L9 -15 L12 -9 H-12Z" fill="#94705c" />
+        <svg:path d="M-12.500 -9 H12.500 L13.500 -7 H-13.500Z" fill="#e9c27a" />
+        <svg:path d="M-4 0 L0 -12 L4 0Z" class="window" />
+      }
     }
   `,
   styles: `
     .window,
+    .smoke,
     .snow {
       transition:
         fill 2s,
@@ -143,6 +210,10 @@ export type BuildingType =
     }
     .window {
       fill: var(--window);
+    }
+    .smoke {
+      fill: #ffffff;
+      opacity: var(--smoke);
     }
     .snow {
       fill: #ffffff;

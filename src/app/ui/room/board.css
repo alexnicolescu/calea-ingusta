@@ -48,7 +48,12 @@
   fill: none;
   stroke: var(--river);
   stroke-width: 13;
+  filter: var(--shade);
   transition: stroke 2s;
+}
+/* The light of the moment; the squares and the pawns stay as bright as by day. */
+.decor {
+  filter: var(--shade);
 }
 .planks {
   stroke: #b98a55;

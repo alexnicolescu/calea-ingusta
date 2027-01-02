@@ -39,6 +39,8 @@
   --flower-opacity: 1;
   --river: #6fbfe0;
   --window: #9ed3e6;
+  --bloom: #f48fb1;
+  --smoke: 0;
 }
 [data-season='summer'] {
   --sky-high: #7fcbef;
@@ -50,6 +52,7 @@
   --cap: #e4573f;
   --cap-opacity: 0.9;
   --flower: #fff3a8;
+  --bloom: #ff8f6b;
 }
 [data-season='autumn'] {
   --sky-high: #c3d6de;
@@ -63,6 +66,8 @@
   --flower: #b5563a;
   --flower-opacity: 0.8;
   --window: #ffdf8c;
+  --bloom: #e8b23a;
+  --smoke: 0.55;
 }
 [data-season='winter'] {
   --sky-high: #a9c3d8;
@@ -77,6 +82,86 @@
   --flower-opacity: 0;
   --river: #b5dcec;
   --window: #ffdf8c;
+  /* The first flowers, through the snow. */
+  --bloom: #a993e0;
+  --smoke: 0.85;
+}
+/* A cooler and greener time of rain, without snow. */
+[data-season='winter'][data-climate='warm'] {
+  --sky-high: #9fc4d6;
+  --sky-low: #e6efe6;
+  --hill: #a8c795;
+  --meadow: #93bb7f;
+  --leaf: #4b8f58;
+  --leaf-light: #69a86c;
+  --cap-opacity: 0;
+  --snow-opacity: 0;
+  --flower: #fff3a8;
+  --flower-opacity: 0.9;
+  --river: #6fb3d0;
+  --smoke: 0.4;
+}
+
+/* The light of the moment, over the colours of the season. */
+:root {
+  --light: transparent;
+  --light-opacity: 0;
+  --shade: none;
+  /* How much is seen of the moon, the stars and the lit windows. */
+  --night: 0;
+  --sun: #ffe08a;
+  --sun-x: 318px;
+  --sun-y: 78px;
+}
+[data-light='morning'] {
+  --sky-low: #fde3cd;
+  --light: #ffd2a1;
+  --light-opacity: 0.14;
+  --sun: #ffd27a;
+  --sun-x: 96px;
+  --sun-y: 128px;
+}
+[data-light='sunset'] {
+  --sky-high: #a7a5d3;
+  --sky-low: #ffc595;
+  --light: #f0764a;
+  --light-opacity: 0.15;
+  --shade: brightness(0.93) sepia(0.18);
+  --window: #ffdf8c;
+  --night: 0.35;
+  --sun: #ff9d5c;
+  --sun-x: 276px;
+  --sun-y: 140px;
+}
+[data-light='night'] {
+  --sky-high: #55709f;
+  --sky-low: #a9bcd8;
+  --light: #142a6b;
+  --light-opacity: 0.6;
+  --shade: brightness(0.66) saturate(0.8);
+  --window: #ffe08a;
+  --night: 1;
+  --sun-y: 224px;
+}
+[data-light='feast'] {
+  --light: #ffd866;
+  --light-opacity: 0.2;
+}
+[data-light='storm'] {
+  --light: #33485a;
+  --light-opacity: 0.42;
+  --shade: brightness(0.78) saturate(0.85);
+  --window: #ffdf8c;
+  --night: 0.4;
+  --sun-y: 224px;
+}
+[data-light='dusk'] {
+  --light: #6b3a4a;
+  --light-opacity: 0.3;
+  --shade: brightness(0.85);
+  --window: #ffdf8c;
+  --night: 0.4;
+  --sun-y: 224px;
 }
 
 *,

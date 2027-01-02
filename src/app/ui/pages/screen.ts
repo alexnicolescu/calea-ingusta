@@ -15,8 +15,8 @@ import { Finale } from '../room/finale';
 import { PlayerStrip } from '../room/player-strip';
 import { RoundAnnouncement } from '../room/round-announcement';
 import { RoundBanner } from '../room/round-banner';
+import { Atmosphere } from '../room/scenery/atmosphere';
 import { Scenery } from '../room/scenery/scenery';
-import { seasonOf } from '../room/scenery/season';
 import { TurnCaption } from '../room/turn-caption';
 import { Confetti } from '../shared/confetti';
 import { Connecting } from '../shared/connecting';
@@ -27,6 +27,7 @@ import { QrCode } from '../shared/qr-code';
 @Component({
   selector: 'app-screen',
   imports: [
+    Atmosphere,
     Board,
     Confetti,
     Connecting,
@@ -49,10 +50,6 @@ export class Screen implements OnInit {
 
   protected readonly session = inject(RoomSession);
   protected readonly address = location.host;
-  protected readonly season = computed(() => {
-    const game = this.session.game();
-    return game ? seasonOf(game) : null;
-  });
   protected readonly url = computed(() => roomUrl(this.session.code()));
   protected readonly message = computed(() => {
     switch (this.session.status()) {

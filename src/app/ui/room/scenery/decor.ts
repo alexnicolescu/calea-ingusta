@@ -1,8 +1,14 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { Building, BuildingType } from './building';
+import { Animal, AnimalType } from './animal';
+import { Building, BUILDINGS, BuildingType } from './building';
+import { Plant, PlantType } from './plant';
+import { RoadsideSign, RoadsideSignType } from './roadside-sign';
 
 export type DecorType =
+  | AnimalType
   | BuildingType
+  | PlantType
+  | RoadsideSignType
   | 'tree'
   | 'pine'
   | 'bush'
@@ -26,7 +32,7 @@ export type DecorType =
  */
 @Component({
   selector: 'g[appDecor]',
-  imports: [Building],
+  imports: [Animal, Building, Plant, RoadsideSign],
   template: `
     @let kind = type();
     @switch (kind) {
@@ -118,6 +124,7 @@ export type DecorType =
         <svg:ellipse cy="-6" rx="21" ry="9" fill="#e8d6a0" />
         <svg:ellipse cy="-6" rx="18.500" ry="7.200" class="water" />
         <svg:path d="M-10 -8 h7 M1 -4.500 h9" class="glint" />
+        <svg:path d="M-9 -9 l5 4 l-2 3 M4 -11 l3 4 l6 1" class="ice" />
         <svg:path d="M-17 -5 v-9 M-14 -4 v-12 M17 -5 v-8" class="blade" />
         <svg:path d="M-17 -14 v-3 M-14 -16 v-3 M17 -13 v-3" class="tail" />
       }
@@ -188,6 +195,35 @@ export type DecorType =
         <svg:circle cx="-6" cy="-1" r="1.800" fill="#3a3a3a" />
         <svg:circle cx="6" cy="-1" r="1.800" fill="#3a3a3a" />
       }
+      @case ('lamb')
+      @case ('rabbit')
+      @case ('fawn')
+      @case ('lionAndLamb')
+      @case ('ibex')
+      @case ('cat')
+      @case ('duck')
+      @case ('camel')
+      @case ('giraffe')
+      @case ('elephant')
+      @case ('heron')
+      @case ('turtle') {
+        <svg:g [appAnimal]="kind" />
+      }
+      @case ('baobab')
+      @case ('acacia')
+      @case ('bamboo')
+      @case ('paddy')
+      @case ('duneGrass')
+      @case ('fruitTree') {
+        <svg:g [appPlant]="kind" />
+      }
+      @case ('blossom')
+      @case ('sheaf')
+      @case ('basket')
+      @case ('prints')
+      @case ('drift') {
+        <svg:g [appRoadsideSign]="kind" />
+      }
       @default {
         <svg:g [appBuilding]="kind" />
       }
@@ -241,6 +277,13 @@ export type DecorType =
       stroke-width: 1.2;
       opacity: 0.7;
     }
+    .ice {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 1;
+      opacity: var(--snow-opacity);
+      transition: opacity 2s;
+    }
     .blade {
       stroke: var(--leaf);
       stroke-width: 1.4;
@@ -254,4 +297,11 @@ export type DecorType =
 })
 export class Decor {
   readonly type = input.required<DecorType>({ alias: 'appDecor' });
+}
+
+/** How high above the ground its light is, for a place that is lit at night. */
+export function lightHeight(type: DecorType): number | null {
+  if (type === 'lamp') return 27;
+  if (type === 'lighthouse') return 32;
+  return BUILDINGS.some((building) => building === type) ? 9 : null;
 }

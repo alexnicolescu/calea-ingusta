@@ -23,12 +23,21 @@
         <path d="M-17 -15 V15 M17 -15 V15" class="rails" />
       </g>
     }
-    @for (item of layout().decor; track $index) {
-      <g
-        [appDecor]="item.type"
-        [attr.transform]="'translate(' + item.x + ' ' + item.y + ') scale(0.82)'"
-      />
-    }
+    <g class="decor">
+      @for (item of roadside(); track $index) {
+        <g
+          [appDecor]="item.type"
+          [attr.transform]="'translate(' + item.x + ' ' + item.y + ') scale(0.62)'"
+        />
+      }
+      @for (item of decor(); track $index) {
+        <g
+          [appDecor]="item.type"
+          [attr.transform]="'translate(' + item.x + ' ' + item.y + ') scale(' + decorScale + ')'"
+        />
+      }
+    </g>
+    <g [appGlow]="lights()" />
     @for (type of game().board; track $index) {
       <g
         class="square"

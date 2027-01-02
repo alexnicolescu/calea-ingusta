@@ -1,5 +1,12 @@
 <svg class="sky" viewBox="0 0 390 250" preserveAspectRatio="xMidYMax meet">
-  <circle class="sun" cx="318" cy="66" r="24" />
+  <circle class="sun" r="24" />
+  @if (weather() === 'rainbow') {
+    <g class="rainbow">
+      @for (color of rainbow; track color) {
+        <path [attr.d]="arcOf(176 - $index * 7)" [attr.stroke]="color" />
+      }
+    </g>
+  }
   <g [appHorizon]="landscape()" />
   @for (item of scene().horizon; track $index) {
     <g [appDecor]="item.type" [attr.transform]="placeOf(item)" />
@@ -15,8 +22,12 @@
   <ellipse cx="28" cy="19" rx="17" ry="13" />
   <ellipse cx="54" cy="17" rx="20" ry="16" />
 </svg>
+@if (flyer(); as bird) {
+  <app-bird [type]="bird" />
+  <app-bird class="second" [type]="bird" />
+}
 <svg class="meadow" viewBox="0 0 390 150" preserveAspectRatio="xMidYMax meet">
-  @if (landscape() === 'seaside') {
+  @if (isBeach()) {
     <path
       class="sand"
       d="M-1200 1000 V60 C-800 44 -400 68 -100 54 C0 48 100 60 200 54 C300 48 420 62 700 54 C1000 46 1300 64 1600 56 V1000Z"
@@ -27,14 +38,29 @@
     <g [appDecor]="item.type" [attr.transform]="placeOf(item)" />
   }
 </svg>
+@if (weather() === 'mist') {
+  <div class="mist"></div>
+}
 <div class="light"></div>
+<!-- What shines through the dark of the night. -->
+<svg class="sky lit" viewBox="0 0 390 250" preserveAspectRatio="xMidYMax meet">
+  <g class="stars">
+    @for (star of stars; track $index) {
+      <circle [attr.cx]="star.x" [attr.cy]="star.y" [attr.r]="star.radius" />
+    }
+    <circle cx="312" cy="86" r="30" opacity="0.18" />
+    <circle class="moon" cx="312" cy="86" r="19" />
+    <g class="craters">
+      <circle cx="306" cy="80" r="4" />
+      <circle cx="319" cy="88" r="3" />
+      <circle cx="309" cy="95" r="2.400" />
+    </g>
+  </g>
+  <g [appGlow]="horizonLights()" />
+</svg>
+<svg class="meadow" viewBox="0 0 390 150" preserveAspectRatio="xMidYMax meet">
+  <g [appGlow]="foregroundLights()" />
+</svg>
 @if (particle(); as kind) {
-  @for (item of particles; track $index) {
-    <i
-      [class]="kind"
-      [style.left.%]="item.left"
-      [style.animation-delay.s]="item.delay"
-      [style.animation-duration.s]="kind === 'rain' ? 0.9 : item.seconds"
-    ></i>
-  }
+  <app-air [kind]="kind" />
 }

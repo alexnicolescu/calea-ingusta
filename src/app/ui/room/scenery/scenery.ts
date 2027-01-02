@@ -1,22 +1,27 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { roundEvent } from '../../../domain/content/round-events';
 import { GameView } from '../../../domain/model/views';
+import { climateOf, lightOf, seasonOf, weatherOf } from './atmosphere';
+import { Air } from './air';
+import { Bird } from './bird';
 import { Decor } from './decor';
+import { flyerOf } from './flyers';
+import { Glow, litPlaces } from './glow';
 import { Horizon } from './horizon';
-import { landscapeOf, PlacedDecor, SCENES } from './scenes';
-import { seasonOf } from './season';
+import { particleOf } from './particles';
+import { isBeach, landscapeOf, PlacedDecor, SCENES } from './scenes';
 
-const PARTICLES = 14;
+const STARS = 46;
+const RAINBOW = ['#e8705f', '#f3a65a', '#f7d86c', '#8fca84', '#6fb4dd', '#8f86cf'];
 /** The edge of the sea, wider than any screen. */
 const WAVES = `M-1200 1000V108q15 -8 30 0${'t30 0'.repeat(93)}V1000Z`;
 
-/** The place around the board: the sky, the country, and what the season brings. */
+/** The place around the board: the sky, the country, and what the season and the hour bring. */
 @Component({
   selector: 'app-scenery',
-  imports: [Decor, Horizon],
+  imports: [Air, Bird, Decor, Glow, Horizon],
   templateUrl: './scenery.html',
   styleUrl: './scenery.css',
-  host: { 'aria-hidden': 'true', '[class]': 'mood()', '[attr.data-landscape]': 'landscape()' },
+  host: { 'aria-hidden': 'true', '[attr.data-landscape]': 'landscape()' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Scenery {
@@ -24,19 +29,36 @@ export class Scenery {
 
   protected readonly landscape = computed(() => landscapeOf(this.game()));
   protected readonly scene = computed(() => SCENES[this.landscape()]);
-  protected readonly mood = computed(() => roundEvent(this.game().roundEventId).scenery);
-  /** What floats in the air. They move without any script. */
-  protected readonly particle = computed(() => {
-    if (this.mood() === 'storm') return 'rain';
-    const season = seasonOf(this.game());
-    return ({ spring: 'petal', summer: null, autumn: 'fallen', winter: 'flake' } as const)[season];
-  });
+  protected readonly isBeach = computed(() => isBeach(this.landscape()));
+  protected readonly weather = computed(() => weatherOf(this.game()));
+  private readonly season = computed(() => seasonOf(this.game()));
+  private readonly light = computed(() => lightOf(this.game()));
+  protected readonly flyer = computed(() => flyerOf(this.landscape(), this.season(), this.light()));
+  /** What floats in the air. */
+  protected readonly particle = computed(() =>
+    particleOf({
+      season: this.season(),
+      climate: climateOf(this.game()),
+      light: this.light(),
+      weather: this.weather(),
+    }),
+  );
+  protected readonly horizonLights = computed(() => litPlaces(this.scene().horizon));
+  protected readonly foregroundLights = computed(() => litPlaces(this.scene().foreground));
+
   protected readonly waves = WAVES;
-  protected readonly particles = Array.from({ length: PARTICLES }, (_, index) => ({
-    left: (index * 37 + 5) % 100,
-    delay: -((index * 1.9) % 9),
-    seconds: 8 + ((index * 5) % 6),
+  protected readonly rainbow = RAINBOW;
+  /** Also beyond the edges, for wide screens. */
+  protected readonly stars = Array.from({ length: STARS }, (_, index) => ({
+    x: ((index * 197 + 23) % 1100) - 350,
+    y: ((index * 61) % 132) + 4,
+    radius: 0.8 + (index % 3) * 0.45,
   }));
+
+  /** One colour of the rainbow, from the ground to the ground. */
+  protected arcOf(radius: number): string {
+    return `M${120 - radius} 215a${radius} ${radius} 0 0 1 ${2 * radius} 0`;
+  }
 
   protected placeOf({ x, y, scale }: PlacedDecor): string {
     return `translate(${x} ${y}) scale(${scale})`;

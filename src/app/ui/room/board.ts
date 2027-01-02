@@ -19,11 +19,16 @@ import { Pawn } from '../shared/pawn/pawn';
 import { Mood } from '../shared/pawn/pawn-appearance';
 import { SQUARE_COLORS, SquareIcon } from '../shared/square-icon';
 import { RollingDie } from '../shared/rolling-die';
+import { climateOf, growthOf, seasonOf } from './scenery/atmosphere';
 import { Decor } from './scenery/decor';
+import { Glow, litPlaces } from './scenery/glow';
+import { grown, roadsideFor } from './scenery/roadside';
 import { landscapeOf, SCENES } from './scenery/scenes';
 import { BoardLayout, CELL, layoutFor, Point } from './board-layout';
 import { BoardWindow, fittedWidth, lookAt, nearestScale } from './camera';
 
+/** So that the decor leaves room for the road. */
+const DECOR_SCALE = 0.82;
 const ROLL_MILLISECONDS = 1500;
 const HOP_MILLISECONDS = 200;
 /** In pixels: even a high sheet leaves the pawn on turn in sight. */
@@ -40,7 +45,7 @@ const EDGE = { x: 24, top: 44, bottom: 12 };
 
 @Component({
   selector: 'app-board',
-  imports: [Decor, Pawn, RollingDie, SquareIcon],
+  imports: [Decor, Glow, Pawn, RollingDie, SquareIcon],
   templateUrl: './board.html',
   styleUrl: './board.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -56,6 +61,7 @@ export class Board {
   private readonly place: HTMLElement = inject(ElementRef).nativeElement;
   private readonly sounds = inject(Sounds);
 
+  protected readonly decorScale = DECOR_SCALE;
   protected readonly colors = SQUARE_COLORS;
   protected readonly names = SQUARE_NAMES;
   protected readonly descriptions = SQUARE_DESCRIPTIONS;
@@ -66,6 +72,30 @@ export class Board {
   protected readonly layout = computed(() =>
     layoutFor(this.game().road, SCENES[landscapeOf(this.game())].decor),
   );
+  private readonly growth = computed(() => growthOf(this.game()));
+  protected readonly decor = computed(() =>
+    this.layout().decor.map((item, index) => ({
+      ...item,
+      type: grown(item.type, index, this.growth()),
+    })),
+  );
+  protected readonly lights = computed(() =>
+    litPlaces(this.layout().decor.map((item) => ({ ...item, scale: DECOR_SCALE }))),
+  );
+  /** What the season and the journey have put beside the road. */
+  protected readonly roadside = computed(() => {
+    const { spots } = this.layout();
+    const game = this.game();
+    const things = roadsideFor(spots.length, {
+      season: seasonOf(game),
+      climate: climateOf(game),
+      growth: this.growth(),
+    });
+    return spots.flatMap((spot, index) => {
+      const type = things[index];
+      return type ? [{ ...spot, type }] : [];
+    });
+  });
 
   /** Where the walking pawn is for now; the others stand on their own position. */
   private readonly walker = signal<{ playerId: string; position: number } | null>(null);

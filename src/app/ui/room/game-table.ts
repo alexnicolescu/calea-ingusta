@@ -24,8 +24,8 @@ import { PausePanel } from './pause-panel';
 import { PlayerStrip } from './player-strip';
 import { RoundBanner } from './round-banner';
 import { RoundAnnouncement } from './round-announcement';
+import { Atmosphere } from './scenery/atmosphere';
 import { Scenery } from './scenery/scenery';
-import { seasonOf } from './scenery/season';
 import { TurnCaption } from './turn-caption';
 
 /** The game on a player's phone. */
@@ -48,7 +48,7 @@ import { TurnCaption } from './turn-caption';
   ],
   templateUrl: './game-table.html',
   styleUrl: './game-table.css',
-  host: { '[attr.data-season]': 'season()' },
+  hostDirectives: [{ directive: Atmosphere, inputs: ['game'] }],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GameTable {
@@ -65,7 +65,6 @@ export class GameTable {
 
   /** Nothing covers the board while a pawn is on its way. */
   protected readonly isWalking = signal(false);
-  protected readonly season = computed(() => seasonOf(this.game()));
   protected readonly isMyMove = computed(() => this.me().step !== null);
   protected readonly hasQuestion = computed(() => !!this.game().step.question);
   protected readonly others = computed(() =>
