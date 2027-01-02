@@ -2,6 +2,7 @@
  * The state of the questions: which were checked, which changed since and which come next.
  *
  *   npm run questions                          how many are checked
+ *   npm run questions -- check                fails if some are new or changed; runs before a build
  *   npm run questions -- next 20 [category]    which to check next, grouped by source
  *   npm run questions -- confirm <id>...       each fact was read in the source
  *   npm run questions -- doubt <id>...         somebody reported it: back to the waiting ones
@@ -35,6 +36,9 @@ switch (command) {
   case 'status':
     showStatus();
     break;
+  case 'check':
+    check();
+    break;
   case 'next':
     showNext(Number(details[0] ?? 20), details[1]);
     break;
@@ -62,6 +66,15 @@ function showStatus(): void {
     const sure = own.filter(({ id }) => !open.has(id) && ledger[id][0] !== 'waiting').length;
     console.log(`${category.padEnd(10)} ${share(sure, own.length).padStart(6)} verificate`);
   }
+}
+
+function check(): void {
+  const open = unaccounted(records, ledger);
+  if (open.length === 0) return;
+  fail(
+    `Aceste întrebări sunt noi sau schimbate și nu au fost citite lângă sursă:\n${open.join('\n')}\n` +
+      'După ce le citești în sursă: npm run questions -- confirm <id>...',
+  );
 }
 
 /** First the new and the changed ones, then the waiting ones, then those audited long ago. */

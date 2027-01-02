@@ -89,7 +89,7 @@ npm run questions -- doubt <id>...       # a fost semnalată: se verifică din n
 ```
 
 Registrul păstrează și amprenta textului. Dacă o întrebare este nouă sau se schimbă după ce a fost
-verificată, `npm test` nu trece până când nu este citită din nou în sursă și confirmată. Ce este
+verificată, `npm test` și `npm run build` nu trec până când nu este citită din nou în sursă și confirmată. Ce este
 deja `read` și nu s-a schimbat nu se mai verifică. `confirm` se scrie numai după citirea sursei.
 
 Testele verifică fișierele cu întrebări și evenimente, regulile, telefonul gazdei și setările camerei. Joacă și partide întregi, cu 2–12 jucători și cu toate întrebările, așa că
