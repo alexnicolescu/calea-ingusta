@@ -130,7 +130,9 @@ const TERRACES = [0, 14, 28, 42, 56];
       @case ('jungle')
       @case ('outback')
       @case ('highlands')
-      @case ('vineyards') {
+      @case ('vineyards')
+      @case ('lagoon')
+      @case ('city') {
         <svg:g [appHorizonAfar]="landscape()" />
       }
       @default {

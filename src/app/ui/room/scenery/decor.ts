@@ -30,7 +30,8 @@ export type DecorType =
   | 'shells'
   | 'boat'
   | 'lamp'
-  | 'stand';
+  | 'stand'
+  | 'peacefulIsle';
 
 /**
  * Something small on the grass, about 30 units high and standing on its own origin.
@@ -201,6 +202,11 @@ export type DecorType =
         <svg:circle cx="-6" cy="-1" r="1.800" fill="#3a3a3a" />
         <svg:circle cx="6" cy="-1" r="1.800" fill="#3a3a3a" />
       }
+      @case ('peacefulIsle') {
+        <svg:ellipse cy="1" rx="29" ry="5.500" fill="#ecd59a" />
+        <svg:ellipse cy="-0.500" rx="26" ry="4.500" class="leaf-light" />
+        <svg:g appAnimal="lionAndLamb" />
+      }
       @case ('lamb')
       @case ('rabbit')
       @case ('fawn')
@@ -231,6 +237,10 @@ export type DecorType =
         <svg:g [appRoadsideSign]="kind" />
       }
       @case ('reindeer')
+      @case ('buffalo')
+      @case ('pelican')
+      @case ('pigeon')
+      @case ('squirrel')
       @case ('seal')
       @case ('horse')
       @case ('toucan')
@@ -241,6 +251,7 @@ export type DecorType =
         <svg:g [appAnimalAfar]="kind" />
       }
       @case ('jungleTree')
+      @case ('lotus')
       @case ('bigLeaves')
       @case ('gumTree')
       @case ('cactus')
@@ -250,6 +261,10 @@ export type DecorType =
         <svg:g [appPlantAfar]="kind" />
       }
       @case ('redCabin')
+      @case ('floatingHouse')
+      @case ('tower')
+      @case ('gardenFlats')
+      @case ('metro')
       @case ('yurt')
       @case ('longhouse')
       @case ('homestead')

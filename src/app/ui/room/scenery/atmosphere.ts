@@ -25,6 +25,7 @@ const WARM: Landscape[] = [
   'jungle',
   'outback',
   'vineyards',
+  'lagoon',
 ];
 
 /*

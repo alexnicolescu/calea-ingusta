@@ -16,7 +16,7 @@ const HOMES: DecorType[] = [
   'clayHouse',
   'hut',
   'stiltHouse',
-  ...BUILDINGS_AFAR,
+  ...BUILDINGS_AFAR.filter((building) => building !== 'metro'),
 ];
 
 describe('the scenes', () => {

@@ -8,6 +8,7 @@ export const PLANTS_AFAR = [
   'oliveTree',
   'cypress',
   'vines',
+  'lotus',
 ] as const;
 export type PlantAfarType = (typeof PLANTS_AFAR)[number];
 
@@ -113,6 +114,18 @@ export type PlantAfarType = (typeof PLANTS_AFAR)[number];
             d="M-13 -8 h4.400 l-2.200 5.500Z M-1.700 -8 h4.400 l-2.200 5.500Z M9.300 -8 h4.400 l-2.200 5.500Z"
           />
         </svg:g>
+      }
+      @case ('lotus') {
+        <svg:g class="leaf-light">
+          <svg:ellipse cx="-9" cy="-3" rx="8" ry="3" />
+          <svg:ellipse cx="9" cy="-2" rx="8" ry="2.800" />
+        </svg:g>
+        <svg:ellipse cx="1" cy="-6" rx="6.5" ry="2.4" class="leaf" />
+        <svg:path
+          d="M0 -5 C-7 -7 -7 -12 -6 -13 C-3 -12 -1 -9 0 -5Z M0 -5 C7 -7 7 -12 6 -13 C3 -12 1 -9 0 -5Z"
+          fill="#f4a3bd"
+        />
+        <svg:path d="M0 -5 C-4 -9 -3 -14 0 -16 C3 -14 4 -9 0 -5Z" fill="#fbc9da" />
       }
     }
   `,

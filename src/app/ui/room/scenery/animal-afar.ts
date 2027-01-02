@@ -9,6 +9,10 @@ export const ANIMALS_AFAR = [
   'kangaroo',
   'llama',
   'donkey',
+  'buffalo',
+  'pelican',
+  'pigeon',
+  'squirrel',
 ] as const;
 export type AnimalAfarType = (typeof ANIMALS_AFAR)[number];
 
@@ -141,6 +145,73 @@ export type AnimalAfarType = (typeof ANIMALS_AFAR)[number];
         />
         <svg:ellipse cx="-1.5" cy="-14" rx="4.5" ry="2.4" class="load" />
         <svg:circle cx="11.5" cy="-18.5" r="0.7" fill="#3a2a20" />
+      }
+      @case ('buffalo') {
+        <svg:path d="M-12 -2 C-14 -13 -6 -16 2 -15 C8 -15 10 -12 11 -8 L9 -2Z" fill="#5f5a5c" />
+        <svg:path
+          d="M7 -14 C10 -17 17 -16 18 -12 L19 -7 C18 -4.500 14 -4.500 13 -7 L8 -7Z"
+          fill="#6d676a"
+        />
+        <svg:path
+          d="M9 -15 C4 -17 3 -21 6 -23 M14 -16 C18 -17 20 -20 18 -23"
+          fill="none"
+          stroke="#d8cbb4"
+          stroke-width="2"
+        />
+        <svg:path d="M8 -13 L3.500 -12.500 L7.500 -10.500Z" fill="#5f5a5c" />
+        <svg:ellipse cx="16.5" cy="-6.3" rx="2.6" ry="2" fill="#8d8587" />
+        <svg:circle cx="13.5" cy="-11.5" r="0.8" fill="#1f1b1c" />
+        <svg:path
+          d="M-17 -1 q3 -2 6 0 M11 -1 q3 -2 6 0"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="1"
+          opacity="0.8"
+        />
+      }
+      @case ('pelican') {
+        <svg:path d="M-4 0 V-9 H5 V0Z" fill="#8a5a3c" />
+        <svg:path d="M-4 -9 H5 V-10.500 H-4Z" fill="#a9774d" />
+        <svg:path
+          d="M-9 -13 C-7 -19 2 -20 5 -17 C7 -20 3 -23 5 -27 C7 -30 11 -29 11 -26 C11 -23 9 -22 9.500 -18 C10 -13 4 -10.500 0 -10.500 C-4 -10.500 -8 -11 -9 -13Z"
+          fill="#fffdf6"
+        />
+        <svg:path d="M-9 -13 C-6 -17 0 -17 2 -15 C0 -12 -5 -11 -9 -13Z" fill="#d5dbe0" />
+        <svg:path d="M10.500 -27 L23 -23 L10.500 -24.500Z" fill="#e8903a" />
+        <svg:path d="M10.500 -25 L22 -23 C18 -18 11 -19 10.300 -23Z" fill="#f6bf62" />
+        <svg:circle cx="8.5" cy="-26.7" r="0.8" fill="#2a2f36" />
+      }
+      @case ('pigeon') {
+        <svg:path d="M-2 0 V-3 M1 0 V-3" stroke="#d9735f" stroke-width="1" />
+        <svg:path
+          d="M-13 -5 L-4 -11 C0 -12 3 -13 4 -16 C5 -19 9 -18.500 9.500 -15.500 C10 -10 7 -3 0 -2.500 C-4 -2.500 -6 -4 -7 -5Z"
+          fill="#8f9dac"
+        />
+        <svg:path
+          d="M-10 -5.500 L-3 -10 C0 -10 2 -8 1 -6 C-2 -4 -6 -4.500 -10 -5.500Z"
+          fill="#b9c4cf"
+        />
+        <svg:path
+          d="M4 -14 C5 -12 8 -11.500 9.500 -13 C9 -10.500 5 -10 3.500 -11.500Z"
+          fill="#6fa58f"
+        />
+        <svg:path d="M9.300 -16 L12 -15 L9.300 -14.200Z" fill="#f0a04b" />
+        <svg:circle cx="7.5" cy="-16" r="0.7" fill="#3a2a20" />
+      }
+      @case ('squirrel') {
+        <svg:path
+          d="M-4 -1 C-14 -2 -14 -18 -6 -19 C-2 -19 -3 -14 -6 -13 C-4 -11 -3 -6 -2 -3Z"
+          fill="#c8713a"
+        />
+        <svg:path d="M-5 0 C-6 -8 0 -12 3 -11 L6 -2 L7 0Z" fill="#b8622f" />
+        <svg:path
+          d="M1 -12 L1.500 -17.500 L4 -15.500 C8 -15 9 -12 8.500 -10.500 C6 -8.500 2 -9 1 -12Z"
+          fill="#b8622f"
+        />
+        <svg:path d="M2.500 -2 C2 -6 3.500 -9 5 -9 C6.500 -7 6 -3 5 -1Z" fill="#f3dcc0" />
+        <svg:path d="M4 -7 L8.500 -6.500" stroke="#b8622f" stroke-width="1.5" />
+        <svg:circle cx="9.5" cy="-6.5" r="1.6" fill="#8a5a3c" />
+        <svg:circle cx="5.8" cy="-12.8" r="0.7" fill="#3a2a20" />
       }
     }
   `,

@@ -15,6 +15,7 @@ const AT_HOME: Partial<Record<Landscape, Flyer>> = {
   jungle: 'parrot',
   outback: 'parrot',
   vineyards: 'gull',
+  lagoon: 'gull',
 };
 const OF_SEASON: Record<Season, Flyer> = {
   spring: 'stork',

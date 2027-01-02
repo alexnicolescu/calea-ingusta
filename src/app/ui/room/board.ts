@@ -23,7 +23,7 @@ import { climateOf, growthOf, seasonOf } from './scenery/atmosphere';
 import { Decor } from './scenery/decor';
 import { Glow, litPlaces } from './scenery/glow';
 import { grown, roadsideFor } from './scenery/roadside';
-import { landscapeOf, SCENES } from './scenery/scenes';
+import { isOnWater, landscapeOf, SCENES } from './scenery/scenes';
 import { BoardLayout, CELL, layoutFor, Point } from './board-layout';
 import { BoardWindow, fittedWidth, lookAt, nearestScale } from './camera';
 
@@ -90,6 +90,7 @@ export class Board {
       season: seasonOf(game),
       climate: climateOf(game),
       growth: this.growth(),
+      isOnWater: isOnWater(landscapeOf(game)),
     });
     return spots.flatMap((spot, index) => {
       const type = things[index];

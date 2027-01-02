@@ -7,10 +7,14 @@ export const BUILDINGS_AFAR = [
   'homestead',
   'stoneHouse',
   'whiteHouse',
+  'floatingHouse',
+  'tower',
+  'gardenFlats',
+  'metro',
 ] as const;
 export type BuildingAfarType = (typeof BUILDINGS_AFAR)[number];
 
-/** The homes of the lands far away, about 30 units high and standing on their own origin. */
+/** The homes of the lands far away, and the metro of the city, about 30 units high and standing on their own origin. */
 @Component({
   selector: 'g[appBuildingAfar]',
   template: `
@@ -155,6 +159,125 @@ export type BuildingAfarType = (typeof BUILDINGS_AFAR)[number];
           <svg:circle cx="-8.500" cy="-5" r="1.6" />
           <svg:circle cx="-6.500" cy="-3.800" r="1.4" />
         </svg:g>
+      }
+      @case ('floatingHouse') {
+        <svg:g class="smoke">
+          <svg:circle cx="7" cy="-29" r="1.8" />
+          <svg:circle cx="9" cy="-33" r="2.5" />
+          <svg:circle cx="8" cy="-38" r="3.2" />
+        </svg:g>
+        <svg:ellipse cx="0" cy="0" rx="21" ry="3.5" fill="#ffffff" opacity="0.35" />
+        <svg:g fill="#4f86a5">
+          <svg:rect x="-16" y="-4" width="6" height="4" rx="1.800" />
+          <svg:rect x="-7" y="-4" width="6" height="4" rx="1.800" />
+          <svg:rect x="2" y="-4" width="6" height="4" rx="1.800" />
+          <svg:rect x="11" y="-4" width="6" height="4" rx="1.800" />
+        </svg:g>
+        <svg:path d="M-19 -4 H19 V-6.200 H-19Z" fill="#a9774d" />
+        <svg:path d="M-12 -6 V-16 H9 V-6Z" fill="#7cc0b4" />
+        <svg:path
+          d="M-8.500 -6 V-16 M-5 -6 V-16 M-1.500 -6 V-16 M2 -6 V-16 M5.500 -6 V-16"
+          stroke="#5fa79b"
+          stroke-width="0.8"
+        />
+        <svg:path d="M-16 -15 L-10 -25 H7 L13 -15Z" fill="#d9794f" />
+        <svg:path
+          d="M9 -14.500 L18 -13 V-6 M18 -9.500 H9"
+          fill="none"
+          stroke="#8a5a3c"
+          stroke-width="1.2"
+        />
+        <svg:path d="M-2.500 -6 V-13 H2 V-6Z" fill="#fff3d9" />
+        <svg:rect x="-9.5" y="-13" width="4.5" height="4.5" rx="0.8" class="window" />
+        <svg:rect x="4" y="-13" width="3.5" height="4.5" rx="0.8" class="window" />
+        <svg:g fill="#f06f8f">
+          <svg:circle cx="12" cy="-7.500" r="1.3" />
+          <svg:circle cx="15" cy="-7.500" r="1.3" />
+        </svg:g>
+      }
+      @case ('tower') {
+        <svg:path d="M-10 0 V-44 H6 V0Z" fill="#7fa3bd" />
+        <svg:path d="M6 0 V-36 H12 V0Z" fill="#628aa6" />
+        <svg:path d="M-10 -44 L-6 -48 H6 V-44Z" fill="#9bbacf" />
+        <svg:path d="M-10 -44 L-6 -48 H6 V-46 H-5 L-8 -44Z" class="snow" />
+        <svg:g class="window">
+          <svg:rect x="-8.3" y="-41" width="3.800" height="3.600" rx="0.5" />
+          <svg:rect x="-3.9" y="-41" width="3.800" height="3.600" rx="0.5" />
+          <svg:rect x="0.5" y="-41" width="3.800" height="3.600" rx="0.5" />
+          <svg:rect x="-8.3" y="-35" width="3.800" height="3.600" rx="0.5" />
+          <svg:rect x="-3.9" y="-35" width="3.800" height="3.600" rx="0.5" />
+          <svg:rect x="0.5" y="-35" width="3.800" height="3.600" rx="0.5" />
+          <svg:rect x="-8.3" y="-29" width="3.800" height="3.600" rx="0.5" />
+          <svg:rect x="-3.9" y="-29" width="3.800" height="3.600" rx="0.5" />
+          <svg:rect x="0.5" y="-29" width="3.800" height="3.600" rx="0.5" />
+          <svg:rect x="-8.3" y="-23" width="3.800" height="3.600" rx="0.5" />
+          <svg:rect x="-3.9" y="-23" width="3.800" height="3.600" rx="0.5" />
+          <svg:rect x="0.5" y="-23" width="3.800" height="3.600" rx="0.5" />
+          <svg:rect x="-8.3" y="-17" width="3.800" height="3.600" rx="0.5" />
+          <svg:rect x="-3.9" y="-17" width="3.800" height="3.600" rx="0.5" />
+          <svg:rect x="0.5" y="-17" width="3.800" height="3.600" rx="0.5" />
+          <svg:rect x="-8.3" y="-11" width="3.800" height="3.600" rx="0.5" />
+          <svg:rect x="-3.9" y="-11" width="3.800" height="3.600" rx="0.5" />
+          <svg:rect x="0.5" y="-11" width="3.800" height="3.600" rx="0.5" />
+          <svg:rect x="8" y="-33" width="2.600" height="3.600" rx="0.5" />
+          <svg:rect x="8" y="-27" width="2.600" height="3.600" rx="0.5" />
+          <svg:rect x="8" y="-21" width="2.600" height="3.600" rx="0.5" />
+          <svg:rect x="8" y="-15" width="2.600" height="3.600" rx="0.5" />
+          <svg:rect x="8" y="-9" width="2.600" height="3.600" rx="0.5" />
+        </svg:g>
+        <svg:path d="M-6 0 V-7 H2 V0Z" fill="#f2e2bf" />
+        <svg:path d="M-8 -7 H4 V-8.500 H-8Z" fill="#4a5a68" />
+      }
+      @case ('gardenFlats') {
+        <svg:path d="M-14 0 V-31 H14 V0Z" fill="#f0dcc0" />
+        <svg:path d="M-15 -31 H15 V-33 H-15Z" fill="#c99a72" />
+        <svg:g class="window">
+          <svg:rect x="-11" y="-28.5" width="5" height="4.500" rx="0.6" />
+          <svg:rect x="-2.5" y="-28.5" width="5" height="4.500" rx="0.6" />
+          <svg:rect x="6" y="-28.5" width="5" height="4.500" rx="0.6" />
+          <svg:rect x="-11" y="-20" width="5" height="4.500" rx="0.6" />
+          <svg:rect x="-2.5" y="-20" width="5" height="4.500" rx="0.6" />
+          <svg:rect x="6" y="-20" width="5" height="4.500" rx="0.6" />
+          <svg:rect x="-11" y="-11.5" width="5" height="4.500" rx="0.6" />
+          <svg:rect x="-2.5" y="-11.5" width="5" height="4.500" rx="0.6" />
+          <svg:rect x="6" y="-11.5" width="5" height="4.500" rx="0.6" />
+        </svg:g>
+        <svg:path
+          d="M-12.500 -22.500 h8 M4.500 -22.500 h8 M-4 -14 h8 M-12.500 -5.500 h8 M4.500 -5.500 h8"
+          stroke="#a8765a"
+          stroke-width="1.5"
+        />
+        <svg:g fill="#5fae6c">
+          <svg:circle cx="-11" cy="-24" r="1.5" />
+          <svg:circle cx="-8" cy="-24.5" r="1.5" />
+          <svg:circle cx="7" cy="-24" r="1.5" />
+          <svg:circle cx="10.5" cy="-24" r="1.5" />
+          <svg:circle cx="-2" cy="-15.5" r="1.5" />
+          <svg:circle cx="1.5" cy="-15.5" r="1.5" />
+          <svg:circle cx="-10" cy="-7" r="1.5" />
+          <svg:circle cx="8" cy="-7" r="1.5" />
+          <svg:circle cx="-9" cy="-34" r="1.5" />
+          <svg:circle cx="-5" cy="-35" r="1.5" />
+          <svg:circle cx="5" cy="-34.5" r="1.5" />
+          <svg:circle cx="9" cy="-34" r="1.5" />
+        </svg:g>
+        <svg:path d="M-15 -33 H15 V-34.500 H-15Z" class="snow" />
+        <svg:path d="M-2.500 0 V-8 H2.500 V0Z" fill="#8a5a3c" />
+      }
+      @case ('metro') {
+        <svg:path d="M-13 0 V-11 H11 V0Z" fill="#37505f" />
+        <svg:path d="M-10 0 V-2 H-5 V-4 H0 V-6 H5 V-8 H9 V0Z" fill="#c5cfd4" />
+        <svg:path d="M-15 -11 C-12 -18 10 -18 13 -11Z" fill="#6fb0c4" />
+        <svg:path d="M-13 0 V-11 M11 0 V-11" stroke="#22343f" stroke-width="1.6" />
+        <svg:path d="M16 0 V-22" stroke="#22343f" stroke-width="1.5" />
+        <svg:circle cx="16" cy="-25" r="5" fill="#2f6f9f" />
+        <svg:path
+          d="M13.400 -22.800 V-27.200 L16 -24.200 L18.600 -27.200 V-22.800"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="1.3"
+          stroke-linejoin="round"
+        />
       }
     }
   `,

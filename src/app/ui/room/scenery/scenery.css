@@ -96,6 +96,12 @@
 :host([data-landscape='vineyards']) {
   --ground: color-mix(in srgb, var(--meadow) 66%, #ead9a0);
 }
+:host([data-landscape='lagoon']) {
+  --ground: color-mix(in srgb, var(--meadow) 40%, #8fd3cf);
+}
+:host([data-landscape='city']) {
+  --ground: color-mix(in srgb, var(--meadow) 74%, #dcdcd2);
+}
 .sand {
   fill: var(--sand);
 }

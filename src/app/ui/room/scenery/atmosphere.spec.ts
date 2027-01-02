@@ -32,6 +32,7 @@ describe('the atmosphere', () => {
       'jungle',
       'outback',
       'vineyards',
+      'lagoon',
     ] as const) {
       expect(weather(landscape)).not.toContain('snow');
     }

@@ -229,3 +229,8 @@ export function landscapeOf({ landscape }: GameView): Landscape {
 export function isBeach(landscape: Landscape): boolean {
   return landscape === 'seaside' || landscape === 'island';
 }
+
+/** Whether the homes stand on the water, and not on the land. */
+export function isOnWater(landscape: Landscape): boolean {
+  return landscape === 'lagoon';
+}

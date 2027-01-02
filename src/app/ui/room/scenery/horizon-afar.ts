@@ -125,6 +125,39 @@ import { REPEATS } from './repeats';
           </svg:g>
         }
       }
+      @case ('lagoon') {
+        <svg:path
+          d="M-1200 250 V164 C-900 140 -600 172 -300 156 C-140 142 20 166 140 154 C260 142 400 168 560 154 C900 140 1200 168 1600 152 V250Z"
+          class="mist-hill"
+        />
+        <svg:path d="M-1200 250 V180 H1600 V250Z" class="sea" />
+        @for (x of repeats; track x) {
+          <svg:g [attr.transform]="'translate(' + x + ' 0)'">
+            <svg:path
+              d="M36 188 h24 M104 196 h30 M182 188 h20 M244 198 h28 M330 190 h22"
+              class="glint"
+            />
+          </svg:g>
+        }
+      }
+      @case ('city') {
+        @for (x of repeats; track x) {
+          <svg:g [attr.transform]="'translate(' + x + ' 0)'">
+            <svg:path
+              d="M0 210 V150 H24 V128 H44 V162 H62 V112 L74 102 V112 H84 V156 H106 V136 H130 V166 H148 V120 H170 V146 H190 V104 H200 V98 H212 V104 H220 V158 H244 V132 H266 V164 H284 V116 L306 124 V150 H326 V138 H350 V160 H368 V126 H388 V150 H400 V210Z"
+              class="skyline"
+            />
+            <svg:path
+              d="M28 136 h3 M35 136 h3 M28 144 h3 M35 152 h3 M66 120 h3 M74 120 h3 M66 130 h3 M74 138 h3 M66 146 h3 M112 144 h3 M120 144 h3 M112 154 h3 M153 128 h3 M160 128 h3 M153 138 h3 M160 146 h3 M194 112 h3 M202 112 h3 M211 112 h3 M194 122 h3 M211 130 h3 M202 140 h3 M249 140 h3 M257 148 h3 M289 126 h3 M297 134 h3 M289 142 h3 M333 146 h3 M341 146 h3 M373 134 h3 M380 142 h3"
+              class="lit"
+            />
+            <svg:path
+              d="M0 210 V178 H30 V166 H54 V182 H92 V170 H116 V186 H160 V174 H186 V184 H232 V168 H258 V180 H292 V172 H318 V186 H352 V170 H380 V178 H400 V210Z"
+              class="skyline-near"
+            />
+          </svg:g>
+        }
+      }
     }
   `,
   styles: `
@@ -160,6 +193,17 @@ import { REPEATS } from './repeats';
     }
     .red-shade {
       fill: #a94e33;
+    }
+    .skyline {
+      fill: color-mix(in srgb, var(--sky-low) 45%, #8aa3b8);
+    }
+    .skyline-near {
+      fill: color-mix(in srgb, var(--sky-low) 30%, #a3a8ad);
+    }
+    .lit {
+      fill: none;
+      stroke: var(--window);
+      stroke-width: 3;
     }
     .rock-far {
       fill: color-mix(in srgb, var(--sky-low) 30%, #9a8f9c);
