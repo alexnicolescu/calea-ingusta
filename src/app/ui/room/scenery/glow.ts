@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { lightHeight } from './decor';
-import { PlacedDecor } from './scenes';
+import { PlacedDecor } from './scene';
 
 export interface LitPlace {
   x: number;

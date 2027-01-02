@@ -74,38 +74,7 @@ export type PlantType = 'baobab' | 'acacia' | 'bamboo' | 'paddy' | 'duneGrass' |
       }
     }
   `,
-  styles: `
-    .leaf,
-    .leaf-light,
-    .water,
-    .fruit {
-      transition:
-        fill 2s,
-        opacity 2s;
-    }
-    .leaf {
-      fill: var(--leaf);
-    }
-    .leaf-light {
-      fill: var(--leaf-light);
-    }
-    .water {
-      fill: var(--river);
-    }
-    .blade {
-      fill: none;
-      stroke: var(--leaf);
-      stroke-width: 1.5;
-      stroke-linecap: round;
-    }
-    .dune {
-      fill: color-mix(in srgb, var(--ground, #ecd09a) 60%, #f6e2b3);
-    }
-    .fruit {
-      fill: #f0793a;
-      opacity: calc(1 - var(--snow-opacity));
-    }
-  `,
+  styleUrl: './plant.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Plant {

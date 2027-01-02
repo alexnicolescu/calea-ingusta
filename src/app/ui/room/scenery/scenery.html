@@ -45,6 +45,15 @@
 <!-- What shines through the dark of the night. -->
 <svg class="sky lit" viewBox="0 0 390 250" preserveAspectRatio="xMidYMax meet">
   <g class="stars">
+    @if (landscape() === 'north') {
+      @for (width of aurora; track width) {
+        <path
+          class="aurora"
+          [attr.stroke-width]="width"
+          d="M-260 96 C-120 30 -20 92 70 52 S240 20 330 62 S520 92 660 36"
+        />
+      }
+    }
     @for (star of stars; track $index) {
       <circle [attr.cx]="star.x" [attr.cy]="star.y" [attr.r]="star.radius" />
     }

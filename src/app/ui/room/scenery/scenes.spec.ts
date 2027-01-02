@@ -2,6 +2,7 @@ import { LANDSCAPES } from '../../../domain/model/landscape';
 import { GameEngine } from '../../../domain/engine/game-engine';
 import { publicViewOf } from '../../../domain/engine/projector';
 import { newGame, SAMPLE_BANK, seededRandom } from '../../../domain/testing/game-fixtures';
+import { BUILDINGS_AFAR } from './building-afar';
 import { DecorType } from './decor';
 import { landscapeOf, SCENES } from './scenes';
 
@@ -15,6 +16,7 @@ const HOMES: DecorType[] = [
   'clayHouse',
   'hut',
   'stiltHouse',
+  ...BUILDINGS_AFAR,
 ];
 
 describe('the scenes', () => {
@@ -31,7 +33,7 @@ describe('the scenes', () => {
 
   it('take a new game to any of the countries', () => {
     const engine = new GameEngine(SAMPLE_BANK, seededRandom(1));
-    const seen = new Set(Array.from({ length: 80 }, () => newGame(engine).landscape));
+    const seen = new Set(Array.from({ length: 240 }, () => newGame(engine).landscape));
     expect(seen.size).toBe(LANDSCAPES.length);
   });
 

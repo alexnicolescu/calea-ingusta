@@ -1,25 +1,11 @@
 import { Landscape } from '../../../domain/model/landscape';
 import { GameView } from '../../../domain/model/views';
-import { DecorType } from './decor';
-
-export interface PlacedDecor {
-  type: DecorType;
-  x: number;
-  y: number;
-  scale: number;
-}
-
-export interface Scene {
-  /** Takes turns on the grass between the squares. */
-  decor: DecorType[];
-  /** Under the sky; the ground is at a height of about 210. */
-  horizon: PlacedDecor[];
-  /** Below the board; the ground is at a height of about 76. */
-  foreground: PlacedDecor[];
-}
+import { at, Scene } from './scene';
+import { SCENES_AFAR } from './scenes-afar';
 
 /** Every country has homes, of its own kind: there are people to talk to everywhere. */
 export const SCENES: Record<Landscape, Scene> = {
+  ...SCENES_AFAR,
   village: {
     decor: ['tree', 'flowers', 'house', 'bush', 'pine', 'cottage', 'stones', 'tree', 'pond'],
     horizon: [
@@ -242,8 +228,4 @@ export function landscapeOf({ landscape }: GameView): Landscape {
 /** Whether the land ends in the sea. */
 export function isBeach(landscape: Landscape): boolean {
   return landscape === 'seaside' || landscape === 'island';
-}
-
-function at(type: DecorType, x: number, y: number, scale: number): PlacedDecor {
-  return { type, x, y, scale };
 }

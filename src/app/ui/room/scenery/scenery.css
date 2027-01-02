@@ -78,6 +78,24 @@
 :host([data-landscape='island']) {
   --ground: color-mix(in srgb, var(--meadow) 66%, #f3dca6);
 }
+:host([data-landscape='north']) {
+  --ground: color-mix(in srgb, var(--meadow) 42%, #eaf2f4);
+}
+:host([data-landscape='steppe']) {
+  --ground: color-mix(in srgb, var(--meadow) 76%, #e2d48c);
+}
+:host([data-landscape='jungle']) {
+  --ground: color-mix(in srgb, var(--meadow) 72%, #3f9a5f);
+}
+:host([data-landscape='outback']) {
+  --ground: color-mix(in srgb, var(--meadow) 22%, #e6a977);
+}
+:host([data-landscape='highlands']) {
+  --ground: color-mix(in srgb, var(--meadow) 64%, #d8c48c);
+}
+:host([data-landscape='vineyards']) {
+  --ground: color-mix(in srgb, var(--meadow) 66%, #ead9a0);
+}
 .sand {
   fill: var(--sand);
 }
@@ -99,6 +117,12 @@
   fill: #fff6d6;
   opacity: calc((var(--night) - 0.5) * 2);
   transition: opacity 2s;
+}
+.aurora {
+  fill: none;
+  stroke: #7ff0b4;
+  stroke-linecap: round;
+  opacity: 0.16;
 }
 .moon {
   fill: #fff3cf;

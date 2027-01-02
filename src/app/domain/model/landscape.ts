@@ -9,5 +9,11 @@ export const LANDSCAPES = [
   'savanna',
   'terraces',
   'island',
+  'north',
+  'steppe',
+  'jungle',
+  'outback',
+  'highlands',
+  'vineyards',
 ] as const;
 export type Landscape = (typeof LANDSCAPES)[number];

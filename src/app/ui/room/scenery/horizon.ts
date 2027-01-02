@@ -1,9 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { Landscape } from '../../../domain/model/landscape';
+import { HorizonAfar } from './horizon-afar';
+import { REPEATS } from './repeats';
 import { isBeach } from './scenes';
-
-/** How far to the left and right each piece is repeated, for wide screens. */
-const REPEATS = [-1200, -800, -400, 0, 400, 800, 1200];
 
 /** How much lower each rice terrace lies. */
 const TERRACES = [0, 14, 28, 42, 56];
@@ -11,6 +10,7 @@ const TERRACES = [0, 14, 28, 42, 56];
 /** What is seen far away, between the sky and the first houses. */
 @Component({
   selector: 'g[appHorizon]',
+  imports: [HorizonAfar],
   template: `
     @switch (landscape()) {
       @case ('mountains') {
@@ -124,6 +124,14 @@ const TERRACES = [0, 14, 28, 42, 56];
             d="M30 188 h22 M96 198 h30 M176 190 h18 M264 196 h26 M340 188 h20"
           />
         }
+      }
+      @case ('north')
+      @case ('steppe')
+      @case ('jungle')
+      @case ('outback')
+      @case ('highlands')
+      @case ('vineyards') {
+        <svg:g [appHorizonAfar]="landscape()" />
       }
       @default {
         <svg:path

@@ -24,7 +24,15 @@ describe('the atmosphere', () => {
     const weather = (landscape: GameView['landscape']) =>
       ROUNDS.map((round) => weatherOf(viewAt(round, { landscape })));
     expect(weather('village')).toContain('snow');
-    for (const landscape of ['desert', 'savanna', 'terraces', 'island'] as const) {
+    for (const landscape of [
+      'desert',
+      'savanna',
+      'terraces',
+      'island',
+      'jungle',
+      'outback',
+      'vineyards',
+    ] as const) {
       expect(weather(landscape)).not.toContain('snow');
     }
   });

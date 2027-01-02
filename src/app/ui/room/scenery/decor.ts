@@ -1,13 +1,19 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { Animal, AnimalType } from './animal';
+import { AnimalAfar, AnimalAfarType } from './animal-afar';
 import { Building, BUILDINGS, BuildingType } from './building';
+import { BuildingAfar, BUILDINGS_AFAR, BuildingAfarType } from './building-afar';
 import { Plant, PlantType } from './plant';
+import { PlantAfar, PlantAfarType } from './plant-afar';
 import { RoadsideSign, RoadsideSignType } from './roadside-sign';
 
 export type DecorType =
   | AnimalType
+  | AnimalAfarType
   | BuildingType
+  | BuildingAfarType
   | PlantType
+  | PlantAfarType
   | RoadsideSignType
   | 'tree'
   | 'pine'
@@ -32,7 +38,7 @@ export type DecorType =
  */
 @Component({
   selector: 'g[appDecor]',
-  imports: [Animal, Building, Plant, RoadsideSign],
+  imports: [Animal, AnimalAfar, Building, BuildingAfar, Plant, PlantAfar, RoadsideSign],
   template: `
     @let kind = type();
     @switch (kind) {
@@ -224,6 +230,33 @@ export type DecorType =
       @case ('drift') {
         <svg:g [appRoadsideSign]="kind" />
       }
+      @case ('reindeer')
+      @case ('seal')
+      @case ('horse')
+      @case ('toucan')
+      @case ('capybara')
+      @case ('kangaroo')
+      @case ('llama')
+      @case ('donkey') {
+        <svg:g [appAnimalAfar]="kind" />
+      }
+      @case ('jungleTree')
+      @case ('bigLeaves')
+      @case ('gumTree')
+      @case ('cactus')
+      @case ('oliveTree')
+      @case ('cypress')
+      @case ('vines') {
+        <svg:g [appPlantAfar]="kind" />
+      }
+      @case ('redCabin')
+      @case ('yurt')
+      @case ('longhouse')
+      @case ('homestead')
+      @case ('stoneHouse')
+      @case ('whiteHouse') {
+        <svg:g [appBuildingAfar]="kind" />
+      }
       @default {
         <svg:g [appBuilding]="kind" />
       }
@@ -303,5 +336,5 @@ export class Decor {
 export function lightHeight(type: DecorType): number | null {
   if (type === 'lamp') return 27;
   if (type === 'lighthouse') return 32;
-  return BUILDINGS.some((building) => building === type) ? 9 : null;
+  return [...BUILDINGS, ...BUILDINGS_AFAR].some((building) => building === type) ? 9 : null;
 }

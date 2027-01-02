@@ -17,7 +17,15 @@ export type Climate = 'mild' | 'warm';
 /** How much the road has come to life: from 0 to this. */
 export const FULL_GROWTH = 3;
 
-const WARM: Landscape[] = ['desert', 'savanna', 'terraces', 'island'];
+const WARM: Landscape[] = [
+  'desert',
+  'savanna',
+  'terraces',
+  'island',
+  'jungle',
+  'outback',
+  'vineyards',
+];
 
 /*
  * Everything here follows only from the public view of the game, so that all the phones

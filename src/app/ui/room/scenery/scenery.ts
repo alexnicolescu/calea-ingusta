@@ -8,10 +8,13 @@ import { flyerOf } from './flyers';
 import { Glow, litPlaces } from './glow';
 import { Horizon } from './horizon';
 import { particleOf } from './particles';
-import { isBeach, landscapeOf, PlacedDecor, SCENES } from './scenes';
+import { PlacedDecor } from './scene';
+import { isBeach, landscapeOf, SCENES } from './scenes';
 
 const STARS = 46;
 const RAINBOW = ['#e8705f', '#f3a65a', '#f7d86c', '#8fca84', '#6fb4dd', '#8f86cf'];
+/** The northern lights fade towards their edges: one wide band over another. */
+const AURORA = [58, 42, 26, 12];
 /** The edge of the sea, wider than any screen. */
 const WAVES = `M-1200 1000V108q15 -8 30 0${'t30 0'.repeat(93)}V1000Z`;
 
@@ -48,6 +51,7 @@ export class Scenery {
 
   protected readonly waves = WAVES;
   protected readonly rainbow = RAINBOW;
+  protected readonly aurora = AURORA;
   /** Also beyond the edges, for wide screens. */
   protected readonly stars = Array.from({ length: STARS }, (_, index) => ({
     x: ((index * 197 + 23) % 1100) - 350,

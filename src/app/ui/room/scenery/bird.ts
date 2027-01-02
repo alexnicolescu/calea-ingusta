@@ -39,6 +39,17 @@ import { Flyer } from './flyers';
             stroke-width="2"
           />
         }
+        @case ('parrot') {
+          <path d="M18 17 L1 23 L16 20Z" fill="#3f7fb8" />
+          <path
+            d="M14 18 C20 11 34 10 41 13 C43 17 36 21 28 21 C22 21 17 20 14 18Z"
+            fill="#d9483a"
+          />
+          <path d="M22 15 C20 7 25 2 33 1 C34 7 33 11 31 15Z" fill="#3f7fb8" />
+          <path d="M22 15 C22 10 25 7 32 6 C33 9 32 12 31 15Z" fill="#ffd056" />
+          <path d="M41 12 C45 12 46 15 44 17 L40.500 16Z" fill="#3a3f46" />
+          <circle cx="39" cy="13.500" r="1" fill="#fffdf6" />
+        }
         @case ('robin') {
           <path d="M14 17 C18 9 32 8 38 13 C36 21 24 23 14 17Z" fill="#8d6f58" />
           <path d="M27 20 C33 20 38 17 38 13 C34 11 29 14 27 20Z" fill="#e2694f" />

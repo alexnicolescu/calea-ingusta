@@ -200,26 +200,7 @@ export type BuildingType = (typeof BUILDINGS)[number];
       }
     }
   `,
-  styles: `
-    .window,
-    .smoke,
-    .snow {
-      transition:
-        fill 2s,
-        opacity 2s;
-    }
-    .window {
-      fill: var(--window);
-    }
-    .smoke {
-      fill: #ffffff;
-      opacity: var(--smoke);
-    }
-    .snow {
-      fill: #ffffff;
-      opacity: var(--snow-opacity);
-    }
-  `,
+  styleUrl: './building.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Building {
